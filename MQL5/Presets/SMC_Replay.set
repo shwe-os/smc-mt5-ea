@@ -1,0 +1,38 @@
+; SMC Multi-Symbol EA - Phase 1C HISTORICAL BAR REPLAY preset
+; Analysis only: the replay runner never sends an order.
+; Mechanical rules remain compile-time constants in Core/Constants.mqh and are
+; intentionally NOT exposed here.
+;
+; Usage (Strategy Tester, offline, Model=3 "Math calculations"):
+;   tools/mql_run_tester.sh 'SMC\Replay\SMC_ReplayRunner' smc_replay_report.txt 300 EURUSD M15 3
+; The CSVs must exist in the shared COMMON folder under SMC\replay\
+; (or in the terminal's MQL5\Files\SMC\replay\) - see
+; Documentation/PHASE1_REPLAY_GUIDE.md. This repo ships NO market data.
+
+InpUseIniFile=false
+InpIniFile=SMC\replay\replay.ini
+InpSource=0
+InpSymbolsCsv=EURUSD
+InpSetupTf=M15
+InpExecTf=M1
+InpBiasTf=H4
+InpFrom=2024.01.02 00:00
+InpTo=2024.01.10 00:00
+InpMaxBars=0
+InpRequireVolumeConfig=true
+InpInputDir=SMC\replay
+InpOutputDir=SMC\replay
+InpUseCommonFolder=true
+InpWriteCommonFolder=true
+InpEnableType1=true
+InpEnableType2=true
+InpEnableType3=true
+InpTickVolumeLookback=0
+InpRelativeVolumeThreshold=0.0
+InpMinimumVolumeSamples=0
+InpVolumeAvgMethod=SMA
+InpAllowExperimentalEqualityLiquidity=false
+InpMinSetupBars=30
+InpMinExecBars=30
+InpHaltAfterReplay=true
+InpReportFile=smc_replay_report.txt

@@ -1,0 +1,23 @@
+# ---------------------------------------------------------------------------
+# Transient build outputs are ignored, but the PHASE EVIDENCE is committed:
+#   build/phase1/  frozen baseline + final test reports (cited by the docs)
+#   build/tester/  Strategy Tester reports
+#   build/replay/  replay determinism runs + synthetic fixtures (NOT market data)
+# ---------------------------------------------------------------------------
+build/*
+!build/phase1
+!build/tester
+!build/replay
+build/run/
+build/*.lock/
+
+# OS / editor
+.DS_Store
+
+# Wine artefacts that MT5 drops in the working directory
+msedgewebview2.dxvk-cache
+settings.dat
+
+# Compiled MQL5 artefacts (the repo ships sources only)
+*.ex5
+*.ex4

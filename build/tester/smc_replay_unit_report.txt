@@ -1,0 +1,153 @@
+# SMC UNIT TEST REPORT
+# build=6380 time=1970.01.01 00:00:00
+
+[SUITE] REPLAY / RP-001 chronological order
+  PASS RP-001 | synthetic M15/M1 fixture written
+  PASS RP-001 | engine initialises
+  PASS RP-001 | no bar processed before the first Step
+  PASS RP-001 | merged timeline holds the 60 setup bars
+  PASS RP-001 | first Step processes one bar and emits no signal
+  PASS RP-001 | exactly one bar processed by the first Step
+  PASS RP-001 | every timeline bar processed exactly once
+  PASS RP-001 | processed bar times are STRICTLY increasing
+  PASS RP-001 | processed count equals the simulated setup-bar window
+  PASS RP-001 | every processed bar belongs to RPA
+  PASS RP-001 | no future-bar read attempt during the run
+  PASS RP-001 | no duplicate step during a normal run
+
+[SUITE] REPLAY / RP-002 determinism
+  PASS RP-002 | synthetic fixture written
+  PASS RP-002 | first engine initialises
+  PASS RP-002 | second engine initialises
+  PASS RP-002 | identical approved-signal count
+  PASS RP-002 | identical state-transition count
+  PASS RP-002 | identical rejection count
+  PASS RP-002 | identical summary text
+  PASS RP-002 | identical signals fingerprint
+  PASS RP-002 | identical transitions fingerprint
+  PASS RP-002 | identical rejections fingerprint
+  PASS RP-002 | identical composite fingerprint
+  PASS RP-002 | fingerprint is an 8-hex-digit FNV-1a value
+  PASS RP-002 | first run made no future-bar read attempt
+  PASS RP-002 | second run made no future-bar read attempt
+
+[SUITE] REPLAY / RP-003 closed-candle guard
+  PASS RP-003 | synthetic fixture written
+  PASS RP-003 | fixture loads through the CSV loader
+  PASS RP-003 | fixture row count
+  PASS RP-003 | the bar that closed at T is readable
+  PASS RP-003 | a bar that closes AFTER T is REFUSED
+  PASS RP-003 | the refused future read is counted
+  PASS RP-003 | a second future read is refused too
+  PASS RP-003 | the counter tracks every future read
+  PASS RP-003 | only the 5 bars closed by T are visible
+  PASS RP-003 | visible array length matches the closed-bar count
+  PASS RP-003 | engine initialises for the guard counter test
+  PASS RP-003 | engine run reports 0 future-bar read attempts
+
+[SUITE] REPLAY / RP-004 state persistence
+  PASS RP-004 | synthetic fixture written
+  PASS RP-004 | engine initialises
+  PASS RP-004 | Type 3 context state is set up on the first evaluated bar
+  PASS RP-004 | the setup/context state started at bar 1 is still live at bar 9
+  PASS RP-004 | the state never fell back to IDLE between bars
+  PASS RP-004 | exactly one IDLE->HTF_CONTEXT_READY transition was recorded
+  PASS RP-004 | nine bars were replayed
+
+[SUITE] REPLAY / RP-005 unaligned symbol timestamps
+  PASS RP-005 | symbol A fixture written
+  PASS RP-005 | symbol B fixture written with a +5 minute offset
+  PASS RP-005 | engine initialises with two unaligned symbols
+  PASS RP-005 | the merged timeline holds both symbols (2 x 30 bars)
+  PASS RP-005 | all 60 bars from both symbols were replayed
+  PASS RP-005 | global processing order stayed strictly chronological
+  PASS RP-005 | symbol A bars were processed in their own chronological order
+  PASS RP-005 | symbol B bars were processed in their own chronological order
+  PASS RP-005 | the offset timestamps interleave the two symbols without assuming alignment
+  PASS RP-005 | no future-bar read attempt with unaligned symbols
+
+[SUITE] REPLAY / RP-006 history refusal
+  PASS RP-006 | short synthetic fixture written
+  PASS RP-006 | engine REFUSES to start on a too-short setup history
+  PASS RP-006 | the refusal reason names REPLAY_HISTORY_SHORT
+  PASS RP-006 | the refusal reason states the warm-up requirement
+  PASS RP-006 | the engine is not partially initialised
+  PASS RP-006 | engine refuses a missing CSV
+  PASS RP-006 | the refusal reason names REPLAY_DATA_MISSING
+
+[SUITE] REPLAY / RP-007 duplicate bar protection
+  PASS RP-007 | synthetic fixture written
+  PASS RP-007 | engine initialises
+  PASS RP-007 | the first Step processed one bar
+  PASS RP-007 | re-feeding the same bar emits no signal
+  PASS RP-007 | re-feeding the same bar is a no-op
+  PASS RP-007 | the duplicate feed is reported by the engine
+  PASS RP-007 | the duplicate feed appears in the deterministic summary
+  PASS RP-007 | no symbol-level duplicate bar occurred in the normal flow
+  PASS RP-007 | the rest of the timeline replays normally
+
+[SUITE] REPLAY / RP-008 CSV validation
+  PASS RP-008 | out-of-order fixture written
+  PASS RP-008 | out-of-order row rejects the WHOLE file
+  PASS RP-008 | the offending line number (4) is reported
+  PASS RP-008 | the out-of-order error is explicit
+  PASS RP-008 | no rows are kept from a rejected file
+  PASS RP-008 | duplicate-timestamp fixture written
+  PASS RP-008 | duplicate timestamp rejects the file
+  PASS RP-008 | the duplicate line number (3) is reported
+  PASS RP-008 | the duplicate error is explicit
+  PASS RP-008 | high<low fixture written
+  PASS RP-008 | high<low rejects the file
+  PASS RP-008 | the high<low line number (2) is reported
+  PASS RP-008 | the high<low error names the field
+  PASS RP-008 | close>high fixture written
+  PASS RP-008 | close>high rejects the file
+  PASS RP-008 | the close>high line number (3) is reported
+  PASS RP-008 | the close>high error names the field
+  PASS RP-008 | negative-volume fixture written
+  PASS RP-008 | negative tick_volume rejects the file
+  PASS RP-008 | the negative-volume line number is reported
+  PASS RP-008 | the negative-volume error names the field
+  PASS RP-008 | mixed ISO/epoch fixture written
+  PASS RP-008 | a structurally valid file loads (ISO and epoch timestamps)
+  PASS RP-008 | the valid file contributes every row
+  PASS RP-008 | loaded bars are chronological
+
+[SUITE] REPLAY / RP-009 Type-3 volume gate
+  PASS RP-009 | synthetic fixture written
+  PASS RP-009 | engine initialises with an INVALID volume config
+  PASS RP-009 | the engine reports the volume config as invalid
+  PASS RP-009 | the invalid-volume reason carries the contract code
+  PASS RP-009 | Type 3 emits no signal without a valid volume config
+  PASS RP-009 | Type 3 rejections were recorded
+  PASS RP-009 | every recorded rejection is VOLUME_CONFIGURATION_INVALID
+  PASS RP-009 | no other Type-3 rejection slipped through
+  PASS RP-009 | the summary reports zero approved signals
+
+[SUITE] REPLAY / RP-010 exporter
+  PASS RP-010 | synthetic fixture written
+  PASS RP-010 | engine initialises
+  PASS RP-010 | signals/transitions/rejections/summary were written
+  PASS RP-010 | signals.tsv is readable
+  PASS RP-010 | signals.tsv starts with the contracted header row
+  PASS RP-010 | signals.tsv has exactly one data line per approved signal
+  PASS RP-010 | every signal row has 20 tab-separated fields
+  PASS RP-010 | state_transitions.tsv is readable
+  PASS RP-010 | state_transitions.tsv starts with the contracted header row
+  PASS RP-010 | state_transitions.tsv has one line per state transition
+  PASS RP-010 | every transition row has 7 tab-separated fields
+  PASS RP-010 | rejections.tsv is readable
+  PASS RP-010 | rejections.tsv starts with the contracted header row
+  PASS RP-010 | rejections.tsv has one line per rejection
+  PASS RP-010 | every rejection row has 6 tab-separated fields
+  PASS RP-010 | summary.txt carries the determinism fingerprint
+  PASS RP-010 | summary.txt carries the counts
+  PASS RP-010 | summary.txt carries the config
+  PASS RP-010 | summary.txt documents the hashed inputs
+  PASS RP-010 | second export succeeds
+  PASS RP-010 | two exports of the same engine state are byte-identical
+  PASS RP-010 | the signal row formatter always emits 20 tab-separated fields
+  PASS RP-010 | newlines in free text are neutralised
+
+# TOTAL=128 PASSED=128 FAILED=0
+# RESULT: ALL TESTS PASSED

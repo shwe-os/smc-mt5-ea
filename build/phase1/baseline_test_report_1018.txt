@@ -1,0 +1,1139 @@
+# SMC UNIT TEST REPORT
+# build=6380 time=1970.01.01 00:00:00
+
+[SUITE] STRUCTURE
+  PASS STR-001 | exactly one confirmed 2/2 pivot in the fixture
+  PASS STR-001 | the pivot is a PIVOT_HIGH
+  PASS STR-001 | pivot price is the bar-2 high
+  PASS STR-001 | pivot sits on bar index 2
+  PASS STR-001 | pivot is confirmed because both right candles closed
+  PASS STR-001 | confirmedTime is populated
+  PASS STR-001 | pivot time is the bar-2 open time
+  PASS STR-001 | IsPivotHigh accepts the 2/2 ctx
+  PASS STR-001 | IsPivotHigh needs the full right window inside [0,total-1]
+  PASS STR-001 | LastConfirmed locates the confirmed pivot
+  PASS STR-001 | PreviousConfirmed respects the beforeBarIndex bound
+  PASS STR-001 | PreviousConfirmed excludes a pivot on/after the bound
+  PASS STR-002 | potential pivot with only 1 closed right candle is NOT confirmed
+  PASS STR-002 | charting-only candidate is emitted when requested
+  PASS STR-002 | charting candidate is flagged unconfirmed
+  PASS STR-002 | candidate is the bar-2 high
+  PASS STR-002 | unconfirmed candidate carries no confirmedTime
+  PASS STR-003 | pivot high equal to a right neighbour is not a strict pivot
+  PASS STR-003 | no confirmed pivot is emitted for an equal-high pair on the right
+  PASS STR-003 | pivot high equal to a left neighbour is not a strict pivot
+  PASS STR-003 | no confirmed pivot is emitted for an equal-high pair on the left
+  PASS STR-004 | fixture wick really pierced the level
+  PASS STR-004 | fixture candle closed back below the level
+  PASS STR-004 | wick through a swing high closing below is NOT a bullish BOS close
+  PASS STR-004 | no BOS record is emitted for a wick-only penetration
+  PASS STR-004 | rejected attempt leaves BREAK_NONE
+  PASS STR-004 | rejected attempt is not marked viaClose
+  PASS STR-005 | close above the swing high is a bullish BOS close
+  PASS STR-005 | bullish BOS detected on the closing bar
+  PASS STR-005 | emitted break is classified BOS
+  PASS STR-005 | break carries the requested scope
+  PASS STR-005 | BOS keeps the bullish direction
+  PASS STR-005 | break records the swept level price
+  PASS STR-005 | break records the confirming close
+  PASS STR-005 | break records the confirming bar index
+  PASS STR-005 | break references the broken level id
+  PASS STR-005 | BOS is close-confirmed (viaClose)
+  PASS STR-005 | detector leaves id assignment to the caller
+  PASS STR-005 | break time is the confirming bar open time
+  PASS STR-006 | close below the swing low is a bearish BOS close
+  PASS STR-006 | the same bar is not a bullish BOS close
+  PASS STR-006 | bearish BOS detected on the closing bar
+  PASS STR-006 | emitted break is classified BOS
+  PASS STR-006 | BOS keeps the bearish direction
+  PASS STR-006 | break records the swept swing-low price
+  PASS STR-006 | bearish BOS is close-confirmed (viaClose)
+  PASS STR-012 | internal structure initialises
+  PASS STR-012 | external structure initialises
+  PASS STR-012 | internal instance reports SCOPE_INTERNAL
+  PASS STR-012 | external instance reports SCOPE_EXTERNAL
+  PASS STR-012 | internal structure produced exactly one break
+  PASS STR-012 | internal bias turned BULLISH after a close above the internal swing high
+  PASS STR-012 | internal engine stored one break
+  PASS STR-012 | internal break record is readable
+  PASS STR-012 | the internal break is a BOS
+  PASS STR-012 | the internal break is tagged internal
+  PASS STR-012 | internal break level is the internal high
+  PASS STR-012 | external structure produced no break on its own series
+  PASS STR-012 | internal break did NOT change the external bias
+  PASS STR-012 | external engine stored no break
+  PASS STR-012 | external unbroken high is still available as a target
+  PASS STR-012 | external unbroken high is the higher H4 swing high
+  PASS STR-012 | external unbroken high carries a level id
+  PASS STR-012 | external engine has no unbroken swing low in this fixture
+  PASS STR-012 | internal and external directions are independent
+  PASS STR-013 | structure engine initialises
+  PASS STR-013 | direction starts UNKNOWN before the first confirmed break
+  PASS STR-013 | two structure breaks are produced by the series
+  PASS STR-013 | both breaks are stored
+  PASS STR-013 | the CHoCH flipped the established direction to BEARISH
+  PASS STR-013 | first break record is readable
+  PASS STR-013 | the FIRST break is a BOS, never a CHoCH
+  PASS STR-013 | the first break establishes BULLISH
+  PASS STR-013 | the BOS broke the swing high 1.1030
+  PASS STR-013 | the BOS is confirmed on bar 5
+  PASS STR-013 | the BOS is close-confirmed
+  PASS STR-013 | second break record is readable
+  PASS STR-013 | a break against the established direction is a CHoCH
+  PASS STR-013 | the CHoCH flips direction to BEARISH
+  PASS STR-013 | the CHoCH broke the swing low 1.0950
+  PASS STR-013 | the CHoCH is confirmed on bar 10
+  PASS STR-013 | the CHoCH is close-confirmed (viaClose)
+  PASS STR-013 | second engine initialises
+  PASS STR-013 | only the BOS exists once six bars are closed
+  PASS STR-013 | a BOS in the established direction leaves the direction unchanged
+  PASS STR-013 | Update() is idempotent for an unchanged closed-bar array
+  PASS STR-013 | idempotent update adds no break records
+  PASS STR-013 | repeated Update() keeps returning zero
+
+[SUITE] LIQUIDITY
+  PASS STR-007 | bullish sweep confirmed: low below the level, close back above
+  PASS STR-007 | sweep result is marked confirmed
+  PASS STR-007 | sweep result is flagged bullish
+  PASS STR-007 | sweep result is not flagged bearish
+  PASS STR-007 | result records the swept level price
+  PASS STR-007 | result records the wick extreme (Low)
+  PASS STR-007 | result records the close back above
+  PASS STR-007 | result records the sweeping bar index
+  PASS STR-007 | result records the sweeping bar time
+  PASS STR-007 | confirmed sweep carries no reject reason
+  PASS STR-007 | the same bar is not a bearish sweep of the same level
+  PASS STR-008 | bullish sweep rejected: the candle closed below the level
+  PASS STR-008 | rejected result is not confirmed
+  PASS STR-008 | rejected result is not flagged bullish
+  PASS STR-008 | reject reason is WICK_ONLY_NO_CLOSE_BACK
+  PASS STR-008 | rejected result still records the wick extreme for diagnostics
+  PASS STR-009 | bearish sweep confirmed: high above the level, close back below
+  PASS STR-009 | sweep result is marked confirmed
+  PASS STR-009 | sweep result is flagged bearish
+  PASS STR-009 | sweep result is not flagged bullish
+  PASS STR-009 | result records the swept level price
+  PASS STR-009 | result records the wick extreme (High)
+  PASS STR-009 | result records the close back below
+  PASS STR-009 | confirmed sweep carries no reject reason
+  PASS STR-010 | bearish sweep rejected: the candle closed above the level
+  PASS STR-010 | rejected result is not confirmed
+  PASS STR-010 | rejected result is not flagged bearish
+  PASS STR-010 | reject reason is WICK_ONLY_NO_CLOSE_BACK
+  PASS STR-011 | an exact touch of the liquidity level is not a sweep
+  PASS STR-011 | reject reason for a touch is EQUALITY_ONLY
+  PASS STR-011 | an exact touch from below is not a bearish sweep either
+  PASS STR-011 | bearish touch reject reason is EQUALITY_ONLY
+  PASS STR-011 | no penetration of the level is not a sweep
+  PASS STR-011 | reject reason without penetration is NO_PENETRATION
+  PASS STR-011 | out-of-range bar is rejected, not read
+  PASS STR-011 | out-of-range reject reason is BAR_OUT_OF_RANGE
+  PASS STR-014 | liquidity engine initialises
+  PASS STR-014 | engine starts empty
+  PASS STR-014 | AddLevel returns the level index
+  PASS STR-014 | level count tracks AddLevel
+  PASS STR-014 | Get(0) returns the level
+  PASS STR-014 | a new level starts IDENTIFIED
+  PASS STR-014 | the level receives a non-zero identity
+  PASS STR-014 | a level that price never reached is never swept
+  PASS STR-014 | distant bars leave the level IDENTIFIED
+  PASS STR-014 | an approaching bar does not sweep the level
+  PASS STR-014 | the level advances IDENTIFIED -> APPROACHED before any sweep
+  PASS STR-014 | the approach time is recorded
+  PASS STR-014 | an approaching bar does not set a sweep time
+  PASS STR-014 | the sweeping bar returns the index of the swept level
+  PASS STR-014 | the level reaches SWEPT
+  PASS STR-014 | a LOW-kind level is swept bullishly
+  PASS STR-014 | the sweep is not bearish
+  PASS STR-014 | the sweep wick extreme is recorded
+  PASS STR-014 | the sweep close is recorded
+  PASS STR-014 | the sweep time is recorded
+  PASS STR-014 | the last transition reports SWEPT as its target state
+  PASS STR-014 | the last transition came from APPROACHED (no skipped state)
+  PASS STR-014 | the last transition references the swept level id
+  PASS STR-014 | the transition reason is machine-readable
+  PASS STR-014 | the last transition is flagged as a sweep
+  PASS STR-014 | FindRecentSweep finds the bullish sweep of a low
+  PASS STR-014 | FindRecentSweep returns the right level
+  PASS STR-014 | a bullish sweep is not reported as a sell-side sweep
+  PASS STR-014 | the since filter excludes older sweeps
+  PASS STR-014 | MarkInvalidated transitions the level
+  PASS STR-014 | the level is INVALIDATED
+  PASS STR-014 | an invalidated level is no longer reported as a recent sweep
+  PASS STR-014 | invalidating an already invalidated level is a no-op
+  PASS STR-014 | invalidating an unknown id returns false
+  PASS STR-014 | ScanForSweep locates the sweep inside the range
+  PASS STR-014 | ScanForSweep reports the first sweeping bar
+  PASS STR-014 | ScanForSweep reports the sweep wick
+  PASS STR-014 | a range that ends before the sweep bar finds nothing
+  PASS STR-014 | empty scan result reports NO_SWEEP_IN_RANGE
+  PASS STR-014 | SIDE_NONE is not a valid sweep direction
+  PASS STR-014 | invalid direction reports INVALID_DIRECTION
+  PASS STR-014 | engine initialises with a small capacity
+  PASS STR-014 | first level fits the capacity
+  PASS STR-014 | AddLevel returns -1 when the capacity is exhausted
+  PASS STR-014 | SessionExtremes aggregates an explicit session range
+  PASS STR-014 | session high is the maximum High in range
+  PASS STR-014 | session low is the minimum Low in range
+  PASS STR-014 | an empty/inverted session range is rejected
+  PASS STR-014 | PreviousDayExtremes returns the last completed day
+  PASS STR-014 | previous-day high is the newest closed day High
+  PASS STR-014 | previous-day low is the newest closed day Low
+  PASS STR-014 | previous-day timestamp is the newest closed day bar
+  PASS STR-014 | DayExtremesAt addresses an explicit day index
+  PASS STR-014 | DayExtremesAt returns that day's High
+
+[SUITE] Zones / FVG
+  PASS FVG-001a | bullish FVG detected at the completing bar
+  PASS FVG-001b | gap flagged bullish
+  PASS FVG-001c | bullish gap upper = candle[i].low
+  PASS FVG-001d | bullish gap lower = candle[i-2].high
+  PASS FVG-001e | gap barIndex = completing candle
+  PASS FVG-001f | gap time = completing candle open time
+  PASS FVG-001g | gap carries a deterministic id
+  PASS FVG-001h | newly detected gap is not filled
+  PASS FVG-001i | idx<2 cannot complete a gap
+  PASS FVG-001j | DetectAll emits exactly one gap
+  PASS FVG-001k | DetectAll gap upper matches DetectAt
+  PASS FVG-001l | DetectAll gap lower matches DetectAt
+  PASS FVG-001m | maxOut=0 emits nothing
+  PASS FVG-002a | bearish FVG detected at the completing bar
+  PASS FVG-002b | gap flagged bearish
+  PASS FVG-002c | bearish gap upper = candle[i-2].low
+  PASS FVG-002d | bearish gap lower = candle[i].high
+  PASS FVG-003a | gap is unfilled while no later candle returns into it
+  PASS FVG-003b | filledTime stays unset while unfilled
+  PASS FVG-003c | bearish gap filled once a later candle reaches its far edge
+  PASS FVG-003d | filledTime = open time of the filling candle
+  PASS FVG-004a | unfilled bullish gap overlapping the retest band is found
+  PASS FVG-004b | filled newer gap is skipped in favour of the valid one
+  PASS FVG-004c | stale gap (older than notOlderThan) is rejected
+  PASS FVG-004d | bearish gap is valid for a sell setup
+  PASS FVG-004e | sell setup picks the bearish gap
+  PASS FVG-004f | gap nowhere near the price band is rejected
+  PASS FVG-004g | fvgId reset to SMC_ID_NONE on failure
+  PASS FVG-004h | empty gap list reports no valid gap
+
+[SUITE] Zones / OB zone (spec 1.4)
+  PASS STR-014a | candidate OB built from the opposite-direction candle
+  PASS STR-014b | OB zone upper = candle High (full range)
+  PASS STR-014c | OB zone lower = candle Low (full range)
+  PASS STR-014d | zone upper includes the wick, not just the body top
+  PASS STR-014e | zone lower includes the wick, not just the body bottom
+  PASS STR-014f | candidate starts in OB_CANDIDATE state
+  PASS STR-014g | barIndex points at the OB candle
+  PASS STR-014h | OB time = OB candle open time
+  PASS STR-014i | OB side = trade side (demand for a buy)
+
+[SUITE] Zones / OB mitigation (first wick touch)
+  PASS STR-015a | manager initialises
+  PASS STR-015b | validated OB registered
+  PASS STR-015c | registered OB is fresh
+  PASS STR-015d | the first wick-touch bar newly mitigates exactly one OB
+  PASS STR-015e | mitigated OB still addressable by id
+  PASS STR-015f | OB state = OB_MITIGATED
+  PASS STR-015g | mitigated OB is no longer fresh
+  PASS STR-015h | mitigatedTime = open time of the touching candle
+  PASS STR-015i | demand zone records the upper edge as the first-touch price
+  PASS STR-015j | touchCount = 1 after the first touch
+  PASS STR-015k | non-touching bar mitigates nothing
+  PASS STR-015l | mitigated OB never becomes fresh again
+
+[SUITE] Zones / OB partial touch
+  PASS STR-016a | manager initialises
+  PASS STR-016b | fixture really is a partial touch (wick never reaches the zone low)
+  PASS STR-016c | fixture closes back above the zone (no full fill)
+  PASS STR-016d | partial wick touch still mitigates the OB
+  PASS STR-016e | OB mitigated on a partial touch, no full fill required
+  PASS STR-016f | partially mitigated OB is not fresh
+
+[SUITE] Zones / OB untouched
+  PASS STR-017a | manager initialises
+  PASS STR-017b | untouched bar mitigates nothing
+  PASS STR-017c | second untouched bar mitigates nothing
+  PASS STR-017d | OB remains OB_FRESH
+  PASS STR-017e | IsFresh reports true
+  PASS STR-017f | touchCount stays zero
+  PASS STR-017g | no mitigatedTime recorded
+
+[SUITE] Zones / OB persistence across restart
+  PASS STR-018a | first manager session initialises
+  PASS STR-018b | persisted record read back
+  PASS STR-018c | record persisted in OB_MITIGATED state
+  PASS STR-018d | second manager session initialises
+  PASS STR-018e | persisted OB re-registered after restart
+  PASS STR-018f | persisted id is stable across the restart
+  PASS STR-018g | restored OB addressable by its id
+  PASS STR-018h | mitigated state restored (never resurrected as fresh)
+  PASS STR-018i | restored OB is not fresh
+  PASS STR-018j | mitigatedTime survives the restart
+  PASS STR-018k | mitigationPrice survives the restart
+  PASS STR-018l | touchCount survives the restart
+  PASS STR-018m | replayed mitigation bar newly mitigates nothing
+  PASS STR-018n | later retest bar newly mitigates nothing
+  PASS STR-018o | state is still OB_MITIGATED after replay
+  PASS STR-018p | mitigatedTime is never rewritten by later bars
+  PASS STR-018q | freshness is never restored
+
+[SUITE] Zones / OB qualification gate
+  PASS STR-019a | qualifying OB without FVG is rejected
+  PASS STR-019b | reject reason = REJ_FVG_NOT_VALID
+  PASS STR-020a | OB without displacement is rejected
+  PASS STR-020b | reject reason = REJ_OB_NOT_VALID (no displacement)
+  PASS STR-020c | displacement without the required BOS is rejected
+  PASS STR-020d | reject reason = REJ_BOS_NOT_CONFIRMED
+  PASS OBX-001a | fully evidenced OB is accepted
+  PASS OBX-001b | reason reset to REJ_NONE on success
+  PASS OBX-002a | OB without a liquidity hunt is rejected
+  PASS OBX-002b | reject reason = REJ_NO_LIQUIDITY_SWEEP
+  PASS OBX-003a | buy OB against bearish HTF bias is rejected
+  PASS OBX-003b | reject reason = REJ_NO_HTF_BIAS
+  PASS OBX-004a | zero-height OB zone is rejected
+  PASS OBX-004b | reject reason = REJ_OB_NOT_VALID (degenerate zone)
+
+[SUITE] Zones / OB detector + manager helpers
+  PASS OBX-005a | buy OB = last bearish candle before the bullish displacement
+  PASS OBX-005b | sell OB = last bullish candle before the bullish displacement
+  PASS OBX-005c | no opposite candle exists before index 0
+  PASS OBX-006a | single strong bullish candle is displacement
+  PASS OBX-006b | window containing a bearish candle is not displacement
+  PASS OBX-006c | rising window is not bearish displacement
+  PASS OBX-006d | reversed window is rejected
+  PASS OBX-007a | manager initialises
+  PASS OBX-007b | each registered OB gets a distinct id
+  PASS OBX-007c | freshest fresh OB overlapping the band is found
+  PASS OBX-007d | the newest fresh OB wins
+  PASS OBX-007e | no fresh sell OB exists
+  PASS OBX-007f | mitigated OB is skipped, the older fresh OB is returned
+  PASS OBX-007g | fallback is the remaining fresh OB
+  PASS OBX-007h | mitigated OB is not fresh
+  PASS OBX-007i | untouched OB is still fresh
+  PASS OBX-007j | Init(0) is rejected
+  PASS OBX-007k | both blocks are stored
+  PASS OBX-007l | Reset clears the store
+
+[SUITE] Zones / POI
+  PASS POI-001a | POI manager initialises
+  PASS POI-001b | OB+FVG POI registered
+  PASS POI-001c | OB-only POI registered
+  PASS POI-001d | POI read back by id
+  PASS POI-001e | POI upper = max(OB high, FVG upper)
+  PASS POI-001f | POI lower = min(OB low, FVG lower)
+  PASS POI-001g | POI references its OB
+  PASS POI-001h | POI references its FVG
+  PASS POI-001i | registered POI is active
+  PASS POI-001j | POI side = OB side
+  PASS POI-001k | POI carries the HTF bias
+  PASS POI-001l | POI carries the HTF timeframe
+  PASS POI-001m | OB-only POI read back
+  PASS POI-001n | OB-only POI upper = OB high
+  PASS POI-001o | OB-only POI lower = OB low
+  PASS POI-001p | OB-only POI has no FVG reference
+  PASS POI-001q | price inside the demand POI with matching bias is found
+  PASS POI-001r | the demand POI is returned
+  PASS POI-001s | bias mismatch is rejected
+  PASS POI-001t | side mismatch is rejected
+  PASS POI-001u | price outside every POI is rejected
+  PASS POI-001v | POI deactivated
+  PASS POI-001w | deactivated POI is no longer returned
+  PASS POI-002a | buy POI tested: wick entered, closed back above the zone
+  PASS POI-002b | buy POI not reacted: candle closed inside the zone
+  PASS POI-002c | buy POI not tested: price never entered the zone
+  PASS POI-002d | sell POI tested: wick entered, closed back below the zone
+  PASS POI-002e | sell POI not reacted: candle closed inside the zone
+  PASS POI-002f | undefined trade side is rejected
+  PASS POI-002g | degenerate POI zone is rejected
+
+[SUITE] EXE-009 spread gate
+  PASS EXE-009a | spread 10pt within a 50pt limit is allowed
+  PASS EXE-009b | SpreadOk reports the observed spread
+  PASS EXE-009c | spread 60pt above a 50pt limit is rejected
+  PASS EXE-009d | rejected spread is still reported
+  PASS EXE-009e | spread exactly at the limit is allowed (<=)
+  PASS EXE-009f | limit 0 disables the spread gate instead of rejecting everything
+  PASS EXE-009g | observed spread reported even when unlimited
+  PASS EXE-009h | negative spread (corrupt data) is rejected
+  PASS EXE-009i | invalid symbol specs fail the spread gate closed
+
+[SUITE] EXE-012 magic filtering
+  PASS EXE-012a | base+strategy1 magic is owned
+  PASS EXE-012b | base+strategy2 magic is owned
+  PASS EXE-012c | base+strategy3 magic is owned
+  PASS EXE-012d | the executor's own magic is owned
+  PASS EXE-012e | base+4 is outside the strategy id range and is NOT owned
+  PASS EXE-012f | zero magic (manual / unset) is NOT owned
+  PASS EXE-012g | negative magic is NOT owned
+  PASS EXE-012h | a foreign EA magic is NOT owned
+  PASS EXE-012i | an unset base magic owns nothing (fail closed)
+  PASS EXE-012j | CTradeExecutor::MagicOwned agrees with CPositionManager::OwnsMagic
+  PASS EXE-012k | CTradeExecutor::MagicOwned rejects foreign magic too
+
+[SUITE] EXE-STOP stop-loss validation
+  PASS EXE-STOPa | BUY: stop below entry and tp above entry is valid
+  PASS EXE-STOPb | SELL: stop above entry and tp below entry is valid
+  PASS EXE-STOPc | BUY with the stop ABOVE entry is rejected
+  PASS EXE-STOPd | BUY with the stop AT the entry is rejected (equality is no stop)
+  PASS EXE-STOPe | BUY with stop=0 is rejected (rule 1: no SL, no order)
+  PASS EXE-STOPf | SELL with the stop BELOW entry is rejected
+  PASS EXE-STOPg | BUY with the tp on the loss side is rejected
+  PASS EXE-STOPh | an undefined side is rejected
+  PASS EXE-STOPi | a zero entry price is rejected
+  PASS EXE-STOPj | tp=0 with TP enabled means 'no tp' and is accepted
+  PASS EXE-STOPk | 100pt stop distance satisfies a 10pt broker minimum
+  PASS EXE-STOPl | required points = SYMBOL_TRADE_STOPS_LEVEL
+  PASS EXE-STOPm | actual points are computed from the symbol point size
+  PASS EXE-STOPn | 5pt stop distance is rejected by a 10pt broker minimum
+  PASS EXE-STOPo | rejected actual distance is reported
+  PASS EXE-STOPp | distance exactly at the broker minimum is accepted
+  PASS EXE-STOPq | broker minimum 0 still requires a non-zero distance
+  PASS EXE-STOPr | required points is 0 when the broker declares none
+  PASS EXE-STOPs | a zero stop distance is rejected even with no broker minimum
+  PASS EXE-STOPt | unusable point size fails the distance gate closed
+  PASS EXE-STOPu | a stop 10pt from price is inside the 20pt freeze band
+  PASS EXE-STOPv | freeze requirement reported
+  PASS EXE-STOPw | a stop 100pt from price is outside the freeze band
+
+[SUITE] EXE-VOL volume + risk budget
+  PASS EXE-VOLa | the broker minimum volume has a valid shape
+  PASS EXE-VOLb | a step-multiple volume has a valid shape
+  PASS EXE-VOLc | volume below the broker minimum is rejected
+  PASS EXE-VOLd | volume that is not a multiple of the step is rejected
+  PASS EXE-VOLe | volume above the broker maximum is rejected
+  PASS EXE-VOLf | zero volume is rejected
+  PASS EXE-VOLg | negative volume is rejected
+  PASS EXE-VOLh | invalid symbol specs fail the volume gate closed
+  PASS EXE-VOLi | min lot 0.01 x 500 = 5.00 stays inside a 10.00 budget
+  PASS EXE-VOLj | min lot 0.01 x 500 = 5.00 EXCEEDS a 3.00 budget -> reject, never raise risk
+  PASS EXE-VOLk | a volume whose risk exceeds the budget is rejected
+  PASS EXE-VOLL | a zero risk budget rejects every volume (fail closed)
+  PASS EXE-VOLm | zero volume is rejected by the budget gate too
+  PASS EXE-VOLn | risk per lot = stop distance in ticks x tick value
+
+[SUITE] EXE-004 duplicate signal key
+  PASS EXE-004a | no deduper means no duplicate gate
+  PASS EXE-004b | a signal key that was never seen is accepted
+  PASS EXE-004c | an empty key means 'no key supplied' and is accepted
+  PASS EXE-004d | first registration of a signal key succeeds
+  PASS EXE-004e | the registered key is present
+  PASS EXE-004f | the same signal key can never be registered twice
+  PASS EXE-004g | a duplicate signal key is rejected by the validator gate
+  PASS EXE-004h | the duplicate rejection carries a detail string
+  PASS EXE-004i | a different signal key is still accepted
+  PASS EXE-004j | validation is side-effect free: it does not register the key
+
+[SUITE] EXE-FILL filling mode
+  PASS EXE-FILLa | empty symbol resolves to ORDER_FILLING_RETURN, not FOK
+  PASS EXE-FILLb | unknown symbol resolves to ORDER_FILLING_RETURN, not FOK
+  PASS EXE-FILLc | the executor's cached filling mode falls back to RETURN
+  PASS EXE-FILLd | TRADE_RETCODE_DONE is a success
+  PASS EXE-FILLe | TRADE_RETCODE_DONE_PARTIAL is a (partial) success
+  PASS EXE-FILLf | a requote is not a success
+  PASS EXE-FILLg | a requote is retryable
+  PASS EXE-FILLh | a price change is retryable
+  PASS EXE-FILLi | insufficient margin is NOT retryable
+
+[SUITE] EXE-PATH fail-closed guards
+  PASS EXE-PATHa | ExecuteMarket refuses a risk plan that is not valid
+  PASS EXE-PATHb | the refusal reason is REJ_INVALID_STOP_LOSS
+  PASS EXE-PATHc | the refusal carries a detail string
+  PASS EXE-PATHd | no ticket is reported for a refused order
+  PASS EXE-PATHe | no deal ticket is reported for a refused order
+  PASS EXE-PATHf | no filled volume is reported
+  PASS EXE-PATHg | ExecuteMarket refuses a plan with stopPrice=0
+  PASS EXE-PATHh | a zero stop is reported as REJ_INVALID_STOP_LOSS
+  PASS EXE-PATHi | ExecuteMarket refuses a zero-volume plan
+  PASS EXE-PATHj | a zero volume is reported as REJ_VOLUME_INVALID
+  PASS EXE-PATHk | ModifyStop refuses an unknown position ticket
+  PASS EXE-PATHl | the refused modification carries a detail string
+  PASS EXE-PATHm | ClosePosition refuses an unknown position ticket
+  PASS EXE-PATHn | a fresh position manager manages nothing
+  PASS EXE-PATHo | an unregistered ticket is not managed
+  PASS EXE-PATHp | forgetting an unknown ticket returns false
+  PASS EXE-PATHq | [live tester] ManagePosition on a missing ticket returns false
+  PASS EXE-PATHr | the missing position is reported as 'position_missing'
+  PASS EXE-PATHs | [live tester] open risk of an empty book is 0.0
+
+[SUITE] EXE-REC recovery persistence
+  PASS EXE-RECa | recovery manager initialises
+  PASS EXE-RECb | the journal path is reported (recovery_<magic>.dat)
+  PASS EXE-RECc | a missing journal loads as a clean state (first run)
+  PASS EXE-RECd | campaign record saved
+  PASS EXE-ReCe | OB first-touch mitigation saved
+  PASS EXE-RECf | scale-in marker saved
+  PASS EXE-RECg | re-saving the same scale-in marker is idempotent
+  PASS EXE-RECg2 | the idempotent save did not duplicate the marker
+  PASS EXE-RECg3 | a superseding campaign record is appended
+  PASS EXE-RECh | a second manager initialises on the same journal
+  PASS EXE-RECi | campaigns load from the journal
+  PASS EXE-RECj | one campaign id produces exactly one in-memory record (last wins)
+  PASS EXE-RECk | the saved campaign is found by id
+  PASS EXE-RECl | campaign id round-trips
+  PASS EXE-RECm | symbol round-trips
+  PASS EXE-RECn | entry type round-trips
+  PASS EXE-RECo | side round-trips
+  PASS EXE-RECp | the newest state wins (append-only journal)
+  PASS EXE-RECq | budget round-trips
+  PASS EXE-RECr | current risk round-trips
+  PASS EXE-RECs | stop price round-trips
+  PASS EXE-RECt | initial entry round-trips
+  PASS EXE-RECu | OB state blob round-trips
+  PASS EXE-RECv | the free-text note round-trips (tab-safe)
+  PASS EXE-RECw | OB mitigations load
+  PASS EXE-RECx | a persisted OB stays mitigated across a restart (STR-018)
+  PASS EXE-RECy | an unknown OB is not mitigated
+  PASS EXE-RECz | the mitigation record is readable
+  PASS EXE-RECaa | mitigation price round-trips
+  PASS EXE-RECab | touch count round-trips
+  PASS EXE-RECac | the scale-in marker survives the restart
+  PASS EXE-RECad | the same scale-in cannot be claimed twice after a restart
+  PASS EXE-RECae | a new scale-in key can still be claimed
+  PASS EXE-RECaf | SaveCampaign rejects an invalid campaign id
+  PASS EXE-RECag | SaveScaleInMarker rejects an invalid campaign id
+  PASS EXE-RECah | SaveScaleInMarker rejects an empty key
+  PASS EXE-RECai | test journal can be created
+  PASS EXE-RECaj | a damaged journal still loads
+  PASS EXE-RECak | both valid records survive; the truncated one is ignored
+  PASS EXE-RECal | malformed + unknown lines are counted, not silently accepted
+  PASS EXE-RECam | the first valid record loaded
+  PASS EXE-RECan | the record after the damage loaded
+  PASS EXE-RECao | post-damage record fields are intact
+  PASS EXE-RECap | empty blob decodes back to ""
+  PASS EXE-RECaq | an uninitialised manager cannot load
+  PASS EXE-RECar | an uninitialised manager cannot save
+  PASS EXE-RECas | no recovery flag is raised before reconciliation
+  PASS EXE-RECat | the recovery detail is empty before reconciliation
+
+[SUITE] EXE-TX in-flight request accounting
+  PASS EXE-TXa | a fresh handler has no pending request
+  PASS EXE-TXb | a fresh handler has no confirmed request
+  PASS EXE-TXc | a fresh handler has no rejected request
+  PASS EXE-TXd | an in-flight request can be queued
+  PASS EXE-TXe | re-queueing the same order ticket is accepted
+  PASS EXE-TXf | the same order ticket is tracked exactly once
+  PASS EXE-TXg | an order without a ticket is not queued
+  PASS EXE-TXh | the queued request is retrievable
+  PASS EXE-TXi | a queued request starts in the PENDING state
+  PASS EXE-TXj | the requested volume is remembered
+  PASS EXE-TXk | with no deal confirmed, the whole request is unfilled
+  PASS EXE-TXl | an unknown order has no unfilled volume
+  PASS EXE-TXm | Reset clears all in-flight state
+  PASS EXE-TXn | Reset forgets the queued request
+
+[SUITE] Analytics / TradeJournal — basics
+  PASS JRN-001 | journal rejects a NULL config
+  PASS JRN-002 | rejected journal is not initialised
+  PASS JRN-003 | journal initialises with a valid config
+  PASS JRN-004 | fresh journal is empty
+  PASS JRN-005 | fresh journal has no closed trades
+  PASS JRN-006 | profit factor of an empty journal is 0
+  PASS JRN-007 | win rate of an empty journal is 0
+  PASS JRN-008 | max drawdown of an empty journal is 0
+  PASS JRN-020 | all appended entries are stored
+  PASS JRN-021 | per-symbol filter EURUSD
+  PASS JRN-022 | per-symbol filter XAUUSD
+  PASS JRN-023 | per-symbol filter unknown symbol
+  PASS JRN-024 | Get(1) succeeds
+  PASS JRN-025 | Get(1) returns the right symbol
+  PASS JRN-026 | Get(1) returns the right event
+  PASS JRN-027 | Get(1) returns the right profit
+  PASS JRN-028 | Get(1) returns the right ticket
+  PASS JRN-029 | Get(-1) is rejected
+  PASS JRN-030 | Get(out of range) is rejected
+  PASS JRN-031 | Flush with file logging disabled succeeds
+  PASS JRN-032 | Flush does not drop journal entries
+  PASS JRN-033 | second Flush is idempotent
+  PASS JRN-034 | second Flush does not drop entries
+
+[SUITE] Analytics / TradeJournal — realised statistics
+  PASS JRN-040 | CLOSE and PARTIAL_CLOSE are both realised trades
+  PASS JRN-041 | wins: 4 profitable realised trades
+  PASS JRN-042 | losses: 3 losing realised trades
+  PASS JRN-043 | gross profit = 375
+  PASS JRN-044 | gross loss is a positive magnitude = 175
+  PASS JRN-045 | net profit = 200
+  PASS JRN-046 | profit factor = grossProfit/grossLoss = 2.142857...
+  PASS JRN-047 | win rate = wins/(wins+losses), break-even excluded
+  PASS JRN-048 | largest win = 200
+  PASS JRN-049 | largest loss is a positive magnitude = 100
+  PASS JRN-050 | max drawdown of the realised curve = 250-150 = 100
+  PASS JRN-051 | profit factor with no losses is capped at SMC_PROFIT_FACTOR_MAX
+  PASS JRN-052 | win rate with only winners is 100%
+  PASS JRN-053 | monotonic winners have no drawdown
+
+[SUITE] Analytics / SignalLogger
+  PASS SIG-001 | signal logger rejects a NULL config
+  PASS SIG-002 | signal logger initialises
+  PASS SIG-003 | no approvals initially
+  PASS SIG-004 | no rejections initially
+  PASS SIG-005 | last rejection is empty initially
+  PASS SIG-010 | approved counter increments
+  PASS SIG-011 | rejections unaffected by an approval
+  PASS SIG-012 | approved counter unaffected by rejections
+  PASS SIG-013 | rejected counter counts every rejection
+  PASS SIG-014 | duplicate rejection reasons are counted individually
+  PASS SIG-015 | each reason has its own counter
+  PASS SIG-016 | unused rejection reason stays at zero
+  PASS SIG-017 | REJ_NONE is never counted for approvals
+  PASS SIG-018 | every decided setup is buffered for Flush
+  PASS SIG-019 | pending record is not an approval
+  PASS SIG-020 | pending record is not a rejection
+  PASS SIG-021 | pending record is not buffered
+  PASS SIG-022 | Reject() increments the rejection counter
+  PASS SIG-023 | Reject() records the rejection reason
+  PASS SIG-024 | Reject() buffers its explanation
+  PASS SIG-025 | last rejection carries the reason text
+  PASS SIG-026 | last rejection carries the symbol
+  PASS SIG-027 | Flush with file logging disabled succeeds
+  PASS SIG-028 | Flush keeps counters
+  PASS SIG-029 | Flush keeps rejection counters
+  PASS SIG-030 | Flush with file logging disabled keeps the in-memory buffer
+
+[SUITE] Analytics / SignalLogger — explanation
+  PASS SIG-040 | explanation contains the symbol
+  PASS SIG-041 | explanation contains the strategy
+  PASS SIG-042 | explanation contains the HTF bias
+  PASS SIG-043 | explanation contains the decision
+  PASS SIG-044 | explanation contains the side
+  PASS SIG-045 | approved explanation carries no rejection reason
+  PASS SIG-046 | rejected explanation has the symbol
+  PASS SIG-047 | rejected explanation has the strategy
+  PASS SIG-048 | rejected explanation has the bias
+  PASS SIG-049 | rejected explanation has the decision
+  PASS SIG-050 | rejected explanation has the reason
+
+[SUITE] Analytics / PerformanceMetrics — equity and drawdown
+  PASS MET-001 | fresh metrics have no equity
+  PASS MET-002 | fresh metrics have no peak
+  PASS MET-003 | fresh metrics have no drawdown
+  PASS MET-004 | gate cannot breach without an equity baseline
+  PASS MET-005 | equity sample becomes current equity
+  PASS MET-006 | first equity sample becomes the peak
+  PASS MET-007 | peak tracks the highest equity
+  PASS MET-008 | current equity follows the last sample
+  PASS MET-009 | peak never decreases
+  PASS MET-010 | drawdown = (12000-9000)/12000 = 25%
+  PASS MET-011 | expectancy is 0 with no closed trades
+  PASS MET-012 | realised loss applied to the equity baseline
+  PASS MET-013 | drawdown after the realised loss = 1.5%
+  PASS MET-014 | expectancy of one losing trade = -150
+  PASS MET-015 | equity sample overwrites the derived value
+  PASS MET-016 | expectancy unaffected by equity samples
+
+[SUITE] Analytics / PerformanceMetrics — daily loss gate
+  PASS MET-020 | daily realised P&L accumulates losses
+  PASS MET-021 | trades today counter
+  PASS MET-022 | day opening equity is captured
+  PASS MET-023 | 1.5% daily loss breaches a 1.0% limit
+  PASS MET-024 | 1.5% daily loss does not breach a 2.0% limit
+  PASS MET-025 | a 0% limit disables the gate
+  PASS MET-026 | a negative limit disables the gate
+  PASS MET-027 | daily realised P&L accumulates profits
+  PASS MET-028 | profit never breaches the loss gate
+  PASS MET-029 | equity-only loss is measured against day opening equity
+  PASS MET-030 | no realised money in that scenario
+  PASS MET-031 | 3% equity loss breaches a 2.5% limit
+  PASS MET-032 | limit reached exactly is breached (>=)
+  PASS MET-033 | 3% equity loss does not breach a 3.1% limit
+  PASS MET-034 | gate is breached before the reset
+  PASS MET-035 | ResetDay clears the daily realised P&L
+  PASS MET-036 | ResetDay clears the trade counter
+  PASS MET-037 | ResetDay re-anchors the day opening equity on current equity
+  PASS MET-038 | gate is clear after the reset
+  PASS MET-039 | ResetDay does not change all-time expectancy
+
+[SUITE] Analytics / PerformanceMetrics — day rollover
+  PASS MET-040 | 2% loss breaches the 1% limit on day one
+  PASS MET-041 | new day clears the daily realised P&L
+  PASS MET-042 | new day clears the trade counter
+  PASS MET-043 | first equity sample of the new day is its opening equity
+  PASS MET-044 | new day is not breached
+  PASS MET-045 | expectancy is all-time, not per day
+  PASS MET-046 | all-time closed trade counter survives rollover
+  PASS MET-047 | day two loss is measured against the day two baseline
+  PASS MET-048 | expectancy = (-200 + -150) / 2 = -175
+  PASS MET-049 | closed trade counter increments
+
+[SUITE] UI / Dashboard + ChartObjects — enable gates
+  PASS UI-001 | dashboard rejects a NULL config
+  PASS UI-002 | dashboard init succeeds even when disabled
+  PASS UI-003 | disabled dashboard reports Enabled()=false
+  PASS UI-004 | disabled dashboard creates no rows or chart objects
+  PASS UI-005 | enabled dashboard initialises
+  PASS UI-006 | enabled dashboard reports Enabled()=true
+  PASS UI-010 | chart objects reject a NULL config
+  PASS UI-011 | chart objects init succeeds even when disabled
+  PASS UI-012 | disabled renderer reports Enabled()=false
+  PASS UI-013 | disabled renderer tracks no chart objects
+  PASS UI-014 | RemoveAll leaves no tracked objects
+  PASS UI-015 | enabled renderer initialises
+  PASS UI-016 | enabled renderer reports Enabled()=true
+
+[SUITE] RISK LAYER
+
+[SUITE] RISK-001 budget = RiskPercent of equity
+  PASS RISK-001a | CCampaignRisk::Init(1.0%) succeeds
+  PASS RISK-001b | configured campaign risk percent is 1.0
+  PASS RISK-001c | 1.0% of 10000 equity budgets exactly 100.0
+  PASS RISK-001d | 1.0% of 20000 equity budgets exactly 200.0
+  PASS RISK-001e | requesting 1.5% is clamped to the 1.0% hard ceiling (never raises risk)
+  PASS RISK-001f | clamped 1.5% config still budgets 100.0 on 10000 equity, not 150.0
+  PASS RISK-001g | zero equity yields a zero budget
+  PASS RISK-001h | negative equity yields a zero budget (fail closed)
+
+[SUITE] RISK-009 equity change recalculates the budget
+  PASS RISK-009a | equity 10000 at 1% -> budget 100.0
+  PASS RISK-009b | equity 12000 at 1% -> budget 120.0 (new campaign uses CURRENT equity)
+  PASS RISK-009c | equity 9000 at 1% -> budget 90.0 (equity drop shrinks the budget)
+
+[SUITE] RISK-002/003/004 campaign risk accounting
+  PASS RISK-002a | campaign is created with a non-zero id
+  PASS RISK-002b | the new campaign is readable by id
+  PASS RISK-002c | campaign budget = 1% of 10000 equity = 100.0
+  PASS RISK-002d | campaign starts in CAMP_INITIAL_ENTRY state
+  PASS RISK-002e | campaign stores the trade side
+  PASS RISK-002f | initial position risk 60.0 is accepted
+  PASS RISK-002g | a zero-risk query is always allowed inside the budget
+  PASS RISK-002h | after risking 60.0 of 100.0 the remainder is exactly 40.0
+  PASS RISK-002i | total open risk is the sum of recorded position risks
+  PASS RISK-003a | additional risk 45.0 on a 40.0 remainder is rejected
+  PASS RISK-003b | rejection reason is REJ_RISK_LIMIT_EXCEEDED
+  PASS RISK-003c | the 105 total would breach the 100 budget, so the position is not recorded
+  PASS RISK-003d | a rejected scale-in leaves total open risk unchanged at 60.0
+  PASS RISK-004a | additional risk exactly equal to the remainder is accepted (<=, not <)
+  PASS RISK-004b | scale-in risk 40.0 on a 40.0 remainder is recorded
+  PASS RISK-004c | total open risk is now exactly the 100.0 budget
+  PASS RISK-004d | the value copy still reports the pre-booking 100.0 remainder
+  PASS RISK-004e | the live campaign has zero budget remaining after a full-size scale-in
+  PASS RISK-004f | two position risks are recorded
+  PASS RISK-004g | the second position is counted as one scale-in
+  PASS RISK-004h | initial risk money is the first recorded position risk
+  PASS RISK-004i | a duplicate ticket is rejected (no double counting)
+  PASS RISK-004j | duplicate ticket rejection reason is REJ_DUPLICATE_SIGNAL
+
+[SUITE] RISK-005 minimum lot exceeds the risk budget
+  PASS RISK-005a | minimum lot risk 100.0 on a 50.0 budget is rejected
+  PASS RISK-005b | reason names MIN_LOT_EXCEEDS_RISK_BUDGET
+  PASS RISK-005c | no volume is returned on rejection
+  PASS RISK-005d | no risk is consumed on rejection
+  PASS RISK-005e | a budget that exactly covers the minimum lot is accepted
+  PASS RISK-005f | volume is the broker minimum 1.0 lot
+  PASS RISK-005g | actual risk at 1.0 lot and a 100-tick stop is exactly 100.0
+
+[SUITE] RISK-006 invalid stop-loss side
+  PASS RISK-006a | BUY with stop AT entry is rejected
+  PASS RISK-006b | BUY rejection reason is STOP_NOT_BELOW_ENTRY
+  PASS RISK-006c | BUY with stop ABOVE entry is rejected
+  PASS RISK-006d | BUY rejection reason is STOP_NOT_BELOW_ENTRY
+  PASS RISK-006e | SELL with stop AT entry is rejected
+  PASS RISK-006f | SELL rejection reason is STOP_NOT_ABOVE_ENTRY
+  PASS RISK-006g | SELL with stop BELOW entry is rejected
+  PASS RISK-006h | SELL rejection reason is STOP_NOT_ABOVE_ENTRY
+  PASS RISK-006i | control: a BUY with stop below entry and a 100.0 budget is sized
+  PASS RISK-006j | control volume is 1.0 lot (0.0100 stop = 100 ticks = 100.0 money)
+  PASS RISK-006k | control actual risk is exactly 100.0
+
+[SUITE] RISK-007 broker stop-level distance
+  PASS RISK-007a | 0.01000 of price at point 0.00001 is 1000 points
+  PASS RISK-007b | 0.00100 of price at point 0.00001 is 100 points
+  PASS RISK-007c | zero price distance is zero points
+  PASS RISK-007d | an unusable point size reports zero points (fail closed)
+  PASS RISK-007e | stop distance 100pt meets the broker minimum of 100pt (>= is allowed)
+  PASS RISK-007f | required points are reported as 100
+  PASS RISK-007g | actual points are reported as 100
+  PASS RISK-007h | stop distance 50pt below the 100pt broker minimum is rejected
+  PASS RISK-007i | the failed case still reports required=100
+  PASS RISK-007j | the failed case reports actual=50
+  PASS RISK-007k | no broker minimum: a 1-point stop distance passes
+  PASS RISK-007l | zero required points reported
+  PASS RISK-007m | one point actual distance reported
+  PASS RISK-007n | a stop AT entry is rejected even when the broker declares no minimum
+  PASS RISK-007o | invalid symbol specs fail the stop-distance gate closed
+  . RISK-007: CRiskManager::BuildPlan stop-distance gate needs a live registry -> tester-only
+
+[SUITE] RISK-008 symbol tick value changes sizing
+  PASS RISK-008a | tickValue 1.0 symbol is sized
+  PASS RISK-008b | tickValue 2.0 symbol is sized
+  PASS RISK-008c | tickValue 10.0 symbol is sized
+  PASS RISK-008d | tickValue 1.0 -> 1.00 lot for a 100.0 budget at a 100-tick stop
+  PASS RISK-008e | tickValue 2.0 -> exactly half the volume (0.50 lot)
+  PASS RISK-008f | tickValue 10.0 -> exactly one tenth of the volume (0.10 lot)
+  PASS RISK-008g | 2x tick value halves the sized volume (after step rounding)
+  PASS RISK-008h | 10x tick value divides the sized volume by ten (after step rounding)
+  PASS RISK-008i | tickValue 1.0 actual risk consumes the full 100.0 budget
+  PASS RISK-008j | tickValue 2.0 actual risk still consumes the full 100.0 budget
+  PASS RISK-008k | tickValue 10.0 actual risk still consumes the full 100.0 budget
+  PASS RISK-008l | the same budget produces the same planned loss regardless of tick value
+  PASS RISK-008m | the same budget produces the same planned loss regardless of tick value
+
+[SUITE] RISK-010 partial fill risk reconciliation
+  PASS RISK-010a | 50% fill of a 100.0 risk plan is exactly 50.0 risk
+  PASS RISK-010b | 25% fill of a 100.0 risk plan is exactly 25.0 risk
+  PASS RISK-010c | 100% fill records the full planned 100.0 risk
+  PASS RISK-010d | a zero fill records zero risk
+  PASS RISK-010e | campaign is created for the reconciliation check
+  PASS RISK-010f | the half-fill reconciled risk is booked against the campaign
+  PASS RISK-010g | booking 50.0 on a 100.0 budget leaves exactly 50.0 for further scale-ins
+
+[SUITE] RISK-011 campaign restore after restart
+  PASS RISK-011a | RestoreCampaign accepts a persisted campaign
+  PASS RISK-011b | exactly one campaign exists after restore
+  PASS RISK-011c | the restored campaign is readable by its persisted id
+  PASS RISK-011d | restored id matches the persisted id (no re-issue)
+  PASS RISK-011e | restored state is CAMP_SCALING_BLOCKED
+  PASS RISK-011f | restored side is SELL
+  PASS RISK-011g | restored entry type is ENTRY_TYPE_2
+  PASS RISK-011h | restored symbol matches
+  PASS RISK-011i | restored budget is the persisted 250.0
+  PASS RISK-011j | restored stop price is the persisted 1.10100
+  PASS RISK-011k | restored initial entry is the persisted 1.10000
+  PASS RISK-011l | restored open time is the persisted time
+  PASS RISK-011m | restored scaling-block flag is true
+  PASS RISK-011n | restored scaling release price is persisted
+  PASS RISK-011o | the restored campaign honours the persisted scaling block
+  PASS RISK-011p | restoring an already-present id returns false
+  PASS RISK-011q | no duplicate campaign is created
+  PASS RISK-011r | a restored campaign starts with zero recorded open risk (positions re-reconciled later)
+
+[SUITE] RISK-012 campaign count gate / budget guard
+  PASS RISK-012a | the campaign limit from config (2) is in force
+  PASS RISK-012b | first campaign (EURUSD) is created
+  PASS RISK-012c | second campaign (XAUUSD) is created
+  PASS RISK-012d | the two campaigns have distinct ids
+  PASS RISK-012e | two campaigns are tracked
+  PASS RISK-012f | both campaigns count as active
+  PASS RISK-012g | the third concurrent campaign is refused with id 0
+  PASS RISK-012h | campaign refusal reason is REJ_CAMPAIGN_LIMIT
+  PASS RISK-012i | a refused campaign is not added to the campaign list
+  PASS RISK-012j | EURUSD has an active campaign
+  PASS RISK-012k | XAUUSD has an active campaign
+  PASS RISK-012l | the refused symbol has no campaign
+  PASS RISK-012m | booking the full 100.0 budget is accepted exactly once
+  PASS RISK-012n | a zero-risk query still succeeds when the budget is exhausted
+  PASS RISK-012o | no budget remains after booking the full amount
+  PASS RISK-012p | any further risk on an exhausted campaign is refused
+  PASS RISK-012q | exhausted-budget refusal reason is REJ_RISK_LIMIT_EXCEEDED
+  . RISK-012: CPortfolioRisk equity cap (AllowAdditionalRisk/DailyLossLimitBreached) -> live tester only
+
+[SUITE] RISK-ROUND volume rounds DOWN, risk never increases
+  PASS RISK-ROUNDa | 0.339 rounds DOWN to 0.33 at step 0.01
+  PASS RISK-ROUNDb | 0.301 rounds DOWN to 0.30 at step 0.01
+  PASS RISK-ROUNDc | an exact step multiple is unchanged
+  PASS RISK-ROUNDd | rounded volume never exceeds the requested volume
+  PASS RISK-ROUNDe | rounded volume never exceeds the requested volume at step 0.1
+  PASS RISK-ROUNDf | a 33.333 budget is sizeable at a 100.0 money/lot stop
+  PASS RISK-ROUNDg | raw 0.33333 lot is rounded DOWN to 0.33
+  PASS RISK-ROUNDh | the recomputed risk is exactly 33.0 (0.33 lot * 100.0)
+  PASS RISK-ROUNDi | recomputed risk never exceeds the requested budget
+  PASS RISK-ROUNDj | 0.33 is a valid multiple of the 0.01 step
+  PASS RISK-ROUNDk | 0.335 is not a multiple of the 0.01 step
+
+[SUITE] SESSION LAYER
+
+[SUITE] SES-001 London session window
+  PASS SES-001a | session manager initialises with the reference config
+  PASS SES-001b | session configuration is reported valid
+  PASS SES-001c | winter London zone offset is 0 hours (GMT)
+  PASS SES-001d | London is active at 2024-01-15 10:00 UTC (inside 08:00-16:30 GMT)
+  PASS SES-001e | ActiveSession reports SESSION_LONDON
+  PASS SES-001f | entries are allowed at 2024-01-15 10:00 UTC
+  PASS SES-001g | 08:00 start is exclusive: 07:59 GMT is outside the London window
+  PASS SES-001h | 08:00 GMT is the inclusive start of the London window
+  PASS SES-001i | 16:29 GMT is still inside the London window
+  PASS SES-001j | 16:30 GMT is the exclusive end of the London window
+  PASS SES-001k | 14:00 GMT is inside the London window
+  PASS SES-001l | 18:00 GMT is outside the London window
+
+[SUITE] SES-002 New York session window
+  PASS SES-002a | session manager initialises with the NY clock
+  PASS SES-002b | winter New York zone offset is -5 hours (EST)
+  PASS SES-002c | NY is active at 2024-01-15 15:00 UTC (= 10:00 EST)
+  PASS SES-002d | entries are allowed at 2024-01-15 15:00 UTC
+  PASS SES-002e | 13:29 UTC (= 08:29 EST) is before the NY window
+  PASS SES-002f | 13:30 UTC (= 08:30 EST) is the inclusive NY start
+  PASS SES-002g | 21:59 UTC (= 16:59 EST) is still inside the NY window
+  PASS SES-002h | 22:00 UTC (= 17:00 EST) is the exclusive NY end
+  PASS SES-002i | summer New York zone offset is -4 hours (EDT)
+  PASS SES-002j | NY is active at 2024-07-15 12:30 UTC (= 08:30 EDT)
+  PASS SES-002k | 12:29 UTC in summer (= 08:29 EDT) is before the NY window
+  PASS SES-002l | the London hours are interpreted on the same configured clock
+  PASS SES-002m | when both local windows overlap, SESSION_LONDON has precedence
+
+[SUITE] SES-003 outside both sessions / SES-004 management
+  PASS SES-003a | London is inactive at 03:00 UTC
+  PASS SES-003b | New York is inactive at 03:00 UTC
+  PASS SES-003c | ActiveSession reports SESSION_OFF at 03:00 UTC
+  PASS SES-003d | entries are blocked at 03:00 UTC
+  PASS SES-003e | entries are blocked at 02:00 UTC
+  PASS SES-003f | entries are blocked at 23:30 UTC (London closed, NY 18:30 EST)
+  PASS SES-004a | entry gate is closed at 03:00 UTC
+  PASS SES-004b | the session label is OFF at 03:00 UTC, and still no management gate exists
+  PASS SES-004c | session data remains available for diagnostics while trades are managed
+  . SES-004: trade management is deliberately NOT session-gated (Runtime design, not this class)
+
+[SUITE] SES-005 London DST transitions
+  PASS SES-005a | 2024-03-30 12:00 UTC is GMT (not BST)
+  PASS SES-005b | 2024-03-31 12:00 UTC is BST (last Sunday of March)
+  PASS SES-005c | 2024-10-27 01:00 UTC is already out of BST (end instant is exclusive)
+  PASS SES-005d | 2024-10-26 12:00 UTC is still BST
+  PASS SES-005e | 2024-10-27 12:00 UTC is back to GMT (last Sunday of October)
+  PASS SES-005f | 2024-03-31 00:59 UTC is still GMT (transition is at 01:00 UTC)
+  PASS SES-005g | 2024-03-31 01:00 UTC is the inclusive BST start
+  PASS SES-005h | winter London offset is 0 hours
+  PASS SES-005i | BST London offset is +1 hour
+  PASS SES-005j | after the October transition the London offset is 0 hours again
+  PASS SES-005k | mid-July London offset is +1 hour
+  PASS SES-005l | winter: 08:30 UTC is inside the London window
+  PASS SES-005m | summer: 06:59 UTC is 07:59 BST, just before the London window
+  PASS SES-005n | summer: 07:00 UTC = 08:00 BST, the inclusive London start
+  PASS SES-005o | summer: 07:29 UTC = 08:29 BST is inside the London window
+  PASS SES-005p | summer: 15:29 UTC = 16:29 BST is inside the London window
+  PASS SES-005q | summer: 15:30 UTC = 16:30 BST is the exclusive London end
+  PASS SES-005r | summer: 16:30 UTC is 17:30 BST, well past the London window
+
+[SUITE] SES-006 New York DST transitions
+  PASS SES-006a | 2024-03-09 12:00 UTC is EST (not EDT)
+  PASS SES-006b | 2024-03-10 12:00 UTC is EDT (2nd Sunday of March)
+  PASS SES-006c | 2024-11-02 12:00 UTC is still EDT
+  PASS SES-006d | 2024-11-03 12:00 UTC is EST again (1st Sunday of November)
+  PASS SES-006e | 2024-03-10 06:59 UTC is still EST
+  PASS SES-006f | 2024-03-10 07:00 UTC is the inclusive EDT start
+  PASS SES-006g | 2024-11-03 05:59 UTC is still EDT
+  PASS SES-006h | 2024-11-03 06:00 UTC is the exclusive EDT end
+  PASS SES-006i | January New York offset is -5 hours
+  PASS SES-006j | July New York offset is -4 hours
+  PASS SES-006k | summer: NY window opens at 12:30 UTC
+  PASS SES-006l | winter: 12:30 UTC is only 07:30 EST, NY window still closed
+  PASS SES-006m | winter: NY window opens at 13:30 UTC
+
+[SUITE] SES-007 broker server clock shift
+  PASS SES-007a | session manager initialises with the broker clock
+  PASS SES-007b | the configured broker offset is +2 hours
+  PASS SES-007c | 06:00 UTC = 08:00 server time is the inclusive London start after the shift
+  PASS SES-007d | 05:59 UTC = 07:59 server time is still before the shifted window
+  PASS SES-007e | 07:00 UTC = 09:00 server time is inside the shifted window
+  PASS SES-007f | entries are allowed at 07:00 UTC under the +2h broker clock
+  PASS SES-007g | 14:00 UTC = 16:00 server time is still inside the shifted window
+  PASS SES-007h | 14:30 UTC = 16:30 server time is the exclusive shifted window end
+  PASS SES-007i | 14:30 UTC is past the shifted London end but New York is still open (16:30 server)
+  PASS SES-007j | ActiveSession switches to SESSION_NEWYORK at 14:30 UTC
+  PASS SES-007k | control: with the UTC clock 14:30 UTC is inside the London window
+  PASS SES-007l | control: with the UTC clock 06:00 UTC is before the London window
+  PASS SES-007m | control: with the UTC clock 15:00 UTC is still inside the London window
+  PASS SES-007n | 15:00 UTC = 17:00 server time is outside both shifted windows
+
+[SUITE] SES-008 invalid session configuration
+  PASS SES-008a | hour 25 is rejected by CSMCConfig::ValidClock
+  PASS SES-008b | Init returns false for an invalid London end hour
+  PASS SES-008c | the manager reports itself invalid
+  PASS SES-008d | an invalid reason is exposed
+  PASS SES-008e | an invalid configuration blocks entries (fail closed)
+  PASS SES-008f | an invalid configuration reports SESSION_OFF
+  PASS SES-008g | a valid-looking instant is still refused when config is invalid
+  PASS SES-008h | a negative New York start minute invalidates the manager
+  PASS SES-008i | Init(NULL) returns false
+  PASS SES-008j | a NULL config blocks entries
+  PASS SES-008k | a zero-length window is a valid CLOCK but an empty window
+  PASS SES-008l | zero-length London window is inactive just before 10:00
+  PASS SES-008m | zero-length London window is inactive at its own start instant
+  PASS SES-008n | zero-length London window is inactive just after 10:00
+  PASS SES-008o | entries are blocked when the only open hours are zero-length
+  PASS SES-008p | the independent New York window is still active at 10:00 UTC
+  PASS SES-008q | UseSessions=false removes the entry gate
+  PASS SES-008r | UseSessions=false labels the unrestricted window as SESSION_LONDON
+
+[SUITE] SES-BOUND SessionBoundsUtc
+  PASS SES-BOUNDa | bounds are computed for the London window
+  PASS SES-BOUNDb | normal window: start is before end
+  PASS SES-BOUNDc | normal window start is 2024-01-15 08:00 UTC
+  PASS SES-BOUNDd | normal window end is 2024-01-15 16:30 UTC
+  PASS SES-BOUNDe | normal window span is 8h30m = 30600 seconds
+  PASS SES-BOUNDf | bounds are computed for the New York window
+  PASS SES-BOUNDg | NY window start is 08:30 UTC (London clock, offset 0)
+  PASS SES-BOUNDh | NY window end is 17:00 UTC
+  PASS SES-BOUNDi | summer window start is 07:00 UTC (08:00 BST)
+  PASS SES-BOUNDj | summer window end is 15:30 UTC (16:30 BST)
+  PASS SES-BOUNDk | bounds are computed for a crossing-midnight window
+  PASS SES-BOUNDl | crossing-midnight bounds still satisfy start < end
+  PASS SES-BOUNDm | crossing window start is 2024-01-15 22:00 UTC
+  PASS SES-BOUNDn | crossing window end rolls over to 2024-01-16 02:00 UTC
+  PASS SES-BOUNDo | crossing window span is 4 hours = 14400 seconds
+  PASS SES-BOUNDp | 22:00 UTC is the inclusive start of the crossing window
+  PASS SES-BOUNDq | 23:59 UTC is inside the crossing window
+  PASS SES-BOUNDr | 01:00 UTC on the next day is inside the crossing window
+  PASS SES-BOUNDs | 02:00 UTC is the exclusive end of the crossing window
+  PASS SES-BOUNDt | 12:00 UTC is outside the crossing window
+  PASS SES-BOUNDu | SESSION_OFF has no session bounds
+
+[SUITE] Entry strategies / Type 1 sequence
+  PASS T1-SEQ-001 | fresh Type 1 machine starts in IDLE
+  PASS T1-SEQ-001 | IDLE -> HTF_CONTEXT_READY
+  PASS T1-SEQ-001 | HTF_CONTEXT_READY -> POI_IDENTIFIED
+  PASS T1-SEQ-001 | POI_IDENTIFIED -> WAITING_FOR_PRICE
+  PASS T1-SEQ-001 | WAITING_FOR_PRICE -> LIQUIDITY_CONFIRMED
+  PASS T1-SEQ-001 | LIQUIDITY_CONFIRMED -> ENTRY_CONFIRMATION
+  PASS T1-SEQ-001 | ENTRY_CONFIRMATION -> WAITING_FOR_RETEST
+  PASS T1-SEQ-001 | WAITING_FOR_RETEST -> RISK_VALIDATION
+  PASS T1-SEQ-001 | RISK_VALIDATION -> READY_TO_EXECUTE
+  PASS T1-SEQ-001 | READY_TO_EXECUTE -> EXECUTING
+  PASS T1-SEQ-001 | EXECUTING -> ACTIVE_CAMPAIGN
+  PASS T1-SEQ-001 | ACTIVE_CAMPAIGN -> COMPLETED
+  PASS T1-SEQ-001 | the mandated Type 1 sequence completes without a refused step
+  PASS T1-SEQ-001 | the sequence terminates in COMPLETED
+  PASS T1-SEQ-001 | exactly 11 transitions were counted
+  PASS T1-SEQ-002 | setup: IDLE -> HTF_CONTEXT_READY
+  PASS T1-SEQ-002 | setup: HTF_CONTEXT_READY -> POI_IDENTIFIED
+  PASS T1-SEQ-002 | setup: POI_IDENTIFIED -> WAITING_FOR_PRICE
+  PASS T1-SEQ-002 | WAITING_FOR_PRICE -> ENTRY_CONFIRMATION is refused
+  PASS T1-SEQ-002 | a refused jump leaves the state unchanged
+  PASS T1-SEQ-003 | setup: IDLE -> HTF_CONTEXT_READY
+  PASS T1-SEQ-003 | setup: HTF_CONTEXT_READY -> POI_IDENTIFIED
+  PASS T1-SEQ-003 | setup: POI_IDENTIFIED -> WAITING_FOR_PRICE
+  PASS T1-SEQ-003 | setup: WAITING_FOR_PRICE -> LIQUIDITY_CONFIRMED
+  PASS T1-SEQ-003 | setup: LIQUIDITY_CONFIRMED -> ENTRY_CONFIRMATION
+  PASS T1-SEQ-003 | ENTRY_CONFIRMATION -> EXECUTING is refused
+  PASS T1-SEQ-003 | a refused skip leaves the state at ENTRY_CONFIRMATION
+  PASS T1-NOSWEEP-001 | a bar whose Low stays above the previous low is not a bullish sweep
+  PASS T1-NOSWEEP-001 | the non-sweeping result stays unconfirmed
+  PASS T1-NOSWEEP-001 | the non-sweeping result is not flagged bullish
+  PASS T1-NOSWEEP-001 | the non-sweeping bar is rejected with NO_PENETRATION
+  PASS T1-NOSWEEP-001 | a BUY scan of the fixture finds no previous-low sweep
+  PASS T1-NOSWEEP-001 | the BUY scan reports NO_SWEEP_IN_RANGE
+  PASS T1-NOSWEEP-002 | setup: IDLE -> HTF_CONTEXT_READY
+  PASS T1-NOSWEEP-002 | setup: HTF_CONTEXT_READY -> POI_IDENTIFIED
+  PASS T1-NOSWEEP-002 | setup: POI_IDENTIFIED -> WAITING_FOR_PRICE
+  PASS T1-NOSWEEP-002 | WAITING_FOR_PRICE -> ENTRY_CONFIRMATION is refused without LIQUIDITY_CONFIRMED
+  PASS T1-NOSWEEP-002 | the state machine cannot enter ENTRY_CONFIRMATION without the sweep stage
+
+[SUITE] Entry strategies / campaign state
+  PASS CAMP-SEQ-001 | fresh campaign machine starts in CAMP_NONE
+  PASS CAMP-SEQ-001 | CAMP_NONE -> CAMP_INITIAL_ENTRY
+  PASS CAMP-SEQ-001 | CAMP_INITIAL_ENTRY -> CAMP_SCALING_ALLOWED
+  PASS CAMP-SEQ-001 | CAMP_SCALING_ALLOWED -> CAMP_SCALING_BLOCKED
+  PASS CAMP-SEQ-001 | CAMP_SCALING_BLOCKED -> CAMP_SCALING_ALLOWED
+  PASS CAMP-SEQ-001 | INITIAL_ENTRY -> ALLOWED -> BLOCKED -> ALLOWED is legal
+  PASS CAMP-SEQ-001 | campaign ends in CAMP_SCALING_ALLOWED
+  PASS CAMP-SEQ-002 | CAMP_CLOSED -> CAMP_INITIAL_ENTRY is refused
+  PASS CAMP-SEQ-002 | the refused re-open leaves CAMP_CLOSED unchanged
+
+[SUITE] Entry strategies / Type 2 campaign scaling restriction
+  PASS BLOCK-001 | CreateCampaign allocates campaign id 1
+  PASS BLOCK-001 | campaign creation reports no rejection
+  PASS BLOCK-001 | 1% of 10000 equity is a 100.00 campaign budget
+  PASS BLOCK-001 | BlockScaling accepts the known campaign
+  PASS BLOCK-001 | IsScalingBlocked reports the campaign blocked
+  PASS BLOCK-001 | the blocked campaign can be read back
+  PASS BLOCK-001 | scalingBlocked is persisted in the campaign record
+  PASS BLOCK-001 | the release target is persisted in the campaign record
+  PASS BLOCK-001 | the block reason is persisted verbatim
+  PASS BLOCK-002 | scaling is blocked at the M1 swing target 1.2000
+  PASS BLOCK-002 | a high of 1.1990 has NOT reached the 1.2000 target
+  PASS BLOCK-002 | the release attempt explains that the target was not reached
+  PASS BLOCK-002 | the block STAYS true while the target is unreached
+  PASS BLOCK-002 | the still-blocked campaign can be read back
+  PASS BLOCK-002 | the persisted campaign record still says scalingBlocked
+  PASS BLOCK-003 | scaling is blocked until the 1.2000 target
+  PASS BLOCK-003 | a BUY high of 1.2000 reaches the 1.2000 target
+  PASS BLOCK-003 | the release detail records that scaling was released
+  PASS BLOCK-003 | the block is released once the target is reached
+  PASS BLOCK-003 | the released campaign can be read back
+  PASS BLOCK-003 | the persisted campaign record now says scalingBlocked=false
+  PASS BLOCK-004 | BlockScaling records the restriction
+  PASS BLOCK-004 | the campaign state is set to CAMP_SCALING_BLOCKED
+  PASS BLOCK-004 | the campaign can be read back
+  PASS BLOCK-004 | the campaign state is expressed as CAMP_SCALING_BLOCKED
+  PASS BLOCK-004 | the campaign record carries the block, not a local variable
+  PASS BLOCK-004 | RestoreCampaign accepts the persisted campaign
+  PASS BLOCK-004 | the restored campaign can be read back
+  PASS BLOCK-004 | the restored campaign state is CAMP_SCALING_BLOCKED
+  PASS BLOCK-004 | the restored campaign still reports scalingBlocked=true
+  PASS BLOCK-004 | the restored campaign keeps the release target
+  PASS BLOCK-004 | the restarted risk manager blocks scaling for the restored campaign
+  PASS BLOCK-005 | an unknown campaign id is treated as scaling-blocked
+  PASS BLOCK-005 | the unknown campaign id has no campaign record
+
+[SUITE] Entry strategies / Type 3 volume configuration gate
+  PASS VOL-001 | default TickVolumeLookback is unset (0)
+  PASS VOL-001 | default RelativeVolumeThreshold is unset (0.0)
+  PASS VOL-001 | default MinimumVolumeSamples is unset (0)
+  PASS VOL-001 | the default volume configuration is invalid
+  PASS VOL-001 | EnableType3 is requested by the user
+  PASS VOL-001 | all non-volume configuration is valid
+  PASS VOL-001 | the otherwise-valid config enables Type 1
+  PASS VOL-001 | Validate() disables Type 3 because its volume config is invalid
+  PASS VOL-001 | VolumeInvalidReason names VOLUME_CONFIGURATION_INVALID
+  PASS VOL-001 | the rejection reason text is VOLUME_CONFIGURATION_INVALID
+  PASS T3-GATE-001 | Type 3 with invalid volume config does not execute
+  PASS T3-GATE-001 | Type 3 surfaces REJ_VOLUME_CONFIGURATION_INVALID
+  PASS T3-GATE-001 | Type 3's rejection note explains the invalid volume configuration
+  PASS VOL-002 | lookback=50, threshold=1.5, minSamples=40 is a valid volume config
+  PASS VOL-002 | Validate() accepts the fully specified config
+  PASS VOL-002 | Validate() enables Type 3 when its volume config is valid
+  PASS VOL-003 | lookback 30 < minSamples 40 is an invalid volume config
+  PASS VOL-003 | VolumeInvalidReason names lookback<MinimumVolumeSamples
+  PASS VOL-004 | RelativeVolumeThreshold=0.0 is invalid
+  PASS VOL-004 | RelativeVolumeThreshold<0 is invalid
+  PASS VOL-004 | VolumeInvalidReason names the unset RelativeVolumeThreshold
+
+[SUITE] Entry strategies / signal construction
+  PASS SIG-001 | a newly constructed signal is not ready
+  PASS SIG-001 | a newly constructed signal is not waiting
+  PASS SIG-001 | the requested entry type is preserved
+  PASS SIG-001 | side is SIDE_NONE
+  PASS SIG-001 | HTF bias is STRUCT_UNKNOWN
+  PASS SIG-001 | reject is REJ_NONE
+  PASS SIG-001 | note is empty
+  PASS SIG-001 | state is STRAT_IDLE
+  PASS SIG-001 | entryPrice is zero
+  PASS SIG-001 | stopPrice is zero
+  PASS SIG-001 | targetPrice is zero
+  PASS SIG-001 | structureId is zero
+  PASS SIG-001 | poiId is zero
+  PASS SIG-001 | liquidityId is zero
+  PASS SIG-001 | obId is zero
+  PASS SIG-001 | sweepConfirmed is false
+  PASS SIG-001 | bosConfirmed is false
+  PASS SIG-001 | chochConfirmed is false
+  PASS SIG-001 | fvgValid is false
+  PASS SIG-001 | obFresh is false
+  PASS SIG-002 | READY_TO_EXECUTE -> EXECUTING is allowed
+  PASS SIG-002 | the ready strategy reaches EXECUTING
+  PASS SIG-002 | WAITING_FOR_RETEST -> EXECUTING is refused
+  PASS SIG-002 | the refused early execution leaves the state unchanged
+
+[SUITE] Entry strategies / sweep direction predicates
+  PASS DIR-001 | BUY evidence: low pierces the previous low and close recovers above it
+  PASS DIR-001 | the bullish sweep result is confirmed
+  PASS DIR-001 | the bullish sweep result is flagged bullish
+  PASS DIR-001 | the bullish sweep is not flagged bearish
+  PASS DIR-001 | the swept previous-low level is recorded
+  PASS DIR-001 | the Low wick extreme is recorded
+  PASS DIR-001 | the close above the level is recorded
+  PASS DIR-001 | the sweeping bar index is recorded
+  PASS DIR-001 | the sweeping bar time is recorded
+  PASS DIR-001 | the bullish bar is not a bearish sweep of that level
+  PASS DIR-001 | a missing previous-low sweep maps to NO_LIQUIDITY_SWEEP
+  PASS DIR-001 | SIDE_BUY maps to the BUY side
+  PASS DIR-001 | ScanForSweep(SIDE_BUY) accepts the previous-low sweep
+  PASS DIR-001 | ScanForSweep(SIDE_SELL) refuses the previous-low sweep
+  PASS DIR-002 | SELL evidence: high pierces the previous high and close recovers below it
+  PASS DIR-002 | the bearish sweep result is confirmed
+  PASS DIR-002 | the bearish sweep result is flagged bearish
+  PASS DIR-002 | the bearish sweep is not flagged bullish
+  PASS DIR-002 | the swept previous-high level is recorded
+  PASS DIR-002 | the High wick extreme is recorded
+  PASS DIR-002 | the close below the level is recorded
+  PASS DIR-002 | the bearish bar is not a bullish sweep of that level
+  PASS DIR-002 | a missing previous-high sweep maps to NO_LIQUIDITY_SWEEP
+  PASS DIR-002 | SIDE_SELL maps to the SELL side
+  PASS DIR-002 | ScanForSweep(SIDE_SELL) accepts the previous-high sweep
+  PASS DIR-002 | ScanForSweep(SIDE_BUY) refuses the previous-high sweep
+
+[SUITE] Entry strategies / fail-closed Evaluate gates
+  PASS T2-GATE-001 | Type 2 refuses to open the first position without a campaign
+  PASS T2-GATE-001 | the no-campaign rejection is REJ_SCALING_BLOCKED
+  PASS T2-GATE-001 | Type 2 refuses to scale while the campaign state is CAMP_SCALING_BLOCKED
+  PASS T2-GATE-001 | the blocked-campaign rejection is REJ_SCALING_BLOCKED
+  . END-TO-END: Type1/2/3 Evaluate() bar-driven paths require CSymbolContext market data; not asserted in this unit module.
+
+# TOTAL=1018 PASSED=1018 FAILED=0
+# RESULT: ALL TESTS PASSED

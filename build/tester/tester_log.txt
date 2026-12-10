@@ -1,0 +1,1644 @@
+﻿PL	0	01:46:57.704	Tester	Cloud servers switched off
+JS	2	01:47:04.294	Tester	tester not started because the account is not specified
+DM	0	01:52:32.649	Tester	Cloud servers switched off
+CS	0	01:52:36.551	Tester	"_probe\TesterProbe.ex5" X64
+DH	0	01:52:36.655	Core 01	agent process started on 127.0.0.1:3001
+CO	0	01:52:36.655	Core 01	connecting to 127.0.0.1:3001
+RJ	0	01:52:37.616	Core 01	connected
+MP	0	01:52:37.810	Core 01	authorized (agent build 6380)
+CD	0	01:52:37.816	Tester	mathematical calculations of Experts\_probe\TesterProbe.ex5 to be started
+PO	0	01:52:37.828	Core 01	common synchronization completed
+LH	0	01:52:37.868	Core 01	MetaTester 5 started on 127.0.0.1:3001
+QR	0	01:52:37.868	Core 01	cloud network mode is off
+FF	0	01:52:37.868	Core 01	initialization finished
+QS	0	01:52:37.868	Core 01	login (build 6380)
+HD	0	01:52:37.868	Core 01	1478 bytes of tester parameters loaded
+EP	0	01:52:37.868	Core 01	196 bytes of input parameters loaded
+JI	1	01:52:37.868	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+RM	0	01:52:37.868	Core 01	expert file added: Experts\_probe\TesterProbe.ex5. 9064 bytes loaded
+IM	0	01:52:37.868	Core 01	successfully initialized
+DI	0	01:52:37.868	Core 01	8861 bytes of total initialization data received
+PR	0	01:52:37.868	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+MD	0	01:52:37.868	Core 01	math calculations test of Experts\_probe\TesterProbe.ex5 started
+KR	0	01:52:37.868	Core 01	TESTER PROBE OnInit executed
+DH	2	01:52:37.868	Core 01	tester stopped because OnInit returns non-zero code 1
+IO	0	01:52:37.878	Tester	automatic testing finished
+OD	2	01:52:37.879	Core 01	disconnected
+NS	0	01:52:37.879	Core 01	connection closed
+HS	0	01:58:19.279	Tester	Cloud servers switched off
+ED	2	01:58:23.048	Tester	Experts\_probe\oinit_probe.ex5 not found
+ER	0	02:02:14.875	Tester	Cloud servers switched off
+FJ	0	02:02:18.983	Tester	"SMC\_probe\oinit_probe.ex5" X64
+OR	0	02:02:19.081	Core 01	agent process started on 127.0.0.1:3000
+PE	0	02:02:19.081	Core 01	connecting to 127.0.0.1:3000
+HL	0	02:02:20.245	Core 01	connected
+NJ	0	02:02:20.462	Core 01	authorized (agent build 6380)
+KH	0	02:02:20.467	Tester	mathematical calculations of Experts\SMC\_probe\oinit_probe.ex5 to be started
+NE	0	02:02:20.477	Core 01	common synchronization completed
+EN	0	02:02:20.518	Core 01	MetaTester 5 started on 127.0.0.1:3000
+GD	0	02:02:20.518	Core 01	cloud network mode is off
+LP	0	02:02:20.518	Core 01	initialization finished
+GI	0	02:02:20.518	Core 01	login (build 6380)
+RJ	0	02:02:20.518	Core 01	1478 bytes of tester parameters loaded
+KN	0	02:02:20.518	Core 01	196 bytes of input parameters loaded
+PG	1	02:02:20.518	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+GI	0	02:02:20.518	Core 01	expert file added: Experts\SMC\_probe\oinit_probe.ex5. 8118 bytes loaded
+GD	0	02:02:20.518	Core 01	successfully initialized
+QG	0	02:02:20.518	Core 01	7915 bytes of total initialization data received
+RK	0	02:02:20.518	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+EH	0	02:02:20.518	Core 01	math calculations test of Experts\SMC\_probe\oinit_probe.ex5 started
+NH	2	02:02:20.518	Core 01	tester stopped because OnInit returns non-zero code 1
+HO	0	02:02:20.532	Tester	automatic testing finished
+RD	2	02:02:20.533	Core 01	disconnected
+KS	0	02:02:20.533	Core 01	connection closed
+RS	0	02:05:03.273	Tester	Cloud servers switched off
+ED	2	02:05:06.652	Tester	Experts\SMC\_probe\oinit_probe.ex5 not found
+JR	0	02:14:59.900	Tester	Cloud servers switched off
+FG	0	02:15:03.406	Tester	"SMC\_probe\chk_test_execution.ex5" X64
+JS	0	02:15:03.494	Core 01	agent process started on 127.0.0.1:3000
+MD	0	02:15:03.494	Core 01	connecting to 127.0.0.1:3000
+JS	0	02:15:04.874	Core 01	connected
+OK	0	02:15:05.088	Core 01	authorized (agent build 6380)
+KS	0	02:15:05.093	Tester	mathematical calculations of Experts\SMC\_probe\chk_test_execution.ex5 to be started
+FG	0	02:15:05.108	Core 01	common synchronization completed
+HP	0	02:15:05.178	Core 01	MetaTester 5 started on 127.0.0.1:3000
+NI	0	02:15:05.178	Core 01	cloud network mode is off
+QN	0	02:15:05.178	Core 01	initialization finished
+NJ	0	02:15:05.178	Core 01	login (build 6380)
+KL	0	02:15:05.178	Core 01	1478 bytes of tester parameters loaded
+JI	0	02:15:05.178	Core 01	196 bytes of input parameters loaded
+EP	1	02:15:05.178	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+LK	0	02:15:05.178	Core 01	expert file added: Experts\SMC\_probe\chk_test_execution.ex5. 143844 bytes loaded
+PG	0	02:15:05.178	Core 01	successfully initialized
+KM	0	02:15:05.178	Core 01	140 Kb of total initialization data received
+QH	0	02:15:05.178	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+JQ	0	02:15:05.178	Core 01	math calculations test of Experts\SMC\_probe\chk_test_execution.ex5 started
+IE	0	02:15:05.178	Core 01	0 : mathematical test passed in 0:00:00.179
+EK	0	02:15:05.178	Core 01	42081 Mb memory used
+IJ	0	02:15:05.178	Core 01	log file "T:\Tester\Agent-127.0.0.1-3000\logs\20261210.log" written
+IH	0	02:15:05.181	Tester	automatic testing finished
+PR	0	02:15:05.182	Core 01	connection closed
+DR	0	02:16:53.584	Tester	Cloud servers switched off
+FG	0	02:16:57.165	Tester	"SMC\_probe\chk_test_execution.ex5" X64
+DS	0	02:16:57.258	Core 01	agent process started on 127.0.0.1:3000
+LD	0	02:16:57.259	Core 01	connecting to 127.0.0.1:3000
+KS	0	02:16:58.594	Core 01	connected
+MK	0	02:16:58.816	Core 01	authorized (agent build 6380)
+LS	0	02:16:58.824	Tester	mathematical calculations of Experts\SMC\_probe\chk_test_execution.ex5 to be started
+RG	0	02:16:58.837	Core 01	common synchronization completed
+EP	0	02:16:58.909	Core 01	MetaTester 5 started on 127.0.0.1:3000
+OI	0	02:16:58.909	Core 01	cloud network mode is off
+PN	0	02:16:58.909	Core 01	initialization finished
+OJ	0	02:16:58.909	Core 01	login (build 6380)
+RL	0	02:16:58.909	Core 01	1478 bytes of tester parameters loaded
+CI	0	02:16:58.909	Core 01	196 bytes of input parameters loaded
+HP	1	02:16:58.909	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+LK	0	02:16:58.909	Core 01	expert file added: Experts\SMC\_probe\chk_test_execution.ex5. 143528 bytes loaded
+IG	0	02:16:58.909	Core 01	successfully initialized
+FN	0	02:16:58.909	Core 01	140 Kb of total initialization data received
+HI	0	02:16:58.909	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+OQ	0	02:16:58.909	Core 01	math calculations test of Experts\SMC\_probe\chk_test_execution.ex5 started
+HE	0	02:16:58.909	Core 01	0 : mathematical test passed in 0:00:00.182
+PK	0	02:16:58.909	Core 01	42063 Mb memory used
+HJ	0	02:16:58.909	Core 01	log file "T:\Tester\Agent-127.0.0.1-3000\logs\20261210.log" written
+PH	0	02:16:58.912	Tester	automatic testing finished
+CR	0	02:16:58.913	Core 01	connection closed
+GR	0	02:18:33.305	Tester	Cloud servers switched off
+PF	0	02:18:36.964	Tester	"SMC\_probe\chk_test_execution.ex5" X64
+CS	0	02:18:37.066	Core 01	agent process started on 127.0.0.1:3000
+PD	0	02:18:37.066	Core 01	connecting to 127.0.0.1:3000
+OS	0	02:18:38.372	Core 01	connected
+GK	0	02:18:38.593	Core 01	authorized (agent build 6380)
+LS	0	02:18:38.598	Tester	mathematical calculations of Experts\SMC\_probe\chk_test_execution.ex5 to be started
+LG	0	02:18:38.613	Core 01	common synchronization completed
+DP	0	02:18:38.683	Core 01	MetaTester 5 started on 127.0.0.1:3000
+JJ	0	02:18:38.683	Core 01	cloud network mode is off
+MN	0	02:18:38.683	Core 01	initialization finished
+JK	0	02:18:38.683	Core 01	login (build 6380)
+OL	0	02:18:38.683	Core 01	1478 bytes of tester parameters loaded
+NH	0	02:18:38.683	Core 01	196 bytes of input parameters loaded
+QQ	1	02:18:38.683	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+NK	0	02:18:38.683	Core 01	expert file added: Experts\SMC\_probe\chk_test_execution.ex5. 145080 bytes loaded
+DG	0	02:18:38.683	Core 01	successfully initialized
+HN	0	02:18:38.683	Core 01	141 Kb of total initialization data received
+EI	0	02:18:38.683	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+NQ	0	02:18:38.683	Core 01	math calculations test of Experts\SMC\_probe\chk_test_execution.ex5 started
+GE	0	02:18:38.683	Core 01	0 : mathematical test passed in 0:00:00.180
+GK	0	02:18:38.683	Core 01	42083 Mb memory used
+EJ	0	02:18:38.683	Core 01	log file "T:\Tester\Agent-127.0.0.1-3000\logs\20261210.log" written
+KK	0	02:18:38.687	Tester	automatic testing finished
+JR	0	02:18:38.688	Core 01	connection closed
+ER	0	02:18:57.848	Tester	Cloud servers switched off
+EE	2	02:19:01.322	Tester	cannot load Experts\SMC\Tests\SMC_UnitTestRunner.ex5
+LR	0	02:19:31.314	Tester	Cloud servers switched off
+IJ	0	02:19:34.681	Tester	"SMC\Tests\SMC_UnitTestRunner.ex5" X64
+DS	0	02:19:34.777	Core 01	agent process started on 127.0.0.1:3000
+OD	0	02:19:34.777	Core 01	connecting to 127.0.0.1:3000
+ES	0	02:19:35.819	Core 01	connected
+HK	0	02:19:36.036	Core 01	authorized (agent build 6380)
+PN	0	02:19:36.041	Tester	mathematical calculations of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 to be started
+JG	0	02:19:36.056	Core 01	common synchronization completed
+CP	0	02:19:36.151	Core 01	MetaTester 5 started on 127.0.0.1:3000
+QI	0	02:19:36.151	Core 01	cloud network mode is off
+RN	0	02:19:36.151	Core 01	initialization finished
+QJ	0	02:19:36.151	Core 01	login (build 6380)
+PL	0	02:19:36.151	Core 01	1478 bytes of tester parameters loaded
+EI	0	02:19:36.151	Core 01	196 bytes of input parameters loaded
+JP	1	02:19:36.151	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+QF	0	02:19:36.151	Core 01	expert file added: Experts\SMC\Tests\SMC_UnitTestRunner.ex5. 291374 bytes loaded
+IG	0	02:19:36.151	Core 01	successfully initialized
+KN	0	02:19:36.151	Core 01	284 Kb of total initialization data received
+HI	0	02:19:36.151	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+ML	0	02:19:36.151	Core 01	math calculations test of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 started
+FK	0	02:19:36.151	Core 01	=== SMC UNIT TEST RUN START ===
+JO	0	02:19:36.151	Core 01	=== SMC UNIT TEST RUN END: total=611 passed=611 failed=0 reportWritten=yes ===
+RP	2	02:19:36.151	Core 01	tester stopped because OnInit returns non-zero code 1
+IG	0	02:19:36.318	Tester	automatic testing finished
+OL	2	02:19:36.319	Core 01	disconnected
+NK	0	02:19:36.319	Core 01	connection closed
+KK	0	02:20:03.402	Tester	Cloud servers switched off
+CR	0	02:20:06.826	Tester	"SMC\Tests\SMC_UnitTestRunner.ex5" X64
+MK	0	02:20:06.926	Core 01	agent process started on 127.0.0.1:3000
+EO	0	02:20:06.927	Core 01	connecting to 127.0.0.1:3000
+GJ	0	02:20:07.928	Core 01	connected
+LS	0	02:20:08.136	Core 01	authorized (agent build 6380)
+KF	0	02:20:08.144	Tester	mathematical calculations of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 to be started
+MO	0	02:20:08.160	Core 01	common synchronization completed
+LK	0	02:20:08.252	Core 01	MetaTester 5 started on 127.0.0.1:3000
+RQ	0	02:20:08.252	Core 01	cloud network mode is off
+EG	0	02:20:08.252	Core 01	initialization finished
+RR	0	02:20:08.252	Core 01	login (build 6380)
+GE	0	02:20:08.252	Core 01	1478 bytes of tester parameters loaded
+FQ	0	02:20:08.252	Core 01	196 bytes of input parameters loaded
+IH	1	02:20:08.252	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+JM	0	02:20:08.252	Core 01	expert file added: Experts\SMC\Tests\SMC_UnitTestRunner.ex5. 291374 bytes loaded
+RO	0	02:20:08.252	Core 01	successfully initialized
+DE	0	02:20:08.252	Core 01	284 Kb of total initialization data received
+OP	0	02:20:08.252	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+FD	0	02:20:08.252	Core 01	math calculations test of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 started
+ES	0	02:20:08.252	Core 01	=== SMC UNIT TEST RUN START ===
+MG	0	02:20:08.252	Core 01	=== SMC UNIT TEST RUN END: total=611 passed=611 failed=0 reportWritten=yes ===
+EG	2	02:20:08.252	Core 01	tester stopped because OnInit returns non-zero code 1
+CL	0	02:20:08.423	Tester	automatic testing finished
+LD	2	02:20:08.425	Core 01	disconnected
+QS	0	02:20:08.425	Core 01	connection closed
+CS	0	02:32:41.940	Tester	Cloud servers switched off
+GI	0	02:32:45.655	Tester	"SMC\Tests\SMC_UnitTestRunner.ex5" X64
+IP	0	02:32:45.759	Core 01	agent process started on 127.0.0.1:3000
+DG	0	02:32:45.760	Core 01	connecting to 127.0.0.1:3000
+PR	0	02:32:46.897	Core 01	connected
+MH	0	02:32:47.111	Core 01	authorized (agent build 6380)
+PO	0	02:32:47.116	Tester	mathematical calculations of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 to be started
+MF	0	02:32:47.140	Core 01	common synchronization completed
+RS	0	02:32:47.256	Core 01	MetaTester 5 started on 127.0.0.1:3000
+LI	0	02:32:47.256	Core 01	cloud network mode is off
+KO	0	02:32:47.256	Core 01	initialization finished
+LJ	0	02:32:47.256	Core 01	login (build 6380)
+EM	0	02:32:47.256	Core 01	1478 bytes of tester parameters loaded
+HI	0	02:32:47.256	Core 01	196 bytes of input parameters loaded
+CP	1	02:32:47.256	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+ME	0	02:32:47.256	Core 01	expert file added: Experts\SMC\Tests\SMC_UnitTestRunner.ex5. 415230 bytes loaded
+LH	0	02:32:47.256	Core 01	successfully initialized
+KM	0	02:32:47.256	Core 01	405 Kb of total initialization data received
+MH	0	02:32:47.256	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+HM	0	02:32:47.256	Core 01	math calculations test of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 started
+GK	0	02:32:47.256	Core 01	=== SMC UNIT TEST RUN START ===
+KN	0	02:32:47.256	Core 01	=== SMC UNIT TEST RUN END: total=1018 passed=1018 failed=0 reportWritten=yes ===
+GO	2	02:32:47.256	Core 01	tester stopped because OnInit returns non-zero code 1
+QD	0	02:32:47.397	Tester	automatic testing finished
+MM	2	02:32:47.398	Core 01	disconnected
+PH	0	02:32:47.398	Core 01	connection closed
+OL	0	02:38:16.708	Tester	Cloud servers switched off
+KQ	0	02:38:20.191	Tester	"SMC\Tests\SMC_UnitTestRunner.ex5" X64
+IH	0	02:38:20.297	Core 01	agent process started on 127.0.0.1:3000
+RN	0	02:38:20.297	Core 01	connecting to 127.0.0.1:3000
+QI	0	02:38:21.675	Core 01	connected
+PP	0	02:38:21.893	Core 01	authorized (agent build 6380)
+FG	0	02:38:21.901	Tester	mathematical calculations of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 to be started
+DN	0	02:38:21.916	Core 01	common synchronization completed
+RJ	0	02:38:22.020	Core 01	MetaTester 5 started on 127.0.0.1:3000
+LP	0	02:38:22.020	Core 01	cloud network mode is off
+GD	0	02:38:22.020	Core 01	initialization finished
+LM	0	02:38:22.020	Core 01	login (build 6380)
+EF	0	02:38:22.020	Core 01	1478 bytes of tester parameters loaded
+HR	0	02:38:22.020	Core 01	196 bytes of input parameters loaded
+CK	1	02:38:22.020	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+KL	0	02:38:22.020	Core 01	expert file added: Experts\SMC\Tests\SMC_UnitTestRunner.ex5. 414460 bytes loaded
+LP	0	02:38:22.020	Core 01	successfully initialized
+KD	0	02:38:22.020	Core 01	405 Kb of total initialization data received
+MO	0	02:38:22.020	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+HE	0	02:38:22.020	Core 01	math calculations test of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 started
+GD	0	02:38:22.020	Core 01	=== SMC UNIT TEST RUN START ===
+OF	0	02:38:22.020	Core 01	=== SMC UNIT TEST RUN END: total=1018 passed=1018 failed=0 reportWritten=yes ===
+CF	2	02:38:22.020	Core 01	tester stopped because OnInit returns non-zero code 1
+PM	0	02:38:22.184	Tester	automatic testing finished
+NF	2	02:38:22.185	Core 01	disconnected
+OQ	0	02:38:22.185	Core 01	connection closed
+HD	0	06:58:02.586	Tester	Cloud servers switched off
+QH	0	06:58:04.995	Tester	"SMC\Tests\SMC_UnitTestRunner.ex5" X64
+KQ	0	06:58:05.058	Core 01	agent process started on 127.0.0.1:3000
+HF	0	06:58:05.058	Core 01	connecting to 127.0.0.1:3000
+JQ	0	06:58:05.869	Core 01	connected
+II	0	06:58:06.015	Core 01	authorized (agent build 6380)
+LL	0	06:58:06.021	Tester	mathematical calculations of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 to be started
+GQ	0	06:58:06.031	Core 01	common synchronization completed
+DR	0	06:58:06.107	Core 01	MetaTester 5 started on 127.0.0.1:3000
+RO	0	06:58:06.107	Core 01	cloud network mode is off
+QL	0	06:58:06.107	Core 01	initialization finished
+RD	0	06:58:06.107	Core 01	login (build 6380)
+ON	0	06:58:06.107	Core 01	1478 bytes of tester parameters loaded
+FK	0	06:58:06.107	Core 01	196 bytes of input parameters loaded
+IR	1	06:58:06.107	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+LD	0	06:58:06.107	Core 01	expert file added: Experts\SMC\Tests\SMC_UnitTestRunner.ex5. 414850 bytes loaded
+JI	0	06:58:06.107	Core 01	successfully initialized
+IL	0	06:58:06.107	Core 01	405 Kb of total initialization data received
+GG	0	06:58:06.107	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+NR	0	06:58:06.107	Core 01	math calculations test of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 started
+EM	0	06:58:06.107	Core 01	=== SMC UNIT TEST RUN START ===
+II	0	06:58:06.107	Core 01	=== SMC UNIT TEST RUN END: total=1018 passed=1018 failed=0 reportWritten=yes ===
+MN	2	06:58:06.107	Core 01	tester stopped because OnInit returns non-zero code 1
+ER	0	06:58:06.123	Tester	automatic testing finished
+QN	2	06:58:06.124	Core 01	disconnected
+LI	0	06:58:06.124	Core 01	connection closed
+IM	0	07:34:45.835	Tester	Cloud servers switched off
+OQ	0	07:34:48.293	Tester	"SMC\_probe\RpTestHarness.ex5" X64
+HI	0	07:34:48.396	Core 01	agent process started on 127.0.0.1:3000
+GN	0	07:34:48.396	Core 01	connecting to 127.0.0.1:3000
+JI	0	07:34:49.512	Core 01	connected
+OQ	0	07:34:49.725	Core 01	authorized (agent build 6380)
+ME	0	07:34:49.730	Tester	mathematical calculations of Experts\SMC\_probe\RpTestHarness.ex5 to be started
+NN	0	07:34:49.744	Core 01	common synchronization completed
+QJ	0	07:34:49.892	Core 01	MetaTester 5 started on 127.0.0.1:3000
+CP	0	07:34:49.892	Core 01	cloud network mode is off
+HD	0	07:34:49.892	Core 01	initialization finished
+CM	0	07:34:49.892	Core 01	login (build 6380)
+FF	0	07:34:49.892	Core 01	1478 bytes of tester parameters loaded
+OR	0	07:34:49.892	Core 01	196 bytes of input parameters loaded
+LK	1	07:34:49.892	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+OM	0	07:34:49.892	Core 01	expert file added: Experts\SMC\_probe\RpTestHarness.ex5. 232470 bytes loaded
+CP	0	07:34:49.892	Core 01	successfully initialized
+JE	0	07:34:49.892	Core 01	227 Kb of total initialization data received
+FP	0	07:34:49.892	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+MD	0	07:34:49.892	Core 01	math calculations test of Experts\SMC\_probe\RpTestHarness.ex5 started
+KR	0	07:34:49.892	Core 01	=== SMC REPLAY TEST RUN START ===
+MG	0	07:34:49.892	Core 01	=== SMC REPLAY TEST RUN END: total=128 passed=127 failed=1 reportWritten=yes ===
+PG	2	07:34:49.892	Core 01	tester stopped because OnInit returns non-zero code 1
+FL	0	07:34:50.016	Tester	automatic testing finished
+ME	2	07:34:50.018	Core 01	disconnected
+PP	0	07:34:50.018	Core 01	connection closed
+MD	0	07:35:37.770	Tester	Cloud servers switched off
+NH	0	07:35:40.477	Tester	"SMC\_probe\RpTestHarness.ex5" X64
+FP	0	07:35:40.580	Core 01	agent process started on 127.0.0.1:3000
+QG	0	07:35:40.580	Core 01	connecting to 127.0.0.1:3000
+HR	0	07:35:41.719	Core 01	connected
+CH	0	07:35:41.920	Core 01	authorized (agent build 6380)
+NN	0	07:35:41.925	Tester	mathematical calculations of Experts\SMC\_probe\RpTestHarness.ex5 to be started
+HG	0	07:35:41.938	Core 01	common synchronization completed
+GS	0	07:35:42.067	Core 01	MetaTester 5 started on 127.0.0.1:3000
+MI	0	07:35:42.067	Core 01	cloud network mode is off
+NO	0	07:35:42.067	Core 01	initialization finished
+MJ	0	07:35:42.067	Core 01	login (build 6380)
+LM	0	07:35:42.067	Core 01	1478 bytes of tester parameters loaded
+II	0	07:35:42.067	Core 01	196 bytes of input parameters loaded
+FP	1	07:35:42.067	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+ID	0	07:35:42.067	Core 01	expert file added: Experts\SMC\_probe\RpTestHarness.ex5. 231734 bytes loaded
+MG	0	07:35:42.067	Core 01	successfully initialized
+ON	0	07:35:42.067	Core 01	226 Kb of total initialization data received
+LI	0	07:35:42.067	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+CM	0	07:35:42.067	Core 01	math calculations test of Experts\SMC\_probe\RpTestHarness.ex5 started
+EK	0	07:35:42.067	Core 01	=== SMC REPLAY TEST RUN START ===
+MN	0	07:35:42.067	Core 01	=== SMC REPLAY TEST RUN END: total=128 passed=128 failed=0 reportWritten=yes ===
+FP	2	07:35:42.067	Core 01	tester stopped because OnInit returns non-zero code 1
+HG	0	07:35:42.155	Tester	automatic testing finished
+PL	2	07:35:42.156	Core 01	disconnected
+MK	0	07:35:42.156	Core 01	connection closed
+DK	0	07:36:31.950	Tester	Cloud servers switched off
+RO	0	07:36:34.674	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+LK	0	07:36:34.759	Core 01	agent process started on 127.0.0.1:3000
+QO	0	07:36:34.760	Core 01	connecting to 127.0.0.1:3000
+HJ	0	07:36:35.883	Core 01	connected
+KS	0	07:36:36.084	Core 01	authorized (agent build 6380)
+CK	0	07:36:36.089	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+PO	0	07:36:36.102	Core 01	common synchronization completed
+HH	0	07:36:36.596	Core 01	MetaTester 5 started on 127.0.0.1:3000
+NQ	0	07:36:36.596	Core 01	cloud network mode is off
+QF	0	07:36:36.596	Core 01	initialization finished
+NR	0	07:36:36.596	Core 01	login (build 6380)
+KD	0	07:36:36.596	Core 01	1478 bytes of tester parameters loaded
+QQ	0	07:36:36.596	Core 01	14020 bytes of input parameters loaded
+IH	1	07:36:36.596	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+OP	0	07:36:36.596	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 213334 bytes loaded
+PO	0	07:36:36.596	Core 01	successfully initialized
+IE	0	07:36:36.596	Core 01	209 Kb of total initialization data received
+QP	0	07:36:36.596	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+LJ	0	07:36:36.596	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+CK	0	07:36:36.596	Core 01	  InpUseIniFile=false
+DG	0	07:36:36.596	Core 01	  InpIniFile=SMC\replay\replay.ini
+PP	0	07:36:36.596	Core 01	  InpSource=0
+HD	0	07:36:36.596	Core 01	  InpSymbolsCsv=EURUSD
+IO	0	07:36:36.596	Core 01	  InpSetupTf=M15
+JN	0	07:36:36.596	Core 01	  InpExecTf=M1
+DE	0	07:36:36.596	Core 01	  InpBiasTf=H4
+DN	0	07:36:36.596	Core 01	  InpFrom=2024.01.02 00:00
+FD	0	07:36:36.596	Core 01	  InpTo=2024.01.10 00:00
+KE	0	07:36:36.596	Core 01	  InpMaxBars=0
+NO	0	07:36:36.596	Core 01	  InpRequireVolumeConfig=true
+ND	0	07:36:36.596	Core 01	  InpInputDir=SMC\replay
+MS	0	07:36:36.596	Core 01	  InpOutputDir=SMC\replay
+KJ	0	07:36:36.596	Core 01	  InpUseCommonFolder=true
+OD	0	07:36:36.596	Core 01	  InpWriteCommonFolder=true
+CS	0	07:36:36.596	Core 01	  InpEnableType1=true
+DI	0	07:36:36.596	Core 01	  InpEnableType2=true
+QO	0	07:36:36.596	Core 01	  InpEnableType3=true
+DF	0	07:36:36.596	Core 01	  InpTickVolumeLookback=0
+NG	0	07:36:36.596	Core 01	  InpRelativeVolumeThreshold=0.0
+PQ	0	07:36:36.596	Core 01	  InpMinimumVolumeSamples=0
+KJ	0	07:36:36.596	Core 01	  InpVolumeAvgMethod=SMA
+CL	0	07:36:36.596	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+EI	0	07:36:36.596	Core 01	  InpMinSetupBars=30
+QP	0	07:36:36.596	Core 01	  InpMinExecBars=30
+KJ	0	07:36:36.596	Core 01	  InpHaltAfterReplay=true
+KJ	0	07:36:36.596	Core 01	  InpReportFile=smc_replay_report.txt
+LS	0	07:36:36.596	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+OP	0	07:36:36.596	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=0 rejections=480 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+MQ	0	07:36:36.596	Core 01	SMC REPLAY REPORT:
+RD	0	07:36:36.596	Core 01	# SMC REPLAY RUNNER REPORT
+FM	0	07:36:36.596	Core 01	mode=STRATEGY_TESTER
+GF	0	07:36:36.596	Core 01	inUseIniFile=false
+LK	0	07:36:36.596	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+JL	0	07:36:36.596	Core 01	# SMC REPLAY SUMMARY (analysis only — replay never sends an order)
+GJ	0	07:36:36.596	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+RR	0	07:36:36.596	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+LD	0	07:36:36.596	Core 01	symbols=1
+KD	0	07:36:36.596	Core 01	timelineBars=240
+DQ	0	07:36:36.596	Core 01	processedBars=240
+JF	0	07:36:36.596	Core 01	signalsApproved=0
+RS	0	07:36:36.596	Core 01	rejectionsRecorded=480
+OL	0	07:36:36.596	Core 01	stateTransitions=0
+FI	0	07:36:36.596	Core 01	futureBarReadAttempts=0
+CM	0	07:36:36.596	Core 01	duplicateStepRejections=0
+LH	0	07:36:36.596	Core 01	duplicateBarRejections=0
+NG	0	07:36:36.596	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+NS	0	07:36:36.596	Core 01	type3Mode=fail-closed (LEVEL: VOLUME_CONFIGURATION_INVALID when invalid)
+GG	0	07:36:36.596	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+HL	0	07:36:36.596	Core 01	data EURUSD exec(M1)=6481 bars 2023.12.31 00:00 .. 2024.01.04 12:00 source=SMC\replay\EURUSD_M1.csv (COMMON)
+NQ	0	07:36:36.596	Core 01	window EURUSD=240 bars
+KF	0	07:36:36.596	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+MG	0	07:36:36.596	Core 01	
+RP	0	07:36:36.596	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+DE	0	07:36:36.596	Core 01	fingerprint_signals=811C9DC5
+CS	0	07:36:36.596	Core 01	fingerprint_transitions=811C9DC5
+HJ	0	07:36:36.596	Core 01	fingerprint_rejections=1C7D0051
+KR	0	07:36:36.596	Core 01	fingerprint_composite=B7999168
+HG	0	07:36:36.596	Core 01	futureBarReadAttempts=0
+LL	0	07:36:36.596	Core 01	# OUTPUTS
+IM	0	07:36:36.596	Core 01	signals.tsv rows=0
+FI	0	07:36:36.596	Core 01	state_transitions.tsv rows=0
+RN	0	07:36:36.596	Core 01	rejections.tsv rows=480
+GG	0	07:36:36.596	Core 01	write_local=OK
+CD	0	07:36:36.596	Core 01	write_common=OK
+OS	0	07:36:36.596	Core 01	output_dir=SMC\replay
+KJ	0	07:36:36.596	Core 01	result=RUN_OK
+HI	0	07:36:36.596	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+QD	0	07:36:36.596	Core 01	
+GS	2	07:36:36.596	Core 01	tester stopped because OnInit returns non-zero code 1
+HH	0	07:36:36.599	Tester	automatic testing finished
+PQ	2	07:36:36.600	Core 01	disconnected
+ML	0	07:36:36.600	Core 01	connection closed
+PG	0	07:38:26.444	Tester	Cloud servers switched off
+RL	0	07:38:29.091	Tester	"SMC\_probe\RpTestHarness.ex5" X64
+CD	0	07:38:29.192	Core 01	agent process started on 127.0.0.1:3000
+CS	0	07:38:29.193	Core 01	connecting to 127.0.0.1:3000
+FF	0	07:38:30.383	Core 01	connected
+OD	0	07:38:30.596	Core 01	authorized (agent build 6380)
+FR	0	07:38:30.601	Tester	mathematical calculations of Experts\SMC\_probe\RpTestHarness.ex5 to be started
+JS	0	07:38:30.616	Core 01	common synchronization completed
+OD	0	07:38:30.748	Core 01	MetaTester 5 started on 127.0.0.1:3000
+EM	0	07:38:30.748	Core 01	cloud network mode is off
+JJ	0	07:38:30.748	Core 01	initialization finished
+EF	0	07:38:30.748	Core 01	login (build 6380)
+DP	0	07:38:30.748	Core 01	1478 bytes of tester parameters loaded
+QE	0	07:38:30.748	Core 01	196 bytes of input parameters loaded
+NL	1	07:38:30.748	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+QS	0	07:38:30.748	Core 01	expert file added: Experts\SMC\_probe\RpTestHarness.ex5. 231642 bytes loaded
+EJ	0	07:38:30.748	Core 01	successfully initialized
+GR	0	07:38:30.748	Core 01	226 Kb of total initialization data received
+DE	0	07:38:30.748	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+KR	0	07:38:30.748	Core 01	math calculations test of Experts\SMC\_probe\RpTestHarness.ex5 started
+MO	0	07:38:30.748	Core 01	=== SMC REPLAY TEST RUN START ===
+II	0	07:38:30.748	Core 01	=== SMC REPLAY TEST RUN END: total=128 passed=128 failed=0 reportWritten=yes ===
+RL	2	07:38:30.748	Core 01	tester stopped because OnInit returns non-zero code 1
+PS	0	07:38:30.830	Tester	automatic testing finished
+NH	2	07:38:30.831	Core 01	disconnected
+OG	0	07:38:30.831	Core 01	connection closed
+RN	0	07:38:50.760	Tester	Cloud servers switched off
+PK	0	07:38:53.666	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+PO	0	07:38:53.781	Core 01	agent process started on 127.0.0.1:3000
+JH	0	07:38:53.782	Core 01	connecting to 127.0.0.1:3000
+PO	0	07:38:54.679	Core 01	connected
+RO	0	07:38:54.870	Core 01	authorized (agent build 6380)
+LG	0	07:38:54.877	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+DK	0	07:38:54.892	Core 01	common synchronization completed
+OL	0	07:38:55.385	Core 01	MetaTester 5 started on 127.0.0.1:3000
+MF	0	07:38:55.385	Core 01	cloud network mode is off
+NR	0	07:38:55.385	Core 01	initialization finished
+MO	0	07:38:55.385	Core 01	login (build 6380)
+DH	0	07:38:55.385	Core 01	1478 bytes of tester parameters loaded
+RL	0	07:38:55.385	Core 01	14020 bytes of input parameters loaded
+RD	1	07:38:55.385	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+MG	0	07:38:55.385	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 213704 bytes loaded
+KS	0	07:38:55.385	Core 01	successfully initialized
+FJ	0	07:38:55.385	Core 01	209 Kb of total initialization data received
+NM	0	07:38:55.385	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+OF	0	07:38:55.385	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+HG	0	07:38:55.385	Core 01	  InpUseIniFile=false
+KS	0	07:38:55.385	Core 01	  InpIniFile=SMC\replay\replay.ini
+OD	0	07:38:55.385	Core 01	  InpSource=0
+CH	0	07:38:55.385	Core 01	  InpSymbolsCsv=EURUSD
+FP	0	07:38:55.385	Core 01	  InpSetupTf=M15
+EJ	0	07:38:55.385	Core 01	  InpExecTf=M1
+GQ	0	07:38:55.385	Core 01	  InpBiasTf=H4
+GQ	0	07:38:55.385	Core 01	  InpFrom=2024.01.02 00:00
+IH	0	07:38:55.385	Core 01	  InpTo=2024.01.10 00:00
+PP	0	07:38:55.385	Core 01	  InpMaxBars=0
+QK	0	07:38:55.385	Core 01	  InpRequireVolumeConfig=true
+MH	0	07:38:55.385	Core 01	  InpInputDir=SMC\replay
+NL	0	07:38:55.385	Core 01	  InpOutputDir=SMC\replay
+PF	0	07:38:55.385	Core 01	  InpUseCommonFolder=true
+HP	0	07:38:55.385	Core 01	  InpWriteCommonFolder=true
+HD	0	07:38:55.385	Core 01	  InpEnableType1=true
+KM	0	07:38:55.385	Core 01	  InpEnableType2=true
+NS	0	07:38:55.385	Core 01	  InpEnableType3=true
+CJ	0	07:38:55.385	Core 01	  InpTickVolumeLookback=0
+QR	0	07:38:55.385	Core 01	  InpRelativeVolumeThreshold=0.0
+KE	0	07:38:55.385	Core 01	  InpMinimumVolumeSamples=0
+LN	0	07:38:55.385	Core 01	  InpVolumeAvgMethod=SMA
+DO	0	07:38:55.385	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+JL	0	07:38:55.385	Core 01	  InpMinSetupBars=30
+NM	0	07:38:55.385	Core 01	  InpMinExecBars=30
+LG	0	07:38:55.385	Core 01	  InpHaltAfterReplay=true
+PN	0	07:38:55.385	Core 01	  InpReportFile=smc_replay_report.txt
+CG	0	07:38:55.385	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+LO	0	07:38:55.385	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=0 rejections=480 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+RF	0	07:38:55.385	Core 01	SMC REPLAY REPORT:
+MH	0	07:38:55.385	Core 01	# SMC REPLAY RUNNER REPORT
+IQ	0	07:38:55.385	Core 01	mode=STRATEGY_TESTER
+DJ	0	07:38:55.385	Core 01	inUseIniFile=false
+OL	0	07:38:55.385	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+RP	0	07:38:55.385	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+PN	0	07:38:55.385	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+QG	0	07:38:55.385	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+OI	0	07:38:55.385	Core 01	symbols=1
+LP	0	07:38:55.385	Core 01	timelineBars=240
+CD	0	07:38:55.385	Core 01	processedBars=240
+EJ	0	07:38:55.385	Core 01	signalsApproved=0
+IO	0	07:38:55.385	Core 01	rejectionsRecorded=480
+PH	0	07:38:55.385	Core 01	stateTransitions=0
+MM	0	07:38:55.385	Core 01	futureBarReadAttempts=0
+HQ	0	07:38:55.385	Core 01	duplicateStepRejections=0
+CD	0	07:38:55.385	Core 01	duplicateBarRejections=0
+ES	0	07:38:55.385	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+LP	0	07:38:55.385	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+JO	0	07:38:55.385	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+QD	0	07:38:55.385	Core 01	data EURUSD exec(M1)=6481 bars 2023.12.31 00:00 .. 2024.01.04 12:00 source=SMC\replay\EURUSD_M1.csv (COMMON)
+CI	0	07:38:55.385	Core 01	window EURUSD=240 bars
+NI	0	07:38:55.385	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+LO	0	07:38:55.385	Core 01	
+OI	0	07:38:55.385	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+MM	0	07:38:55.385	Core 01	fingerprint_signals=811C9DC5
+NK	0	07:38:55.385	Core 01	fingerprint_transitions=811C9DC5
+QR	0	07:38:55.385	Core 01	fingerprint_rejections=1C7D0051
+FJ	0	07:38:55.385	Core 01	fingerprint_composite=B7999168
+IL	0	07:38:55.385	Core 01	futureBarReadAttempts=0
+ED	0	07:38:55.385	Core 01	# OUTPUTS
+HD	0	07:38:55.385	Core 01	signals.tsv rows=0
+KQ	0	07:38:55.385	Core 01	state_transitions.tsv rows=0
+GF	0	07:38:55.385	Core 01	rejections.tsv rows=480
+JH	0	07:38:55.385	Core 01	write_local=OK
+NL	0	07:38:55.385	Core 01	write_common=OK
+JK	0	07:38:55.385	Core 01	output_dir=SMC\replay
+FR	0	07:38:55.385	Core 01	result=RUN_OK
+IR	0	07:38:55.385	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+HL	0	07:38:55.385	Core 01	
+RK	2	07:38:55.385	Core 01	tester stopped because OnInit returns non-zero code 1
+GP	0	07:38:55.388	Tester	automatic testing finished
+RH	2	07:38:55.388	Core 01	disconnected
+KG	0	07:38:55.388	Core 01	connection closed
+OO	0	07:39:14.463	Tester	Cloud servers switched off
+PH	0	07:39:17.265	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+GL	0	07:39:17.374	Core 01	agent process started on 127.0.0.1:3000
+KK	0	07:39:17.375	Core 01	connecting to 127.0.0.1:3000
+MN	0	07:39:18.411	Core 01	connected
+LL	0	07:39:18.611	Core 01	authorized (agent build 6380)
+NF	0	07:39:18.616	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+CK	0	07:39:18.630	Core 01	common synchronization completed
+HO	0	07:39:19.132	Core 01	MetaTester 5 started on 127.0.0.1:3000
+NE	0	07:39:19.132	Core 01	cloud network mode is off
+QS	0	07:39:19.132	Core 01	initialization finished
+NN	0	07:39:19.132	Core 01	login (build 6380)
+KI	0	07:39:19.132	Core 01	1478 bytes of tester parameters loaded
+QM	0	07:39:19.132	Core 01	14020 bytes of input parameters loaded
+ID	1	07:39:19.132	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+ND	0	07:39:19.132	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 213704 bytes loaded
+PD	0	07:39:19.132	Core 01	successfully initialized
+II	0	07:39:19.132	Core 01	209 Kb of total initialization data received
+QL	0	07:39:19.132	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+LG	0	07:39:19.132	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+CF	0	07:39:19.132	Core 01	  InpUseIniFile=false
+DR	0	07:39:19.132	Core 01	  InpIniFile=SMC\replay\replay.ini
+PE	0	07:39:19.132	Core 01	  InpSource=0
+HO	0	07:39:19.132	Core 01	  InpSymbolsCsv=EURUSD
+IS	0	07:39:19.132	Core 01	  InpSetupTf=M15
+JE	0	07:39:19.132	Core 01	  InpExecTf=M1
+DP	0	07:39:19.132	Core 01	  InpBiasTf=H4
+DR	0	07:39:19.132	Core 01	  InpFrom=2024.01.02 00:00
+FI	0	07:39:19.132	Core 01	  InpTo=2024.01.10 00:00
+KQ	0	07:39:19.132	Core 01	  InpMaxBars=0
+NJ	0	07:39:19.132	Core 01	  InpRequireVolumeConfig=true
+NO	0	07:39:19.132	Core 01	  InpInputDir=SMC\replay
+MO	0	07:39:19.132	Core 01	  InpOutputDir=SMC\replay
+KG	0	07:39:19.132	Core 01	  InpUseCommonFolder=true
+OP	0	07:39:19.132	Core 01	  InpWriteCommonFolder=true
+CG	0	07:39:19.132	Core 01	  InpEnableType1=true
+DM	0	07:39:19.132	Core 01	  InpEnableType2=true
+QR	0	07:39:19.132	Core 01	  InpEnableType3=true
+DK	0	07:39:19.132	Core 01	  InpTickVolumeLookback=0
+NS	0	07:39:19.132	Core 01	  InpRelativeVolumeThreshold=0.0
+PD	0	07:39:19.132	Core 01	  InpMinimumVolumeSamples=0
+KM	0	07:39:19.132	Core 01	  InpVolumeAvgMethod=SMA
+CH	0	07:39:19.132	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+EM	0	07:39:19.132	Core 01	  InpMinSetupBars=30
+QL	0	07:39:19.132	Core 01	  InpMinExecBars=30
+KF	0	07:39:19.132	Core 01	  InpHaltAfterReplay=true
+KQ	0	07:39:19.132	Core 01	  InpReportFile=smc_replay_report.txt
+LH	0	07:39:19.132	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+OL	0	07:39:19.132	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=0 rejections=480 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+ME	0	07:39:19.132	Core 01	SMC REPLAY REPORT:
+RO	0	07:39:19.132	Core 01	# SMC REPLAY RUNNER REPORT
+FP	0	07:39:19.132	Core 01	mode=STRATEGY_TESTER
+GK	0	07:39:19.132	Core 01	inUseIniFile=false
+LO	0	07:39:19.132	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+QS	0	07:39:19.132	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+GM	0	07:39:19.132	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+RF	0	07:39:19.132	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+LH	0	07:39:19.132	Core 01	symbols=1
+KO	0	07:39:19.132	Core 01	timelineBars=240
+DE	0	07:39:19.132	Core 01	processedBars=240
+JK	0	07:39:19.132	Core 01	signalsApproved=0
+RO	0	07:39:19.132	Core 01	rejectionsRecorded=480
+OI	0	07:39:19.132	Core 01	stateTransitions=0
+FM	0	07:39:19.132	Core 01	futureBarReadAttempts=0
+CP	0	07:39:19.132	Core 01	duplicateStepRejections=0
+LD	0	07:39:19.132	Core 01	duplicateBarRejections=0
+NL	0	07:39:19.132	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+KQ	0	07:39:19.132	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+EH	0	07:39:19.132	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+NE	0	07:39:19.132	Core 01	data EURUSD exec(M1)=6481 bars 2023.12.31 00:00 .. 2024.01.04 12:00 source=SMC\replay\EURUSD_M1.csv (COMMON)
+HJ	0	07:39:19.132	Core 01	window EURUSD=240 bars
+QN	0	07:39:19.132	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+OH	0	07:39:19.132	Core 01	
+LH	0	07:39:19.132	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+RL	0	07:39:19.132	Core 01	fingerprint_signals=811C9DC5
+QD	0	07:39:19.132	Core 01	fingerprint_transitions=811C9DC5
+NM	0	07:39:19.132	Core 01	fingerprint_rejections=1C7D0051
+MK	0	07:39:19.132	Core 01	fingerprint_composite=B7999168
+JO	0	07:39:19.132	Core 01	futureBarReadAttempts=0
+JE	0	07:39:19.132	Core 01	# OUTPUTS
+GE	0	07:39:19.132	Core 01	signals.tsv rows=0
+DP	0	07:39:19.132	Core 01	state_transitions.tsv rows=0
+PE	0	07:39:19.132	Core 01	rejections.tsv rows=480
+EO	0	07:39:19.132	Core 01	write_local=OK
+QO	0	07:39:19.132	Core 01	write_common=OK
+QJ	0	07:39:19.132	Core 01	output_dir=SMC\replay
+IS	0	07:39:19.132	Core 01	result=RUN_OK
+JQ	0	07:39:19.132	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+CM	0	07:39:19.132	Core 01	
+MJ	2	07:39:19.132	Core 01	tester stopped because OnInit returns non-zero code 1
+KQ	0	07:39:19.167	Tester	automatic testing finished
+KI	2	07:39:19.168	Core 01	disconnected
+RD	0	07:39:19.168	Core 01	connection closed
+NP	0	07:40:50.125	Tester	Cloud servers switched off
+DI	0	07:40:52.743	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+JM	0	07:40:52.853	Core 01	agent process started on 127.0.0.1:3000
+IJ	0	07:40:52.853	Core 01	connecting to 127.0.0.1:3000
+JM	0	07:40:54.032	Core 01	connected
+NM	0	07:40:54.231	Core 01	authorized (agent build 6380)
+RE	0	07:40:54.234	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+CJ	0	07:40:54.247	Core 01	common synchronization completed
+GN	0	07:40:54.730	Core 01	MetaTester 5 started on 127.0.0.1:3000
+MD	0	07:40:54.730	Core 01	cloud network mode is off
+NP	0	07:40:54.730	Core 01	initialization finished
+MI	0	07:40:54.730	Core 01	login (build 6380)
+LJ	0	07:40:54.730	Core 01	1478 bytes of tester parameters loaded
+RN	0	07:40:54.730	Core 01	14020 bytes of input parameters loaded
+JG	1	07:40:54.730	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+ME	0	07:40:54.730	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 213704 bytes loaded
+CD	0	07:40:54.730	Core 01	successfully initialized
+NH	0	07:40:54.730	Core 01	209 Kb of total initialization data received
+FK	0	07:40:54.730	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+GG	0	07:40:54.730	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+HE	0	07:40:54.730	Core 01	  InpUseIniFile=false
+CM	0	07:40:54.730	Core 01	  InpIniFile=SMC\replay\replay.ini
+OJ	0	07:40:54.730	Core 01	  InpSource=0
+CN	0	07:40:54.730	Core 01	  InpSymbolsCsv=EURUSD
+NR	0	07:40:54.730	Core 01	  InpSetupTf=M15
+ME	0	07:40:54.730	Core 01	  InpExecTf=M1
+GS	0	07:40:54.730	Core 01	  InpBiasTf=H4
+OS	0	07:40:54.730	Core 01	  InpFrom=2024.01.02 00:00
+IJ	0	07:40:54.730	Core 01	  InpTo=2024.01.10 00:00
+PN	0	07:40:54.730	Core 01	  InpMaxBars=0
+IJ	0	07:40:54.730	Core 01	  InpRequireVolumeConfig=true
+MN	0	07:40:54.730	Core 01	  InpInputDir=SMC\replay
+NN	0	07:40:54.730	Core 01	  InpOutputDir=SMC\replay
+PD	0	07:40:54.730	Core 01	  InpUseCommonFolder=true
+PO	0	07:40:54.730	Core 01	  InpWriteCommonFolder=true
+HF	0	07:40:54.730	Core 01	  InpEnableType1=true
+CL	0	07:40:54.730	Core 01	  InpEnableType2=true
+FR	0	07:40:54.730	Core 01	  InpEnableType3=true
+CH	0	07:40:54.730	Core 01	  InpTickVolumeLookback=0
+QL	0	07:40:54.730	Core 01	  InpRelativeVolumeThreshold=0.0
+KK	0	07:40:54.730	Core 01	  InpMinimumVolumeSamples=0
+LL	0	07:40:54.730	Core 01	  InpVolumeAvgMethod=SMA
+DI	0	07:40:54.730	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+JN	0	07:40:54.730	Core 01	  InpMinSetupBars=30
+NK	0	07:40:54.730	Core 01	  InpMinExecBars=30
+LE	0	07:40:54.730	Core 01	  InpHaltAfterReplay=true
+PP	0	07:40:54.730	Core 01	  InpReportFile=smc_replay_report.txt
+KI	0	07:40:54.730	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+LM	0	07:40:54.730	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=0 rejections=480 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+JD	0	07:40:54.730	Core 01	SMC REPLAY REPORT:
+MN	0	07:40:54.730	Core 01	# SMC REPLAY RUNNER REPORT
+QP	0	07:40:54.730	Core 01	mode=STRATEGY_TESTER
+LK	0	07:40:54.730	Core 01	inUseIniFile=false
+ON	0	07:40:54.730	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+RR	0	07:40:54.730	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+HL	0	07:40:54.730	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+QI	0	07:40:54.730	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+GO	0	07:40:54.730	Core 01	symbols=1
+LN	0	07:40:54.730	Core 01	timelineBars=240
+CF	0	07:40:54.730	Core 01	processedBars=240
+EL	0	07:40:54.730	Core 01	signalsApproved=0
+QN	0	07:40:54.730	Core 01	rejectionsRecorded=480
+PF	0	07:40:54.730	Core 01	stateTransitions=0
+EL	0	07:40:54.730	Core 01	futureBarReadAttempts=0
+HG	0	07:40:54.730	Core 01	duplicateStepRejections=0
+KG	0	07:40:54.730	Core 01	duplicateBarRejections=0
+MM	0	07:40:54.730	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+LF	0	07:40:54.730	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+JI	0	07:40:54.730	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+KF	0	07:40:54.730	Core 01	data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+KK	0	07:40:54.730	Core 01	window EURUSD=240 bars
+NO	0	07:40:54.730	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+LI	0	07:40:54.730	Core 01	
+OG	0	07:40:54.730	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+EO	0	07:40:54.730	Core 01	fingerprint_signals=811C9DC5
+FE	0	07:40:54.730	Core 01	fingerprint_transitions=811C9DC5
+IM	0	07:40:54.730	Core 01	fingerprint_rejections=1C7D0051
+ND	0	07:40:54.730	Core 01	fingerprint_composite=B7999168
+IN	0	07:40:54.730	Core 01	futureBarReadAttempts=0
+ME	0	07:40:54.730	Core 01	# OUTPUTS
+HF	0	07:40:54.730	Core 01	signals.tsv rows=0
+CO	0	07:40:54.730	Core 01	state_transitions.tsv rows=0
+OD	0	07:40:54.730	Core 01	rejections.tsv rows=480
+JN	0	07:40:54.730	Core 01	write_local=OK
+FO	0	07:40:54.730	Core 01	write_common=OK
+RE	0	07:40:54.730	Core 01	output_dir=SMC\replay
+NP	0	07:40:54.730	Core 01	result=RUN_OK
+IP	0	07:40:54.730	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+PN	0	07:40:54.730	Core 01	
+JJ	2	07:40:54.730	Core 01	tester stopped because OnInit returns non-zero code 1
+ON	0	07:40:54.742	Tester	automatic testing finished
+IJ	2	07:40:54.743	Core 01	disconnected
+DE	0	07:40:54.743	Core 01	connection closed
+NQ	0	07:41:30.344	Tester	Cloud servers switched off
+LI	0	07:41:33.044	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+IM	0	07:41:33.153	Core 01	agent process started on 127.0.0.1:3000
+NE	0	07:41:33.153	Core 01	connecting to 127.0.0.1:3000
+IL	0	07:41:34.216	Core 01	connected
+DM	0	07:41:34.416	Core 01	authorized (agent build 6380)
+FD	0	07:41:34.419	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+GE	0	07:41:34.433	Core 01	common synchronization completed
+QQ	0	07:41:34.953	Core 01	MetaTester 5 started on 127.0.0.1:3000
+KK	0	07:41:34.953	Core 01	cloud network mode is off
+HQ	0	07:41:34.953	Core 01	initialization finished
+KH	0	07:41:34.953	Core 01	login (build 6380)
+FK	0	07:41:34.953	Core 01	1478 bytes of tester parameters loaded
+PO	0	07:41:34.953	Core 01	14020 bytes of input parameters loaded
+PF	1	07:41:34.953	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+KJ	0	07:41:34.953	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 213704 bytes loaded
+QE	0	07:41:34.953	Core 01	successfully initialized
+HO	0	07:41:34.953	Core 01	209 Kb of total initialization data received
+PJ	0	07:41:34.953	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+MP	0	07:41:34.953	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+ND	0	07:41:34.953	Core 01	  InpUseIniFile=false
+ML	0	07:41:34.953	Core 01	  InpIniFile=SMC\replay\replay.ini
+QJ	0	07:41:34.953	Core 01	  InpSource=0
+QM	0	07:41:34.953	Core 01	  InpSymbolsCsv=EURUSD
+HE	0	07:41:34.953	Core 01	  InpSetupTf=M15
+GD	0	07:41:34.953	Core 01	  InpExecTf=M1
+MR	0	07:41:34.953	Core 01	  InpBiasTf=H4
+ED	0	07:41:34.953	Core 01	  InpFrom=2024.01.02 00:00
+KK	0	07:41:34.953	Core 01	  InpTo=2024.01.10 00:00
+FO	0	07:41:34.953	Core 01	  InpMaxBars=0
+KI	0	07:41:34.953	Core 01	  InpRequireVolumeConfig=true
+KN	0	07:41:34.953	Core 01	  InpInputDir=SMC\replay
+LI	0	07:41:34.953	Core 01	  InpOutputDir=SMC\replay
+FE	0	07:41:34.953	Core 01	  InpUseCommonFolder=true
+JN	0	07:41:34.953	Core 01	  InpWriteCommonFolder=true
+NI	0	07:41:34.953	Core 01	  InpEnableType1=true
+MO	0	07:41:34.953	Core 01	  InpEnableType2=true
+PE	0	07:41:34.953	Core 01	  InpEnableType3=true
+EH	0	07:41:34.953	Core 01	  InpTickVolumeLookback=0
+CM	0	07:41:34.953	Core 01	  InpRelativeVolumeThreshold=0.0
+IJ	0	07:41:34.953	Core 01	  InpMinimumVolumeSamples=0
+NL	0	07:41:34.953	Core 01	  InpVolumeAvgMethod=SMA
+FJ	0	07:41:34.953	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+LO	0	07:41:34.953	Core 01	  InpMinSetupBars=30
+HJ	0	07:41:34.953	Core 01	  InpMinExecBars=30
+ND	0	07:41:34.953	Core 01	  InpHaltAfterReplay=true
+FS	0	07:41:34.953	Core 01	  InpReportFile=smc_replay_report.txt
+EJ	0	07:41:34.953	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+KJ	0	07:41:34.953	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=1 rejections=367 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+LK	0	07:41:34.953	Core 01	SMC REPLAY REPORT:
+GM	0	07:41:34.953	Core 01	# SMC REPLAY RUNNER REPORT
+CG	0	07:41:34.953	Core 01	mode=STRATEGY_TESTER
+JH	0	07:41:34.953	Core 01	inUseIniFile=false
+EQ	0	07:41:34.953	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+PE	0	07:41:34.953	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+RS	0	07:41:34.953	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+OH	0	07:41:34.953	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+MN	0	07:41:34.953	Core 01	symbols=1
+NN	0	07:41:34.953	Core 01	timelineBars=240
+EG	0	07:41:34.953	Core 01	processedBars=240
+OM	0	07:41:34.953	Core 01	signalsApproved=0
+MM	0	07:41:34.953	Core 01	rejectionsRecorded=367
+QF	0	07:41:34.953	Core 01	stateTransitions=1
+KO	0	07:41:34.953	Core 01	futureBarReadAttempts=0
+NF	0	07:41:34.953	Core 01	duplicateStepRejections=0
+EF	0	07:41:34.953	Core 01	duplicateBarRejections=0
+CN	0	07:41:34.953	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+NG	0	07:41:34.953	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+LJ	0	07:41:34.953	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+IG	0	07:41:34.953	Core 01	data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+ID	0	07:41:34.953	Core 01	window EURUSD=240 bars
+HL	0	07:41:34.953	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+JJ	0	07:41:34.953	Core 01	
+EF	0	07:41:34.953	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+ON	0	07:41:34.953	Core 01	fingerprint_signals=811C9DC5
+OF	0	07:41:34.953	Core 01	fingerprint_transitions=1CA0E0FA
+NL	0	07:41:34.953	Core 01	fingerprint_rejections=6A7EA25E
+RJ	0	07:41:34.953	Core 01	fingerprint_composite=9B10890F
+GQ	0	07:41:34.953	Core 01	futureBarReadAttempts=0
+GF	0	07:41:34.953	Core 01	# OUTPUTS
+JG	0	07:41:34.953	Core 01	signals.tsv rows=0
+NN	0	07:41:34.953	Core 01	state_transitions.tsv rows=1
+KK	0	07:41:34.953	Core 01	rejections.tsv rows=367
+LM	0	07:41:34.953	Core 01	write_local=OK
+PN	0	07:41:34.953	Core 01	write_common=OK
+HD	0	07:41:34.953	Core 01	output_dir=SMC\replay
+HQ	0	07:41:34.953	Core 01	result=RUN_OK
+GG	0	07:41:34.953	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+FO	0	07:41:34.953	Core 01	
+LI	2	07:41:34.953	Core 01	tester stopped because OnInit returns non-zero code 1
+PN	0	07:41:34.955	Tester	automatic testing finished
+LK	2	07:41:34.956	Core 01	disconnected
+QR	0	07:41:34.956	Core 01	connection closed
+FR	0	07:41:56.481	Tester	Cloud servers switched off
+IF	0	07:41:59.203	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+GR	0	07:41:59.308	Core 01	agent process started on 127.0.0.1:3000
+PD	0	07:41:59.308	Core 01	connecting to 127.0.0.1:3000
+PS	0	07:42:00.387	Core 01	connected
+CJ	0	07:42:00.589	Core 01	authorized (agent build 6380)
+ND	0	07:42:00.592	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+ED	0	07:42:00.613	Core 01	common synchronization completed
+CP	0	07:42:01.107	Core 01	MetaTester 5 started on 127.0.0.1:3000
+IJ	0	07:42:01.107	Core 01	cloud network mode is off
+JQ	0	07:42:01.107	Core 01	initialization finished
+IK	0	07:42:01.107	Core 01	login (build 6380)
+PL	0	07:42:01.107	Core 01	1478 bytes of tester parameters loaded
+FH	0	07:42:01.107	Core 01	14020 bytes of input parameters loaded
+FQ	1	07:42:01.107	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+IK	0	07:42:01.107	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 213704 bytes loaded
+GF	0	07:42:01.107	Core 01	successfully initialized
+RN	0	07:42:01.107	Core 01	209 Kb of total initialization data received
+JI	0	07:42:01.107	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+CQ	0	07:42:01.107	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+LD	0	07:42:01.107	Core 01	  InpUseIniFile=false
+GO	0	07:42:01.107	Core 01	  InpIniFile=SMC\replay\replay.ini
+CK	0	07:42:01.107	Core 01	  InpSource=0
+OM	0	07:42:01.107	Core 01	  InpSymbolsCsv=EURUSD
+RD	0	07:42:01.107	Core 01	  InpSetupTf=M15
+QG	0	07:42:01.107	Core 01	  InpExecTf=M1
+KR	0	07:42:01.107	Core 01	  InpBiasTf=H4
+KE	0	07:42:01.107	Core 01	  InpFrom=2024.01.02 00:00
+MK	0	07:42:01.107	Core 01	  InpTo=2024.01.10 00:00
+DL	0	07:42:01.107	Core 01	  InpMaxBars=0
+EH	0	07:42:01.107	Core 01	  InpRequireVolumeConfig=true
+IM	0	07:42:01.107	Core 01	  InpInputDir=SMC\replay
+JH	0	07:42:01.107	Core 01	  InpOutputDir=SMC\replay
+DE	0	07:42:01.107	Core 01	  InpUseCommonFolder=true
+LM	0	07:42:01.107	Core 01	  InpWriteCommonFolder=true
+LH	0	07:42:01.107	Core 01	  InpEnableType1=true
+GN	0	07:42:01.107	Core 01	  InpEnableType2=true
+JD	0	07:42:01.107	Core 01	  InpEnableType3=true
+OI	0	07:42:01.107	Core 01	  InpTickVolumeLookback=0
+EN	0	07:42:01.107	Core 01	  InpRelativeVolumeThreshold=0.0
+GJ	0	07:42:01.107	Core 01	  InpMinimumVolumeSamples=0
+HS	0	07:42:01.107	Core 01	  InpVolumeAvgMethod=SMA
+PK	0	07:42:01.107	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+NP	0	07:42:01.107	Core 01	  InpMinSetupBars=30
+JI	0	07:42:01.107	Core 01	  InpMinExecBars=30
+HS	0	07:42:01.107	Core 01	  InpHaltAfterReplay=true
+DS	0	07:42:01.107	Core 01	  InpReportFile=smc_replay_report.txt
+OK	0	07:42:01.107	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+MK	0	07:42:01.107	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=1 rejections=367 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+FJ	0	07:42:01.107	Core 01	SMC REPLAY REPORT:
+IM	0	07:42:01.107	Core 01	# SMC REPLAY RUNNER REPORT
+MF	0	07:42:01.107	Core 01	mode=STRATEGY_TESTER
+PI	0	07:42:01.107	Core 01	inUseIniFile=false
+CP	0	07:42:01.107	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+FD	0	07:42:01.107	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+DR	0	07:42:01.107	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+EK	0	07:42:01.107	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+CM	0	07:42:01.107	Core 01	symbols=1
+HM	0	07:42:01.107	Core 01	timelineBars=240
+OH	0	07:42:01.107	Core 01	processedBars=240
+QM	0	07:42:01.107	Core 01	signalsApproved=0
+GL	0	07:42:01.107	Core 01	rejectionsRecorded=367
+CG	0	07:42:01.107	Core 01	stateTransitions=1
+IN	0	07:42:01.107	Core 01	futureBarReadAttempts=0
+LF	0	07:42:01.107	Core 01	duplicateStepRejections=0
+OQ	0	07:42:01.107	Core 01	duplicateBarRejections=0
+QO	0	07:42:01.107	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+HD	0	07:42:01.107	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+NJ	0	07:42:01.107	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+OH	0	07:42:01.107	Core 01	data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+OE	0	07:42:01.107	Core 01	window EURUSD=240 bars
+JM	0	07:42:01.107	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+HJ	0	07:42:01.107	Core 01	
+CE	0	07:42:01.107	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+II	0	07:42:01.107	Core 01	fingerprint_signals=811C9DC5
+IG	0	07:42:01.107	Core 01	fingerprint_transitions=1CA0E0FA
+DO	0	07:42:01.107	Core 01	fingerprint_rejections=6A7EA25E
+DI	0	07:42:01.107	Core 01	fingerprint_composite=9B10890F
+MP	0	07:42:01.107	Core 01	futureBarReadAttempts=0
+QG	0	07:42:01.107	Core 01	# OUTPUTS
+LP	0	07:42:01.107	Core 01	signals.tsv rows=0
+HM	0	07:42:01.107	Core 01	state_transitions.tsv rows=1
+IJ	0	07:42:01.107	Core 01	rejections.tsv rows=367
+NL	0	07:42:01.107	Core 01	write_local=OK
+JI	0	07:42:01.107	Core 01	write_common=OK
+NG	0	07:42:01.107	Core 01	output_dir=SMC\replay
+RN	0	07:42:01.107	Core 01	result=RUN_OK
+MF	0	07:42:01.107	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+LH	0	07:42:01.107	Core 01	
+FH	2	07:42:01.107	Core 01	tester stopped because OnInit returns non-zero code 1
+FO	0	07:42:01.110	Tester	automatic testing finished
+KD	2	07:42:01.110	Core 01	disconnected
+RS	0	07:42:01.110	Core 01	connection closed
+OS	0	07:43:54.505	Tester	Cloud servers switched off
+HK	0	07:43:57.319	Tester	"SMC\_probe\RpTestHarness.ex5" X64
+MS	0	07:43:57.414	Core 01	agent process started on 127.0.0.1:3000
+ED	0	07:43:57.415	Core 01	connecting to 127.0.0.1:3000
+OS	0	07:43:58.449	Core 01	connected
+HK	0	07:43:58.647	Core 01	authorized (agent build 6380)
+DO	0	07:43:58.650	Tester	mathematical calculations of Experts\SMC\_probe\RpTestHarness.ex5 to be started
+OD	0	07:43:58.664	Core 01	common synchronization completed
+EP	0	07:43:58.803	Core 01	MetaTester 5 started on 127.0.0.1:3000
+GJ	0	07:43:58.803	Core 01	cloud network mode is off
+LN	0	07:43:58.803	Core 01	initialization finished
+GK	0	07:43:58.803	Core 01	login (build 6380)
+RL	0	07:43:58.803	Core 01	1478 bytes of tester parameters loaded
+KH	0	07:43:58.803	Core 01	196 bytes of input parameters loaded
+PQ	1	07:43:58.803	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+CG	0	07:43:58.803	Core 01	expert file added: Experts\SMC\_probe\RpTestHarness.ex5. 232232 bytes loaded
+OF	0	07:43:58.803	Core 01	successfully initialized
+NO	0	07:43:58.803	Core 01	227 Kb of total initialization data received
+RJ	0	07:43:58.803	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+IN	0	07:43:58.803	Core 01	math calculations test of Experts\SMC\_probe\RpTestHarness.ex5 started
+OH	0	07:43:58.803	Core 01	=== SMC REPLAY TEST RUN START ===
+KM	0	07:43:58.803	Core 01	=== SMC REPLAY TEST RUN END: total=128 passed=128 failed=0 reportWritten=yes ===
+DQ	2	07:43:58.803	Core 01	tester stopped because OnInit returns non-zero code 1
+KF	0	07:43:58.880	Tester	automatic testing finished
+IS	2	07:43:58.881	Core 01	disconnected
+DJ	0	07:43:58.881	Core 01	connection closed
+GI	0	07:44:42.262	Tester	Cloud servers switched off
+QN	0	07:44:44.141	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+GJ	0	07:44:44.204	Core 01	agent process started on 127.0.0.1:3000
+HM	0	07:44:44.204	Core 01	connecting to 127.0.0.1:3000
+PD	0	07:44:45.337	Core 01	connected
+FR	0	07:44:45.477	Core 01	authorized (agent build 6380)
+ML	0	07:44:45.480	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+CL	0	07:44:45.490	Core 01	common synchronization completed
+RI	0	07:44:45.838	Core 01	MetaTester 5 started on 127.0.0.1:3000
+DR	0	07:44:45.838	Core 01	cloud network mode is off
+CI	0	07:44:45.838	Core 01	initialization finished
+DS	0	07:44:45.838	Core 01	login (build 6380)
+ES	0	07:44:45.838	Core 01	1478 bytes of tester parameters loaded
+GP	0	07:44:45.838	Core 01	14020 bytes of input parameters loaded
+OI	1	07:44:45.838	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+QS	0	07:44:45.838	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 213936 bytes loaded
+NN	0	07:44:45.838	Core 01	successfully initialized
+KG	0	07:44:45.838	Core 01	210 Kb of total initialization data received
+KR	0	07:44:45.838	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+RI	0	07:44:45.838	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+QL	0	07:44:45.838	Core 01	  InpUseIniFile=false
+ND	0	07:44:45.838	Core 01	  InpIniFile=SMC\replay\replay.ini
+JS	0	07:44:45.838	Core 01	  InpSource=0
+NE	0	07:44:45.838	Core 01	  InpSymbolsCsv=EURUSD
+CM	0	07:44:45.838	Core 01	  InpSetupTf=M15
+DO	0	07:44:45.838	Core 01	  InpExecTf=M1
+RJ	0	07:44:45.838	Core 01	  InpBiasTf=H4
+JL	0	07:44:45.838	Core 01	  InpFrom=2024.01.02 00:00
+PS	0	07:44:45.838	Core 01	  InpTo=2024.01.10 00:00
+ID	0	07:44:45.838	Core 01	  InpMaxBars=0
+PP	0	07:44:45.838	Core 01	  InpRequireVolumeConfig=true
+DE	0	07:44:45.838	Core 01	  InpInputDir=SMC\replay
+CP	0	07:44:45.838	Core 01	  InpOutputDir=SMC\replay
+IM	0	07:44:45.838	Core 01	  InpUseCommonFolder=true
+IE	0	07:44:45.838	Core 01	  InpWriteCommonFolder=true
+QP	0	07:44:45.838	Core 01	  InpEnableType1=true
+NF	0	07:44:45.838	Core 01	  InpEnableType2=true
+KL	0	07:44:45.838	Core 01	  InpEnableType3=true
+NQ	0	07:44:45.838	Core 01	  InpTickVolumeLookback=0
+HF	0	07:44:45.838	Core 01	  InpRelativeVolumeThreshold=0.0
+FR	0	07:44:45.838	Core 01	  InpMinimumVolumeSamples=0
+EK	0	07:44:45.838	Core 01	  InpVolumeAvgMethod=SMA
+MS	0	07:44:45.838	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+OH	0	07:44:45.838	Core 01	  InpMinSetupBars=30
+CQ	0	07:44:45.838	Core 01	  InpMinExecBars=30
+EK	0	07:44:45.838	Core 01	  InpHaltAfterReplay=true
+IK	0	07:44:45.838	Core 01	  InpReportFile=smc_replay_report.txt
+FR	0	07:44:45.838	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+PS	0	07:44:45.838	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=1 rejections=367 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+OS	0	07:44:45.838	Core 01	SMC REPLAY REPORT:
+DE	0	07:44:45.838	Core 01	# SMC REPLAY RUNNER REPORT
+HN	0	07:44:45.838	Core 01	mode=STRATEGY_TESTER
+EQ	0	07:44:45.838	Core 01	inUseIniFile=false
+JH	0	07:44:45.838	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+GL	0	07:44:45.838	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+QK	0	07:44:45.838	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+HS	0	07:44:45.838	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+RF	0	07:44:45.838	Core 01	symbols=1
+EE	0	07:44:45.838	Core 01	timelineBars=240
+NP	0	07:44:45.838	Core 01	processedBars=240
+LE	0	07:44:45.838	Core 01	signalsApproved=0
+ND	0	07:44:45.838	Core 01	rejectionsRecorded=367
+JO	0	07:44:45.838	Core 01	stateTransitions=1
+LF	0	07:44:45.838	Core 01	futureBarReadAttempts=0
+QN	0	07:44:45.838	Core 01	duplicateStepRejections=0
+FI	0	07:44:45.838	Core 01	duplicateBarRejections=0
+DF	0	07:44:45.838	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+EL	0	07:44:45.838	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+OR	0	07:44:45.838	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+FO	0	07:44:45.838	Core 01	data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+FL	0	07:44:45.838	Core 01	window EURUSD=240 bars
+CE	0	07:44:45.838	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+ER	0	07:44:45.838	Core 01	
+JM	0	07:44:45.838	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+LF	0	07:44:45.838	Core 01	fingerprint_signals=811C9DC5
+LN	0	07:44:45.838	Core 01	fingerprint_transitions=1CA0E0FA
+QG	0	07:44:45.838	Core 01	fingerprint_rejections=6A7EA25E
+QR	0	07:44:45.838	Core 01	fingerprint_composite=9B10890F
+PH	0	07:44:45.838	Core 01	futureBarReadAttempts=0
+DO	0	07:44:45.838	Core 01	# OUTPUTS
+QH	0	07:44:45.838	Core 01	signals.tsv rows=0
+MF	0	07:44:45.838	Core 01	state_transitions.tsv rows=1
+LS	0	07:44:45.838	Core 01	rejections.tsv rows=367
+OD	0	07:44:45.838	Core 01	write_local=OK
+KQ	0	07:44:45.838	Core 01	write_common=OK
+GL	0	07:44:45.838	Core 01	output_dir=SMC\replay
+CI	0	07:44:45.838	Core 01	result=RUN_OK
+PN	0	07:44:45.838	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+IG	0	07:44:45.838	Core 01	
+OP	2	07:44:45.838	Core 01	tester stopped because OnInit returns non-zero code 1
+QG	0	07:44:45.843	Tester	automatic testing finished
+HL	2	07:44:45.843	Core 01	disconnected
+HK	0	07:44:45.844	Core 01	connection closed
+RJ	0	07:44:59.630	Tester	Cloud servers switched off
+QO	0	07:45:01.596	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+OK	0	07:45:01.660	Core 01	agent process started on 127.0.0.1:3000
+DL	0	07:45:01.660	Core 01	connecting to 127.0.0.1:3000
+PK	0	07:45:02.654	Core 01	connected
+CS	0	07:45:02.812	Core 01	authorized (agent build 6380)
+JK	0	07:45:02.818	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+NO	0	07:45:02.828	Core 01	common synchronization completed
+DH	0	07:45:03.181	Core 01	MetaTester 5 started on 127.0.0.1:3000
+JR	0	07:45:03.181	Core 01	cloud network mode is off
+MF	0	07:45:03.181	Core 01	initialization finished
+JS	0	07:45:03.181	Core 01	login (build 6380)
+OD	0	07:45:03.181	Core 01	1478 bytes of tester parameters loaded
+EP	0	07:45:03.181	Core 01	14020 bytes of input parameters loaded
+EH	1	07:45:03.181	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+KS	0	07:45:03.181	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 213936 bytes loaded
+DO	0	07:45:03.181	Core 01	successfully initialized
+EF	0	07:45:03.181	Core 01	210 Kb of total initialization data received
+EQ	0	07:45:03.181	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+HJ	0	07:45:03.181	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+GK	0	07:45:03.181	Core 01	  InpUseIniFile=false
+HG	0	07:45:03.181	Core 01	  InpIniFile=SMC\replay\replay.ini
+DP	0	07:45:03.181	Core 01	  InpSource=0
+DD	0	07:45:03.181	Core 01	  InpSymbolsCsv=EURUSD
+ML	0	07:45:03.181	Core 01	  InpSetupTf=M15
+NN	0	07:45:03.181	Core 01	  InpExecTf=M1
+HE	0	07:45:03.181	Core 01	  InpBiasTf=H4
+PM	0	07:45:03.181	Core 01	  InpFrom=2024.01.02 00:00
+JD	0	07:45:03.181	Core 01	  InpTo=2024.01.10 00:00
+OE	0	07:45:03.181	Core 01	  InpMaxBars=0
+JO	0	07:45:03.181	Core 01	  InpRequireVolumeConfig=true
+JD	0	07:45:03.181	Core 01	  InpInputDir=SMC\replay
+IP	0	07:45:03.181	Core 01	  InpOutputDir=SMC\replay
+OJ	0	07:45:03.181	Core 01	  InpUseCommonFolder=true
+KD	0	07:45:03.181	Core 01	  InpWriteCommonFolder=true
+GS	0	07:45:03.181	Core 01	  InpEnableType1=true
+HI	0	07:45:03.181	Core 01	  InpEnableType2=true
+EO	0	07:45:03.181	Core 01	  InpEnableType3=true
+PF	0	07:45:03.181	Core 01	  InpTickVolumeLookback=0
+RG	0	07:45:03.181	Core 01	  InpRelativeVolumeThreshold=0.0
+LQ	0	07:45:03.181	Core 01	  InpMinimumVolumeSamples=0
+GJ	0	07:45:03.181	Core 01	  InpVolumeAvgMethod=SMA
+OS	0	07:45:03.181	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+II	0	07:45:03.181	Core 01	  InpMinSetupBars=30
+MP	0	07:45:03.181	Core 01	  InpMinExecBars=30
+GK	0	07:45:03.181	Core 01	  InpHaltAfterReplay=true
+OJ	0	07:45:03.181	Core 01	  InpReportFile=smc_replay_report.txt
+PS	0	07:45:03.181	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+JP	0	07:45:03.181	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=1 rejections=367 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+IR	0	07:45:03.181	Core 01	SMC REPLAY REPORT:
+ND	0	07:45:03.181	Core 01	# SMC REPLAY RUNNER REPORT
+RM	0	07:45:03.181	Core 01	mode=STRATEGY_TESTER
+KF	0	07:45:03.181	Core 01	inUseIniFile=false
+PK	0	07:45:03.181	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+EL	0	07:45:03.181	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+CJ	0	07:45:03.181	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+FS	0	07:45:03.181	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+HE	0	07:45:03.181	Core 01	symbols=1
+GD	0	07:45:03.181	Core 01	timelineBars=240
+PP	0	07:45:03.181	Core 01	processedBars=240
+FF	0	07:45:03.181	Core 01	signalsApproved=0
+HS	0	07:45:03.181	Core 01	rejectionsRecorded=367
+DL	0	07:45:03.181	Core 01	stateTransitions=1
+JI	0	07:45:03.181	Core 01	futureBarReadAttempts=0
+GM	0	07:45:03.181	Core 01	duplicateStepRejections=0
+PH	0	07:45:03.181	Core 01	duplicateBarRejections=0
+RG	0	07:45:03.181	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+GL	0	07:45:03.181	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+IS	0	07:45:03.181	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+LP	0	07:45:03.181	Core 01	data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+LM	0	07:45:03.181	Core 01	window EURUSD=240 bars
+MJ	0	07:45:03.181	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+KS	0	07:45:03.181	Core 01	
+PL	0	07:45:03.181	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+FQ	0	07:45:03.181	Core 01	fingerprint_signals=811C9DC5
+FO	0	07:45:03.181	Core 01	fingerprint_transitions=1CA0E0FA
+GF	0	07:45:03.181	Core 01	fingerprint_rejections=6A7EA25E
+CQ	0	07:45:03.181	Core 01	fingerprint_composite=9B10890F
+NH	0	07:45:03.181	Core 01	futureBarReadAttempts=0
+NP	0	07:45:03.181	Core 01	# OUTPUTS
+KH	0	07:45:03.181	Core 01	signals.tsv rows=0
+GE	0	07:45:03.181	Core 01	state_transitions.tsv rows=1
+JR	0	07:45:03.181	Core 01	rejections.tsv rows=367
+IK	0	07:45:03.181	Core 01	write_local=OK
+EP	0	07:45:03.181	Core 01	write_common=OK
+MO	0	07:45:03.181	Core 01	output_dir=SMC\replay
+MF	0	07:45:03.181	Core 01	result=RUN_OK
+NN	0	07:45:03.181	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+OP	0	07:45:03.181	Core 01	
+IO	2	07:45:03.181	Core 01	tester stopped because OnInit returns non-zero code 1
+OD	0	07:45:03.198	Tester	automatic testing finished
+MM	2	07:45:03.199	Core 01	disconnected
+PH	0	07:45:03.199	Core 01	connection closed
+PK	0	07:46:37.038	Tester	Cloud servers switched off
+HP	0	07:46:38.944	Tester	"SMC\_probe\RpTestHarness.ex5" X64
+NK	0	07:46:39.007	Core 01	agent process started on 127.0.0.1:3000
+LO	0	07:46:39.008	Core 01	connecting to 127.0.0.1:3000
+IJ	0	07:46:40.076	Core 01	connected
+IS	0	07:46:40.231	Core 01	authorized (agent build 6380)
+QF	0	07:46:40.237	Tester	mathematical calculations of Experts\SMC\_probe\RpTestHarness.ex5 to be started
+NO	0	07:46:40.247	Core 01	common synchronization completed
+RH	0	07:46:40.343	Core 01	MetaTester 5 started on 127.0.0.1:3000
+DQ	0	07:46:40.343	Core 01	cloud network mode is off
+CF	0	07:46:40.343	Core 01	initialization finished
+DR	0	07:46:40.343	Core 01	login (build 6380)
+ED	0	07:46:40.343	Core 01	1478 bytes of tester parameters loaded
+PQ	0	07:46:40.343	Core 01	196 bytes of input parameters loaded
+KH	1	07:46:40.343	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+OO	0	07:46:40.343	Core 01	expert file added: Experts\SMC\_probe\RpTestHarness.ex5. 233506 bytes loaded
+DN	0	07:46:40.343	Core 01	successfully initialized
+LF	0	07:46:40.343	Core 01	228 Kb of total initialization data received
+EQ	0	07:46:40.343	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+NF	0	07:46:40.343	Core 01	math calculations test of Experts\SMC\_probe\RpTestHarness.ex5 started
+LS	0	07:46:40.343	Core 01	=== SMC REPLAY TEST RUN START ===
+DE	0	07:46:40.343	Core 01	=== SMC REPLAY TEST RUN END: total=128 passed=128 failed=0 reportWritten=yes ===
+KH	2	07:46:40.343	Core 01	tester stopped because OnInit returns non-zero code 1
+JO	0	07:46:40.368	Tester	automatic testing finished
+PK	2	07:46:40.369	Core 01	disconnected
+MR	0	07:46:40.369	Core 01	connection closed
+QR	0	07:49:51.216	Tester	Cloud servers switched off
+NK	0	07:49:53.157	Tester	"SMC\_probe\RpTestHarness.ex5" X64
+LR	0	07:49:53.224	Core 01	agent process started on 127.0.0.1:3000
+CD	0	07:49:53.224	Core 01	connecting to 127.0.0.1:3000
+QS	0	07:49:54.261	Core 01	connected
+MJ	0	07:49:54.422	Core 01	authorized (agent build 6380)
+OH	0	07:49:54.426	Tester	mathematical calculations of Experts\SMC\_probe\RpTestHarness.ex5 to be started
+LD	0	07:49:54.438	Core 01	common synchronization completed
+HQ	0	07:49:54.534	Core 01	MetaTester 5 started on 127.0.0.1:3000
+FK	0	07:49:54.534	Core 01	cloud network mode is off
+QQ	0	07:49:54.534	Core 01	initialization finished
+FH	0	07:49:54.534	Core 01	login (build 6380)
+KK	0	07:49:54.534	Core 01	1478 bytes of tester parameters loaded
+RO	0	07:49:54.534	Core 01	196 bytes of input parameters loaded
+MF	1	07:49:54.534	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+HF	0	07:49:54.534	Core 01	expert file added: Experts\SMC\_probe\RpTestHarness.ex5. 233514 bytes loaded
+NE	0	07:49:54.534	Core 01	successfully initialized
+FO	0	07:49:54.534	Core 01	228 Kb of total initialization data received
+KJ	0	07:49:54.534	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+DO	0	07:49:54.534	Core 01	math calculations test of Experts\SMC\_probe\RpTestHarness.ex5 started
+NI	0	07:49:54.534	Core 01	=== SMC REPLAY TEST RUN START ===
+RL	0	07:49:54.534	Core 01	=== SMC REPLAY TEST RUN END: total=128 passed=128 failed=0 reportWritten=yes ===
+IQ	2	07:49:54.534	Core 01	tester stopped because OnInit returns non-zero code 1
+PF	0	07:49:54.586	Tester	automatic testing finished
+FR	2	07:49:54.587	Core 01	disconnected
+GM	0	07:49:54.587	Core 01	connection closed
+HI	0	07:50:24.183	Tester	Cloud servers switched off
+FN	0	07:50:26.066	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+KJ	0	07:50:26.131	Core 01	agent process started on 127.0.0.1:3000
+LM	0	07:50:26.131	Core 01	connecting to 127.0.0.1:3000
+ID	0	07:50:27.252	Core 01	connected
+OR	0	07:50:27.406	Core 01	authorized (agent build 6380)
+FL	0	07:50:27.408	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+IM	0	07:50:27.417	Core 01	common synchronization completed
+CI	0	07:50:27.757	Core 01	MetaTester 5 started on 127.0.0.1:3000
+QS	0	07:50:27.757	Core 01	cloud network mode is off
+RI	0	07:50:27.757	Core 01	initialization finished
+QP	0	07:50:27.757	Core 01	login (build 6380)
+PS	0	07:50:27.757	Core 01	1478 bytes of tester parameters loaded
+NG	0	07:50:27.757	Core 01	14020 bytes of input parameters loaded
+FN	1	07:50:27.757	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+CR	0	07:50:27.757	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 214192 bytes loaded
+GM	0	07:50:27.757	Core 01	successfully initialized
+JG	0	07:50:27.757	Core 01	210 Kb of total initialization data received
+JR	0	07:50:27.757	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+CH	0	07:50:27.757	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+DL	0	07:50:27.757	Core 01	  InpUseIniFile=false
+GD	0	07:50:27.757	Core 01	  InpIniFile=SMC\replay\replay.ini
+KS	0	07:50:27.757	Core 01	  InpSource=0
+GE	0	07:50:27.757	Core 01	  InpSymbolsCsv=EURUSD
+RM	0	07:50:27.757	Core 01	  InpSetupTf=M15
+QL	0	07:50:27.757	Core 01	  InpExecTf=M1
+CJ	0	07:50:27.757	Core 01	  InpBiasTf=H4
+KL	0	07:50:27.757	Core 01	  InpFrom=2024.01.02 00:00
+ES	0	07:50:27.757	Core 01	  InpTo=2024.01.10 00:00
+LG	0	07:50:27.757	Core 01	  InpMaxBars=0
+EQ	0	07:50:27.757	Core 01	  InpRequireVolumeConfig=true
+QE	0	07:50:27.757	Core 01	  InpInputDir=SMC\replay
+RQ	0	07:50:27.757	Core 01	  InpOutputDir=SMC\replay
+LM	0	07:50:27.757	Core 01	  InpUseCommonFolder=true
+LF	0	07:50:27.757	Core 01	  InpWriteCommonFolder=true
+DQ	0	07:50:27.757	Core 01	  InpEnableType1=true
+GG	0	07:50:27.757	Core 01	  InpEnableType2=true
+JM	0	07:50:27.757	Core 01	  InpEnableType3=true
+GQ	0	07:50:27.757	Core 01	  InpTickVolumeLookback=0
+ME	0	07:50:27.757	Core 01	  InpRelativeVolumeThreshold=0.0
+OR	0	07:50:27.757	Core 01	  InpMinimumVolumeSamples=0
+PK	0	07:50:27.757	Core 01	  InpVolumeAvgMethod=SMA
+HR	0	07:50:27.757	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+FG	0	07:50:27.757	Core 01	  InpMinSetupBars=30
+RR	0	07:50:27.757	Core 01	  InpMinExecBars=30
+PL	0	07:50:27.757	Core 01	  InpHaltAfterReplay=true
+LK	0	07:50:27.757	Core 01	  InpReportFile=smc_replay_report.txt
+OR	0	07:50:27.757	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+ER	0	07:50:27.757	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=1 rejections=367 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+FS	0	07:50:27.757	Core 01	SMC REPLAY REPORT:
+QE	0	07:50:27.757	Core 01	# SMC REPLAY RUNNER REPORT
+MO	0	07:50:27.757	Core 01	mode=STRATEGY_TESTER
+PP	0	07:50:27.757	Core 01	inUseIniFile=false
+KI	0	07:50:27.757	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+NM	0	07:50:27.757	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+DK	0	07:50:27.757	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+MP	0	07:50:27.757	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+CF	0	07:50:27.757	Core 01	symbols=1
+PE	0	07:50:27.757	Core 01	timelineBars=240
+GO	0	07:50:27.757	Core 01	processedBars=240
+IE	0	07:50:27.757	Core 01	signalsApproved=0
+GE	0	07:50:27.757	Core 01	rejectionsRecorded=367
+KO	0	07:50:27.757	Core 01	stateTransitions=1
+IG	0	07:50:27.757	Core 01	futureBarReadAttempts=0
+DN	0	07:50:27.757	Core 01	duplicateStepRejections=0
+ON	0	07:50:27.757	Core 01	duplicateBarRejections=0
+QF	0	07:50:27.757	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+PO	0	07:50:27.757	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+FR	0	07:50:27.757	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+OO	0	07:50:27.757	Core 01	data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+OL	0	07:50:27.757	Core 01	window EURUSD=240 bars
+RD	0	07:50:27.757	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+PR	0	07:50:27.757	Core 01	
+KN	0	07:50:27.757	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+IF	0	07:50:27.757	Core 01	fingerprint_signals=811C9DC5
+IN	0	07:50:27.757	Core 01	fingerprint_transitions=1CA0E0FA
+DD	0	07:50:27.757	Core 01	fingerprint_rejections=6A7EA25E
+DR	0	07:50:27.757	Core 01	fingerprint_composite=9B10890F
+EI	0	07:50:27.757	Core 01	futureBarReadAttempts=0
+QN	0	07:50:27.757	Core 01	# OUTPUTS
+DO	0	07:50:27.757	Core 01	signals.tsv rows=0
+HF	0	07:50:27.757	Core 01	state_transitions.tsv rows=1
+IS	0	07:50:27.757	Core 01	rejections.tsv rows=367
+FE	0	07:50:27.757	Core 01	write_local=OK
+JF	0	07:50:27.757	Core 01	write_common=OK
+NL	0	07:50:27.757	Core 01	output_dir=SMC\replay
+RI	0	07:50:27.757	Core 01	result=RUN_OK
+EO	0	07:50:27.757	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+LG	0	07:50:27.757	Core 01	
+FQ	2	07:50:27.757	Core 01	tester stopped because OnInit returns non-zero code 1
+CG	0	07:50:27.778	Tester	automatic testing finished
+MS	2	07:50:27.779	Core 01	disconnected
+PJ	0	07:50:27.779	Core 01	connection closed
+NJ	0	07:50:41.252	Tester	Cloud servers switched off
+PN	0	07:50:43.102	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+CJ	0	07:50:43.170	Core 01	agent process started on 127.0.0.1:3000
+PL	0	07:50:43.170	Core 01	connecting to 127.0.0.1:3000
+NK	0	07:50:43.822	Core 01	connected
+IR	0	07:50:43.958	Core 01	authorized (agent build 6380)
+CK	0	07:50:43.960	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+IL	0	07:50:43.969	Core 01	common synchronization completed
+EH	0	07:50:44.316	Core 01	MetaTester 5 started on 127.0.0.1:3000
+GR	0	07:50:44.316	Core 01	cloud network mode is off
+LF	0	07:50:44.316	Core 01	initialization finished
+GS	0	07:50:44.316	Core 01	login (build 6380)
+RD	0	07:50:44.316	Core 01	1478 bytes of tester parameters loaded
+DP	0	07:50:44.316	Core 01	14020 bytes of input parameters loaded
+DI	1	07:50:44.316	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+MS	0	07:50:44.316	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 214192 bytes loaded
+EN	0	07:50:44.316	Core 01	successfully initialized
+DF	0	07:50:44.316	Core 01	210 Kb of total initialization data received
+DQ	0	07:50:44.316	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+II	0	07:50:44.316	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+JK	0	07:50:44.316	Core 01	  InpUseIniFile=false
+IG	0	07:50:44.316	Core 01	  InpIniFile=SMC\replay\replay.ini
+ES	0	07:50:44.316	Core 01	  InpSource=0
+ED	0	07:50:44.316	Core 01	  InpSymbolsCsv=EURUSD
+LL	0	07:50:44.316	Core 01	  InpSetupTf=M15
+KO	0	07:50:44.316	Core 01	  InpExecTf=M1
+IE	0	07:50:44.316	Core 01	  InpBiasTf=H4
+QM	0	07:50:44.316	Core 01	  InpFrom=2024.01.02 00:00
+GD	0	07:50:44.316	Core 01	  InpTo=2024.01.10 00:00
+RD	0	07:50:44.316	Core 01	  InpMaxBars=0
+GP	0	07:50:44.316	Core 01	  InpRequireVolumeConfig=true
+GE	0	07:50:44.316	Core 01	  InpInputDir=SMC\replay
+HP	0	07:50:44.316	Core 01	  InpOutputDir=SMC\replay
+RJ	0	07:50:44.316	Core 01	  InpUseCommonFolder=true
+NE	0	07:50:44.316	Core 01	  InpWriteCommonFolder=true
+JP	0	07:50:44.316	Core 01	  InpEnableType1=true
+IF	0	07:50:44.316	Core 01	  InpEnableType2=true
+DL	0	07:50:44.316	Core 01	  InpEnableType3=true
+QQ	0	07:50:44.316	Core 01	  InpTickVolumeLookback=0
+OF	0	07:50:44.316	Core 01	  InpRelativeVolumeThreshold=0.0
+MQ	0	07:50:44.316	Core 01	  InpMinimumVolumeSamples=0
+JK	0	07:50:44.316	Core 01	  InpVolumeAvgMethod=SMA
+RS	0	07:50:44.316	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+HH	0	07:50:44.316	Core 01	  InpMinSetupBars=30
+LQ	0	07:50:44.316	Core 01	  InpMinExecBars=30
+JK	0	07:50:44.316	Core 01	  InpHaltAfterReplay=true
+RJ	0	07:50:44.316	Core 01	  InpReportFile=smc_replay_report.txt
+QS	0	07:50:44.316	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+GS	0	07:50:44.316	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=1 rejections=367 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+HR	0	07:50:44.316	Core 01	SMC REPLAY REPORT:
+KD	0	07:50:44.316	Core 01	# SMC REPLAY RUNNER REPORT
+ON	0	07:50:44.316	Core 01	mode=STRATEGY_TESTER
+NQ	0	07:50:44.316	Core 01	inUseIniFile=false
+QH	0	07:50:44.316	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+DL	0	07:50:44.316	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+FJ	0	07:50:44.316	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+CS	0	07:50:44.316	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+IE	0	07:50:44.316	Core 01	symbols=1
+JE	0	07:50:44.316	Core 01	timelineBars=240
+QP	0	07:50:44.316	Core 01	processedBars=240
+CF	0	07:50:44.316	Core 01	signalsApproved=0
+ID	0	07:50:44.316	Core 01	rejectionsRecorded=367
+EO	0	07:50:44.316	Core 01	stateTransitions=1
+GF	0	07:50:44.316	Core 01	futureBarReadAttempts=0
+JM	0	07:50:44.316	Core 01	duplicateStepRejections=0
+QI	0	07:50:44.316	Core 01	duplicateBarRejections=0
+OG	0	07:50:44.316	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+JL	0	07:50:44.316	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+HS	0	07:50:44.316	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+MP	0	07:50:44.316	Core 01	data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+MM	0	07:50:44.316	Core 01	window EURUSD=240 bars
+LE	0	07:50:44.316	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+NS	0	07:50:44.316	Core 01	
+QM	0	07:50:44.316	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+CQ	0	07:50:44.316	Core 01	fingerprint_signals=811C9DC5
+CO	0	07:50:44.316	Core 01	fingerprint_transitions=1CA0E0FA
+JG	0	07:50:44.316	Core 01	fingerprint_rejections=6A7EA25E
+FQ	0	07:50:44.316	Core 01	fingerprint_composite=9B10890F
+KH	0	07:50:44.316	Core 01	futureBarReadAttempts=0
+KO	0	07:50:44.316	Core 01	# OUTPUTS
+NH	0	07:50:44.316	Core 01	signals.tsv rows=0
+JE	0	07:50:44.316	Core 01	state_transitions.tsv rows=1
+GR	0	07:50:44.316	Core 01	rejections.tsv rows=367
+HD	0	07:50:44.316	Core 01	write_local=OK
+DQ	0	07:50:44.316	Core 01	write_common=OK
+LO	0	07:50:44.316	Core 01	output_dir=SMC\replay
+LF	0	07:50:44.316	Core 01	result=RUN_OK
+KN	0	07:50:44.316	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+RP	0	07:50:44.316	Core 01	
+HP	2	07:50:44.316	Core 01	tester stopped because OnInit returns non-zero code 1
+FG	0	07:50:44.321	Tester	automatic testing finished
+GL	2	07:50:44.321	Core 01	disconnected
+FK	0	07:50:44.321	Core 01	connection closed
+OK	0	07:53:42.510	Tester	Cloud servers switched off
+JS	0	07:53:44.387	Tester	"SMC\_probe\RpTestHarness.ex5" X64
+RK	0	07:53:44.454	Core 01	agent process started on 127.0.0.1:3000
+EL	0	07:53:44.454	Core 01	connecting to 127.0.0.1:3000
+RK	0	07:53:45.573	Core 01	connected
+PS	0	07:53:45.714	Core 01	authorized (agent build 6380)
+GG	0	07:53:45.720	Tester	mathematical calculations of Experts\SMC\_probe\RpTestHarness.ex5 to be started
+JL	0	07:53:45.730	Core 01	common synchronization completed
+CH	0	07:53:45.828	Core 01	MetaTester 5 started on 127.0.0.1:3000
+QR	0	07:53:45.828	Core 01	cloud network mode is off
+RF	0	07:53:45.828	Core 01	initialization finished
+QS	0	07:53:45.828	Core 01	login (build 6380)
+PD	0	07:53:45.828	Core 01	1478 bytes of tester parameters loaded
+EP	0	07:53:45.828	Core 01	196 bytes of input parameters loaded
+JI	1	07:53:45.828	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+HO	0	07:53:45.828	Core 01	expert file added: Experts\SMC\_probe\RpTestHarness.ex5. 234406 bytes loaded
+QN	0	07:53:45.828	Core 01	successfully initialized
+JG	0	07:53:45.828	Core 01	229 Kb of total initialization data received
+PR	0	07:53:45.828	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+GF	0	07:53:45.828	Core 01	math calculations test of Experts\SMC\_probe\RpTestHarness.ex5 started
+IP	0	07:53:45.828	Core 01	=== SMC REPLAY TEST RUN START ===
+QE	0	07:53:45.828	Core 01	=== SMC REPLAY TEST RUN END: total=128 passed=128 failed=0 reportWritten=yes ===
+JI	2	07:53:45.828	Core 01	tester stopped because OnInit returns non-zero code 1
+IN	0	07:53:45.885	Tester	automatic testing finished
+QK	2	07:53:45.886	Core 01	disconnected
+LR	0	07:53:45.886	Core 01	connection closed
+RR	0	07:54:15.099	Tester	Cloud servers switched off
+PF	0	07:54:17.398	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+JR	0	07:54:17.473	Core 01	agent process started on 127.0.0.1:3000
+MD	0	07:54:17.473	Core 01	connecting to 127.0.0.1:3000
+ES	0	07:54:20.150	Core 01	connected
+EJ	0	07:54:20.317	Core 01	authorized (agent build 6380)
+CD	0	07:54:20.323	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+LD	0	07:54:20.334	Core 01	common synchronization completed
+RQ	0	07:54:20.704	Core 01	MetaTester 5 started on 127.0.0.1:3000
+DJ	0	07:54:20.704	Core 01	cloud network mode is off
+GQ	0	07:54:20.704	Core 01	initialization finished
+DK	0	07:54:20.704	Core 01	login (build 6380)
+EK	0	07:54:20.704	Core 01	1478 bytes of tester parameters loaded
+GH	0	07:54:20.704	Core 01	14020 bytes of input parameters loaded
+OQ	1	07:54:20.704	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+IK	0	07:54:20.704	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 214164 bytes loaded
+JF	0	07:54:20.704	Core 01	successfully initialized
+GN	0	07:54:20.704	Core 01	210 Kb of total initialization data received
+GI	0	07:54:20.704	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+FQ	0	07:54:20.704	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+MD	0	07:54:20.704	Core 01	  InpUseIniFile=false
+NL	0	07:54:20.704	Core 01	  InpIniFile=SMC\replay\replay.ini
+JK	0	07:54:20.704	Core 01	  InpSource=0
+RM	0	07:54:20.704	Core 01	  InpSymbolsCsv=EURUSD
+OD	0	07:54:20.704	Core 01	  InpSetupTf=M15
+PG	0	07:54:20.704	Core 01	  InpExecTf=M1
+NR	0	07:54:20.704	Core 01	  InpBiasTf=H4
+NE	0	07:54:20.704	Core 01	  InpFrom=2024.01.02 00:00
+LK	0	07:54:20.704	Core 01	  InpTo=2024.01.10 00:00
+EL	0	07:54:20.704	Core 01	  InpMaxBars=0
+DH	0	07:54:20.704	Core 01	  InpRequireVolumeConfig=true
+DM	0	07:54:20.704	Core 01	  InpInputDir=SMC\replay
+CH	0	07:54:20.704	Core 01	  InpOutputDir=SMC\replay
+EE	0	07:54:20.704	Core 01	  InpUseCommonFolder=true
+IM	0	07:54:20.704	Core 01	  InpWriteCommonFolder=true
+MH	0	07:54:20.704	Core 01	  InpEnableType1=true
+NN	0	07:54:20.704	Core 01	  InpEnableType2=true
+GD	0	07:54:20.704	Core 01	  InpEnableType3=true
+NI	0	07:54:20.704	Core 01	  InpTickVolumeLookback=0
+DN	0	07:54:20.704	Core 01	  InpRelativeVolumeThreshold=0.0
+JJ	0	07:54:20.704	Core 01	  InpMinimumVolumeSamples=0
+ES	0	07:54:20.704	Core 01	  InpVolumeAvgMethod=SMA
+MK	0	07:54:20.704	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+KP	0	07:54:20.704	Core 01	  InpMinSetupBars=30
+GI	0	07:54:20.704	Core 01	  InpMinExecBars=30
+ES	0	07:54:20.704	Core 01	  InpHaltAfterReplay=true
+ES	0	07:54:20.704	Core 01	  InpReportFile=smc_replay_report.txt
+FJ	0	07:54:20.704	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+LK	0	07:54:20.704	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=1 rejections=367 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+CJ	0	07:54:20.704	Core 01	SMC REPLAY REPORT:
+HM	0	07:54:20.704	Core 01	# SMC REPLAY RUNNER REPORT
+LF	0	07:54:20.704	Core 01	mode=STRATEGY_TESTER
+QI	0	07:54:20.704	Core 01	inUseIniFile=false
+FP	0	07:54:20.704	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+GD	0	07:54:20.704	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+QS	0	07:54:20.704	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+HK	0	07:54:20.704	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+FM	0	07:54:20.704	Core 01	symbols=1
+EM	0	07:54:20.704	Core 01	timelineBars=240
+NH	0	07:54:20.704	Core 01	processedBars=240
+PM	0	07:54:20.704	Core 01	signalsApproved=0
+NL	0	07:54:20.704	Core 01	rejectionsRecorded=367
+JG	0	07:54:20.704	Core 01	stateTransitions=1
+LN	0	07:54:20.704	Core 01	futureBarReadAttempts=0
+MF	0	07:54:20.704	Core 01	duplicateStepRejections=0
+FQ	0	07:54:20.704	Core 01	duplicateBarRejections=0
+DN	0	07:54:20.704	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+ED	0	07:54:20.704	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+KJ	0	07:54:20.704	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+RH	0	07:54:20.704	Core 01	data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+RE	0	07:54:20.704	Core 01	window EURUSD=240 bars
+GM	0	07:54:20.704	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+IJ	0	07:54:20.704	Core 01	
+FE	0	07:54:20.704	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+HI	0	07:54:20.704	Core 01	fingerprint_signals=811C9DC5
+HG	0	07:54:20.704	Core 01	fingerprint_transitions=1CA0E0FA
+EO	0	07:54:20.704	Core 01	fingerprint_rejections=6A7EA25E
+QJ	0	07:54:20.704	Core 01	fingerprint_composite=9B10890F
+PP	0	07:54:20.704	Core 01	futureBarReadAttempts=0
+PG	0	07:54:20.704	Core 01	# OUTPUTS
+QP	0	07:54:20.704	Core 01	signals.tsv rows=0
+MN	0	07:54:20.704	Core 01	state_transitions.tsv rows=1
+LK	0	07:54:20.704	Core 01	rejections.tsv rows=367
+KL	0	07:54:20.704	Core 01	write_local=OK
+GI	0	07:54:20.704	Core 01	write_common=OK
+GD	0	07:54:20.704	Core 01	output_dir=SMC\replay
+ON	0	07:54:20.704	Core 01	result=RUN_OK
+PF	0	07:54:20.704	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+MH	0	07:54:20.704	Core 01	
+CH	2	07:54:20.704	Core 01	tester stopped because OnInit returns non-zero code 1
+CO	0	07:54:20.706	Tester	automatic testing finished
+RD	2	07:54:20.706	Core 01	disconnected
+KS	0	07:54:20.706	Core 01	connection closed
+JR	0	07:54:30.607	Tester	Cloud servers switched off
+RG	0	07:54:32.467	Tester	"SMC\Replay\SMC_ReplayRunner.ex5" X64
+GS	0	07:54:32.530	Core 01	agent process started on 127.0.0.1:3000
+GD	0	07:54:32.531	Core 01	connecting to 127.0.0.1:3000
+QS	0	07:54:33.675	Core 01	connected
+NK	0	07:54:33.840	Core 01	authorized (agent build 6380)
+KS	0	07:54:33.842	Tester	mathematical calculations of Experts\SMC\Replay\SMC_ReplayRunner.ex5 to be started
+FG	0	07:54:33.853	Core 01	common synchronization completed
+RP	0	07:54:34.217	Core 01	MetaTester 5 started on 127.0.0.1:3000
+DI	0	07:54:34.217	Core 01	cloud network mode is off
+CN	0	07:54:34.217	Core 01	initialization finished
+DJ	0	07:54:34.217	Core 01	login (build 6380)
+EL	0	07:54:34.217	Core 01	1478 bytes of tester parameters loaded
+GI	0	07:54:34.217	Core 01	14020 bytes of input parameters loaded
+OP	1	07:54:34.217	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+IH	0	07:54:34.217	Core 01	expert file added: Experts\SMC\Replay\SMC_ReplayRunner.ex5. 214164 bytes loaded
+NG	0	07:54:34.217	Core 01	successfully initialized
+KN	0	07:54:34.217	Core 01	210 Kb of total initialization data received
+KI	0	07:54:34.217	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+RR	0	07:54:34.217	Core 01	math calculations test of Experts\SMC\Replay\SMC_ReplayRunner.ex5 started with inputs:
+QS	0	07:54:34.217	Core 01	  InpUseIniFile=false
+NO	0	07:54:34.217	Core 01	  InpIniFile=SMC\replay\replay.ini
+JH	0	07:54:34.217	Core 01	  InpSource=0
+NL	0	07:54:34.217	Core 01	  InpSymbolsCsv=EURUSD
+CD	0	07:54:34.217	Core 01	  InpSetupTf=M15
+DF	0	07:54:34.217	Core 01	  InpExecTf=M1
+RM	0	07:54:34.217	Core 01	  InpBiasTf=H4
+JE	0	07:54:34.217	Core 01	  InpFrom=2024.01.02 00:00
+PL	0	07:54:34.217	Core 01	  InpTo=2024.01.10 00:00
+IM	0	07:54:34.217	Core 01	  InpMaxBars=0
+PG	0	07:54:34.217	Core 01	  InpRequireVolumeConfig=true
+DL	0	07:54:34.217	Core 01	  InpInputDir=SMC\replay
+CK	0	07:54:34.217	Core 01	  InpOutputDir=SMC\replay
+IR	0	07:54:34.217	Core 01	  InpUseCommonFolder=true
+IL	0	07:54:34.217	Core 01	  InpWriteCommonFolder=true
+QK	0	07:54:34.217	Core 01	  InpEnableType1=true
+NQ	0	07:54:34.217	Core 01	  InpEnableType2=true
+KG	0	07:54:34.217	Core 01	  InpEnableType3=true
+NN	0	07:54:34.217	Core 01	  InpTickVolumeLookback=0
+HO	0	07:54:34.217	Core 01	  InpRelativeVolumeThreshold=0.0
+FI	0	07:54:34.217	Core 01	  InpMinimumVolumeSamples=0
+ER	0	07:54:34.217	Core 01	  InpVolumeAvgMethod=SMA
+MD	0	07:54:34.217	Core 01	  InpAllowExperimentalEqualityLiquidity=false
+OQ	0	07:54:34.217	Core 01	  InpMinSetupBars=30
+CH	0	07:54:34.217	Core 01	  InpMinExecBars=30
+ER	0	07:54:34.217	Core 01	  InpHaltAfterReplay=true
+IR	0	07:54:34.217	Core 01	  InpReportFile=smc_replay_report.txt
+FK	0	07:54:34.217	Core 01	=== SMC REPLAY RUN START (analysis only; no orders) ===
+PH	0	07:54:34.217	Core 01	=== SMC REPLAY RUN END: result=RUN_OK signals=0 transitions=1 rejections=367 futureBarReads=0 reportCommon=yes reportLocal=yes ===
+OJ	0	07:54:34.217	Core 01	SMC REPLAY REPORT:
+DL	0	07:54:34.217	Core 01	# SMC REPLAY RUNNER REPORT
+HE	0	07:54:34.217	Core 01	mode=STRATEGY_TESTER
+EN	0	07:54:34.217	Core 01	inUseIniFile=false
+JS	0	07:54:34.217	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+GG	0	07:54:34.217	Core 01	# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+QR	0	07:54:34.217	Core 01	engine=SMC_ReplayEngine phase=1C version=1.0.0
+HJ	0	07:54:34.217	Core 01	config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+RM	0	07:54:34.217	Core 01	symbols=1
+EL	0	07:54:34.217	Core 01	timelineBars=240
+NI	0	07:54:34.217	Core 01	processedBars=240
+LN	0	07:54:34.217	Core 01	signalsApproved=0
+NK	0	07:54:34.217	Core 01	rejectionsRecorded=367
+JD	0	07:54:34.217	Core 01	stateTransitions=1
+LQ	0	07:54:34.217	Core 01	futureBarReadAttempts=0
+QE	0	07:54:34.217	Core 01	duplicateStepRejections=0
+FP	0	07:54:34.217	Core 01	duplicateBarRejections=0
+DO	0	07:54:34.217	Core 01	volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+EE	0	07:54:34.217	Core 01	type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+OK	0	07:54:34.217	Core 01	data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+FH	0	07:54:34.217	Core 01	data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+FE	0	07:54:34.217	Core 01	window EURUSD=240 bars
+CR	0	07:54:34.217	Core 01	note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+EK	0	07:54:34.217	Core 01	
+JD	0	07:54:34.217	Core 01	# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+LI	0	07:54:34.217	Core 01	fingerprint_signals=811C9DC5
+LG	0	07:54:34.217	Core 01	fingerprint_transitions=1CA0E0FA
+QN	0	07:54:34.217	Core 01	fingerprint_rejections=6A7EA25E
+QI	0	07:54:34.217	Core 01	fingerprint_composite=9B10890F
+PS	0	07:54:34.217	Core 01	futureBarReadAttempts=0
+DH	0	07:54:34.217	Core 01	# OUTPUTS
+QQ	0	07:54:34.217	Core 01	signals.tsv rows=0
+MM	0	07:54:34.217	Core 01	state_transitions.tsv rows=1
+LJ	0	07:54:34.217	Core 01	rejections.tsv rows=367
+OS	0	07:54:34.217	Core 01	write_local=OK
+KH	0	07:54:34.217	Core 01	write_common=OK
+GG	0	07:54:34.217	Core 01	output_dir=SMC\replay
+CN	0	07:54:34.217	Core 01	result=RUN_OK
+PE	0	07:54:34.217	Core 01	futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+IH	0	07:54:34.217	Core 01	
+OG	2	07:54:34.217	Core 01	tester stopped because OnInit returns non-zero code 1
+OL	0	07:54:34.219	Tester	automatic testing finished
+PE	2	07:54:34.220	Core 01	disconnected
+MP	0	07:54:34.220	Core 01	connection closed
+RS	0	08:21:15.054	Tester	Cloud servers switched off
+NI	0	08:21:17.000	Tester	"SMC\Tests\SMC_UnitTestRunner.ex5" X64
+LP	0	08:21:17.067	Core 01	agent process started on 127.0.0.1:3000
+KG	0	08:21:17.067	Core 01	connecting to 127.0.0.1:3000
+RR	0	08:21:18.098	Core 01	connected
+PH	0	08:21:18.248	Core 01	authorized (agent build 6380)
+GO	0	08:21:18.254	Tester	mathematical calculations of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 to be started
+MF	0	08:21:18.265	Core 01	common synchronization completed
+MS	0	08:21:18.415	Core 01	MetaTester 5 started on 127.0.0.1:3000
+GH	0	08:21:18.415	Core 01	cloud network mode is off
+DO	0	08:21:18.415	Core 01	initialization finished
+GE	0	08:21:18.415	Core 01	login (build 6380)
+JM	0	08:21:18.415	Core 01	1478 bytes of tester parameters loaded
+KJ	0	08:21:18.415	Core 01	196 bytes of input parameters loaded
+PS	1	08:21:18.415	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+JE	0	08:21:18.415	Core 01	expert file added: Experts\SMC\Tests\SMC_UnitTestRunner.ex5. 792476 bytes loaded
+OH	0	08:21:18.415	Core 01	successfully initialized
+KM	0	08:21:18.415	Core 01	774 Kb of total initialization data received
+RH	0	08:21:18.415	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+CM	0	08:21:18.415	Core 01	math calculations test of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 started
+LL	0	08:21:18.415	Core 01	=== SMC UNIT TEST RUN START ===
+QP	2	08:21:18.415	Core 01	symbol SMC_RT_FAKE_ZZZ001 does not exist
+HO	2	08:21:18.415	Core 01	symbol SMC_RT_FAKE_ZZZ002 does not exist
+KI	0	08:21:18.415	Core 01	=== SMC UNIT TEST RUN END: total=1998 passed=1989 failed=9 reportWritten=yes ===
+PM	2	08:21:18.415	Core 01	tester stopped because OnInit returns non-zero code 1
+LR	0	08:21:18.420	Tester	automatic testing finished
+JN	2	08:21:18.421	Core 01	disconnected
+CI	0	08:21:18.421	Core 01	connection closed
+LM	0	08:23:52.862	Tester	Cloud servers switched off
+DG	0	08:23:54.845	Tester	"SMC\Tests\SMC_UnitTestRunner.ex5" X64
+RN	0	08:23:54.910	Core 01	agent process started on 127.0.0.1:3000
+EI	0	08:23:54.910	Core 01	connecting to 127.0.0.1:3000
+GH	0	08:23:55.979	Core 01	connected
+CN	0	08:23:56.133	Core 01	authorized (agent build 6380)
+NE	0	08:23:56.138	Tester	mathematical calculations of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 to be started
+DH	0	08:23:56.150	Core 01	common synchronization completed
+JM	0	08:23:56.300	Core 01	MetaTester 5 started on 127.0.0.1:3000
+DG	0	08:23:56.300	Core 01	cloud network mode is off
+CE	0	08:23:56.300	Core 01	initialization finished
+DL	0	08:23:56.300	Core 01	login (build 6380)
+MG	0	08:23:56.300	Core 01	1478 bytes of tester parameters loaded
+PS	0	08:23:56.300	Core 01	196 bytes of input parameters loaded
+KJ	1	08:23:56.300	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+HK	0	08:23:56.300	Core 01	expert file added: Experts\SMC\Tests\SMC_UnitTestRunner.ex5. 794792 bytes loaded
+DR	0	08:23:56.300	Core 01	successfully initialized
+JK	0	08:23:56.300	Core 01	776 Kb of total initialization data received
+EN	0	08:23:56.300	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+PK	0	08:23:56.300	Core 01	math calculations test of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 started
+OE	0	08:23:56.300	Core 01	=== SMC UNIT TEST RUN START ===
+RN	2	08:23:56.300	Core 01	symbol SMC_RT_FAKE_ZZZ001 does not exist
+GF	2	08:23:56.300	Core 01	symbol SMC_RT_FAKE_ZZZ002 does not exist
+CS	0	08:23:56.300	Core 01	=== SMC UNIT TEST RUN END: total=2000 passed=2000 failed=0 reportWritten=yes ===
+OD	2	08:23:56.300	Core 01	tester stopped because OnInit returns non-zero code 1
+LK	0	08:23:56.303	Tester	automatic testing finished
+HP	2	08:23:56.304	Core 01	disconnected
+EO	0	08:23:56.304	Core 01	connection closed
+FG	0	08:28:33.840	Tester	Cloud servers switched off
+FN	0	08:28:35.728	Tester	"SMC\Tests\SMC_UnitTestRunner.ex5" X64
+EG	0	08:28:35.799	Core 01	agent process started on 127.0.0.1:3000
+NS	0	08:28:35.799	Core 01	connecting to 127.0.0.1:3000
+OF	0	08:28:36.913	Core 01	connected
+GG	0	08:28:37.070	Core 01	authorized (agent build 6380)
+IR	0	08:28:37.076	Tester	mathematical calculations of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 to be started
+FS	0	08:28:37.088	Core 01	common synchronization completed
+MG	0	08:28:37.239	Core 01	MetaTester 5 started on 127.0.0.1:3000
+OM	0	08:28:37.239	Core 01	cloud network mode is off
+DK	0	08:28:37.239	Core 01	initialization finished
+OF	0	08:28:37.239	Core 01	login (build 6380)
+JQ	0	08:28:37.239	Core 01	1478 bytes of tester parameters loaded
+CE	0	08:28:37.239	Core 01	196 bytes of input parameters loaded
+HL	1	08:28:37.239	Core 01	math calculations test mode means no history and no symbol info for EURUSD
+CQ	0	08:28:37.239	Core 01	expert file added: Experts\SMC\Tests\SMC_UnitTestRunner.ex5. 795072 bytes loaded
+OK	0	08:28:37.239	Core 01	successfully initialized
+MQ	0	08:28:37.239	Core 01	776 Kb of total initialization data received
+RD	0	08:28:37.239	Core 01	VirtualApple @ 2.50GHz, 36863 MB
+CP	0	08:28:37.239	Core 01	math calculations test of Experts\SMC\Tests\SMC_UnitTestRunner.ex5 started
+DO	0	08:28:37.239	Core 01	=== SMC UNIT TEST RUN START ===
+IE	2	08:28:37.239	Core 01	symbol SMC_RT_FAKE_ZZZ001 does not exist
+PL	2	08:28:37.239	Core 01	symbol SMC_RT_FAKE_ZZZ002 does not exist
+LJ	0	08:28:37.239	Core 01	=== SMC UNIT TEST RUN END: total=2000 passed=2000 failed=0 reportWritten=yes ===
+HJ	2	08:28:37.239	Core 01	tester stopped because OnInit returns non-zero code 1
+NQ	0	08:28:37.242	Tester	automatic testing finished
+PJ	2	08:28:37.243	Core 01	disconnected
+ME	0	08:28:37.243	Core 01	connection closed

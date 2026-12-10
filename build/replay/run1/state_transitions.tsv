@@ -1,0 +1,2 @@
+symbol	time	strategy	fromState	toState	precondition	output
+EURUSD	2024.01.03 08:00:00	TYPE_1_CONSERVATIVE	IDLE	HTF_CONTEXT_READY	bias=BULLISH	side=BUY

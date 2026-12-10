@@ -1,0 +1,39 @@
+# SMC REPLAY RUNNER REPORT
+mode=STRATEGY_TESTER
+inUseIniFile=false
+config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+# SMC REPLAY SUMMARY (analysis only - replay never sends an order)
+engine=SMC_ReplayEngine phase=1C version=1.0.0
+config=source=REPLAY_SOURCE_CSV_FILE symbols=EURUSD setupTf=M15 execTf=M1 biasTf=H4 from=2024.01.02 00:00 to=2024.01.10 00:00 maxBars=0 requireVolumeConfig=true type1=on type2=on type3=on inputDir=SMC\replay outputDir=SMC\replay minSetupBars=30 minExecBars=30
+symbols=1
+timelineBars=240
+processedBars=240
+signalsApproved=0
+rejectionsRecorded=367
+stateTransitions=1
+futureBarReadAttempts=0
+duplicateStepRejections=0
+duplicateBarRejections=0
+volumeConfig=TickVolumeLookback unset; MinimumVolumeSamples unset; RelativeVolumeThreshold unset; VOLUME_CONFIGURATION_INVALID
+type3Mode=fail-closed: Type 3 rejects with VOLUME_CONFIGURATION_INVALID when the volume config is invalid
+data EURUSD setup(M15)=336 bars 2024.01.01 00:00 .. 2024.01.04 11:45 source=SMC\replay\EURUSD_M15.csv (COMMON)
+data EURUSD exec(M1)=6480 bars 2023.12.31 00:00 .. 2024.01.04 11:59 source=SMC\replay\EURUSD_M1.csv (COMMON)
+window EURUSD=240 bars
+note=replay evaluates the signal lifecycle only: no fills, no spread/slippage model beyond the CSV spread column, no position management, no profitability claim
+
+# FINGERPRINTS (FNV-1a-32 over emitted data lines)
+fingerprint_signals=811C9DC5
+fingerprint_transitions=1CA0E0FA
+fingerprint_rejections=6A7EA25E
+fingerprint_composite=9B10890F
+futureBarReadAttempts=0
+# OUTPUTS
+signals.tsv rows=0
+state_transitions.tsv rows=1
+rejections.tsv rows=367
+write_local=OK
+write_common=OK
+output_dir=SMC\replay
+result=RUN_OK
+futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above
+

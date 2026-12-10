@@ -1,0 +1,180 @@
+# SMC UNIT TEST REPORT
+# build=6380 time=1970.01.01 00:00:00
+
+[SUITE] EXE-009 spread gate
+  PASS EXE-009a | spread 10pt within a 50pt limit is allowed
+  PASS EXE-009b | SpreadOk reports the observed spread
+  PASS EXE-009c | spread 60pt above a 50pt limit is rejected
+  PASS EXE-009d | rejected spread is still reported
+  PASS EXE-009e | spread exactly at the limit is allowed (<=)
+  PASS EXE-009f | limit 0 disables the spread gate instead of rejecting everything
+  PASS EXE-009g | observed spread reported even when unlimited
+  PASS EXE-009h | negative spread (corrupt data) is rejected
+  PASS EXE-009i | invalid symbol specs fail the spread gate closed
+
+[SUITE] EXE-012 magic filtering
+  PASS EXE-012a | base+strategy1 magic is owned
+  PASS EXE-012b | base+strategy2 magic is owned
+  PASS EXE-012c | base+strategy3 magic is owned
+  PASS EXE-012d | the executor's own magic is owned
+  PASS EXE-012e | base+4 is outside the strategy id range and is NOT owned
+  PASS EXE-012f | zero magic (manual / unset) is NOT owned
+  PASS EXE-012g | negative magic is NOT owned
+  PASS EXE-012h | a foreign EA magic is NOT owned
+  PASS EXE-012i | an unset base magic owns nothing (fail closed)
+  PASS EXE-012j | CTradeExecutor::MagicOwned agrees with CPositionManager::OwnsMagic
+  PASS EXE-012k | CTradeExecutor::MagicOwned rejects foreign magic too
+
+[SUITE] EXE-STOP stop-loss validation
+  PASS EXE-STOPa | BUY: stop below entry and tp above entry is valid
+  PASS EXE-STOPb | SELL: stop above entry and tp below entry is valid
+  PASS EXE-STOPc | BUY with the stop ABOVE entry is rejected
+  PASS EXE-STOPd | BUY with the stop AT the entry is rejected (equality is no stop)
+  PASS EXE-STOPe | BUY with stop=0 is rejected (rule 1: no SL, no order)
+  PASS EXE-STOPf | SELL with the stop BELOW entry is rejected
+  PASS EXE-STOPg | BUY with the tp on the loss side is rejected
+  PASS EXE-STOPh | an undefined side is rejected
+  PASS EXE-STOPi | a zero entry price is rejected
+  PASS EXE-STOPj | tp=0 with TP enabled means 'no tp' and is accepted
+  PASS EXE-STOPk | 100pt stop distance satisfies a 10pt broker minimum
+  PASS EXE-STOPl | required points = SYMBOL_TRADE_STOPS_LEVEL
+  PASS EXE-STOPm | actual points are computed from the symbol point size
+  PASS EXE-STOPn | 5pt stop distance is rejected by a 10pt broker minimum
+  PASS EXE-STOPo | rejected actual distance is reported
+  PASS EXE-STOPp | distance exactly at the broker minimum is accepted
+  PASS EXE-STOPq | broker minimum 0 still requires a non-zero distance
+  PASS EXE-STOPr | required points is 0 when the broker declares none
+  PASS EXE-STOPs | a zero stop distance is rejected even with no broker minimum
+  PASS EXE-STOPt | unusable point size fails the distance gate closed
+  PASS EXE-STOPu | a stop 10pt from price is inside the 20pt freeze band
+  PASS EXE-STOPv | freeze requirement reported
+  PASS EXE-STOPw | a stop 100pt from price is outside the freeze band
+
+[SUITE] EXE-VOL volume + risk budget
+  PASS EXE-VOLa | the broker minimum volume has a valid shape
+  PASS EXE-VOLb | a step-multiple volume has a valid shape
+  PASS EXE-VOLc | volume below the broker minimum is rejected
+  PASS EXE-VOLd | volume that is not a multiple of the step is rejected
+  PASS EXE-VOLe | volume above the broker maximum is rejected
+  PASS EXE-VOLf | zero volume is rejected
+  PASS EXE-VOLg | negative volume is rejected
+  PASS EXE-VOLh | invalid symbol specs fail the volume gate closed
+  PASS EXE-VOLi | min lot 0.01 x 500 = 5.00 stays inside a 10.00 budget
+  PASS EXE-VOLj | min lot 0.01 x 500 = 5.00 EXCEEDS a 3.00 budget -> reject, never raise risk
+  PASS EXE-VOLk | a volume whose risk exceeds the budget is rejected
+  PASS EXE-VOLL | a zero risk budget rejects every volume (fail closed)
+  PASS EXE-VOLm | zero volume is rejected by the budget gate too
+  PASS EXE-VOLn | risk per lot = stop distance in ticks x tick value
+
+[SUITE] EXE-004 duplicate signal key
+  PASS EXE-004a | no deduper means no duplicate gate
+  PASS EXE-004b | a signal key that was never seen is accepted
+  PASS EXE-004c | an empty key means 'no key supplied' and is accepted
+  PASS EXE-004d | first registration of a signal key succeeds
+  PASS EXE-004e | the registered key is present
+  PASS EXE-004f | the same signal key can never be registered twice
+  PASS EXE-004g | a duplicate signal key is rejected by the validator gate
+  PASS EXE-004h | the duplicate rejection carries a detail string
+  PASS EXE-004i | a different signal key is still accepted
+  PASS EXE-004j | validation is side-effect free: it does not register the key
+
+[SUITE] EXE-FILL filling mode
+  PASS EXE-FILLa | empty symbol resolves to ORDER_FILLING_RETURN, not FOK
+  PASS EXE-FILLb | unknown symbol resolves to ORDER_FILLING_RETURN, not FOK
+  PASS EXE-FILLc | the executor's cached filling mode falls back to RETURN
+  PASS EXE-FILLd | TRADE_RETCODE_DONE is a success
+  PASS EXE-FILLe | TRADE_RETCODE_DONE_PARTIAL is a (partial) success
+  PASS EXE-FILLf | a requote is not a success
+  PASS EXE-FILLg | a requote is retryable
+  PASS EXE-FILLh | a price change is retryable
+  PASS EXE-FILLi | insufficient margin is NOT retryable
+
+[SUITE] EXE-PATH fail-closed guards
+  PASS EXE-PATHa | ExecuteMarket refuses a risk plan that is not valid
+  PASS EXE-PATHb | the refusal reason is REJ_INVALID_STOP_LOSS
+  PASS EXE-PATHc | the refusal carries a detail string
+  PASS EXE-PATHd | no ticket is reported for a refused order
+  PASS EXE-PATHe | no deal ticket is reported for a refused order
+  PASS EXE-PATHf | no filled volume is reported
+  PASS EXE-PATHg | ExecuteMarket refuses a plan with stopPrice=0
+  PASS EXE-PATHh | a zero stop is reported as REJ_INVALID_STOP_LOSS
+  PASS EXE-PATHi | ExecuteMarket refuses a zero-volume plan
+  PASS EXE-PATHj | a zero volume is reported as REJ_VOLUME_INVALID
+  PASS EXE-PATHk | ModifyStop refuses an unknown position ticket
+  PASS EXE-PATHl | the refused modification carries a detail string
+  PASS EXE-PATHm | ClosePosition refuses an unknown position ticket
+  PASS EXE-PATHn | a fresh position manager manages nothing
+  PASS EXE-PATHo | an unregistered ticket is not managed
+  PASS EXE-PATHp | forgetting an unknown ticket returns false
+  PASS EXE-PATHq | [live tester] ManagePosition on a missing ticket returns false
+  PASS EXE-PATHr | the missing position is reported as 'position_missing'
+  PASS EXE-PATHs | [live tester] open risk of an empty book is 0.0
+
+[SUITE] EXE-REC recovery persistence
+  PASS EXE-RECa | recovery manager initialises
+  PASS EXE-RECb | the journal path is reported (recovery_<magic>.dat)
+  PASS EXE-RECc | a missing journal loads as a clean state (first run)
+  PASS EXE-RECd | campaign record saved
+  PASS EXE-ReCe | OB first-touch mitigation saved
+  PASS EXE-RECf | scale-in marker saved
+  PASS EXE-RECg | re-saving the same scale-in marker is idempotent
+  PASS EXE-RECg2 | the idempotent save did not duplicate the marker
+  PASS EXE-RECg3 | a superseding campaign record is appended
+  PASS EXE-RECh | a second manager initialises on the same journal
+  PASS EXE-RECi | campaigns load from the journal
+  PASS EXE-RECj | one campaign id produces exactly one in-memory record (last wins)
+  PASS EXE-RECk | the saved campaign is found by id
+  PASS EXE-RECl | campaign id round-trips
+  PASS EXE-RECm | symbol round-trips
+  PASS EXE-RECn | entry type round-trips
+  PASS EXE-RECo | side round-trips
+  PASS EXE-RECp | the newest state wins (append-only journal)
+  PASS EXE-RECq | budget round-trips
+  PASS EXE-RECr | current risk round-trips
+  PASS EXE-RECs | stop price round-trips
+  PASS EXE-RECt | initial entry round-trips
+  PASS EXE-RECu | OB state blob round-trips
+  PASS EXE-RECv | the free-text note round-trips (tab-safe)
+  PASS EXE-RECw | OB mitigations load
+  PASS EXE-RECx | a persisted OB stays mitigated across a restart (STR-018)
+  PASS EXE-RECy | an unknown OB is not mitigated
+  PASS EXE-RECz | the mitigation record is readable
+  PASS EXE-RECaa | mitigation price round-trips
+  PASS EXE-RECab | touch count round-trips
+  PASS EXE-RECac | the scale-in marker survives the restart
+  PASS EXE-RECad | the same scale-in cannot be claimed twice after a restart
+  PASS EXE-RECae | a new scale-in key can still be claimed
+  PASS EXE-RECaf | SaveCampaign rejects an invalid campaign id
+  PASS EXE-RECag | SaveScaleInMarker rejects an invalid campaign id
+  PASS EXE-RECah | SaveScaleInMarker rejects an empty key
+  PASS EXE-RECai | test journal can be created
+  PASS EXE-RECaj | a damaged journal still loads
+  PASS EXE-RECak | both valid records survive; the truncated one is ignored
+  PASS EXE-RECal | malformed + unknown lines are counted, not silently accepted
+  PASS EXE-RECam | the first valid record loaded
+  PASS EXE-RECan | the record after the damage loaded
+  PASS EXE-RECao | post-damage record fields are intact
+  PASS EXE-RECap | empty blob decodes back to ""
+  PASS EXE-RECaq | an uninitialised manager cannot load
+  PASS EXE-RECar | an uninitialised manager cannot save
+  PASS EXE-RECas | no recovery flag is raised before reconciliation
+  PASS EXE-RECat | the recovery detail is empty before reconciliation
+
+[SUITE] EXE-TX in-flight request accounting
+  PASS EXE-TXa | a fresh handler has no pending request
+  PASS EXE-TXb | a fresh handler has no confirmed request
+  PASS EXE-TXc | a fresh handler has no rejected request
+  PASS EXE-TXd | an in-flight request can be queued
+  PASS EXE-TXe | re-queueing the same order ticket is accepted
+  PASS EXE-TXf | the same order ticket is tracked exactly once
+  PASS EXE-TXg | an order without a ticket is not queued
+  PASS EXE-TXh | the queued request is retrievable
+  PASS EXE-TXi | a queued request starts in the PENDING state
+  PASS EXE-TXj | the requested volume is remembered
+  PASS EXE-TXk | with no deal confirmed, the whole request is unfilled
+  PASS EXE-TXl | an unknown order has no unfilled volume
+  PASS EXE-TXm | Reset clears all in-flight state
+  PASS EXE-TXn | Reset forgets the queued request
+
+# TOTAL=157 PASSED=157 FAILED=0
+# RESULT: ALL TESTS PASSED

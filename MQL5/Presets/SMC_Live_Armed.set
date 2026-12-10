@@ -1,0 +1,55 @@
+; SMC Multi-Symbol EA preset — generated from the EA input declarations
+; Mechanical rules (2/2 pivots, CLOSE confirmation, full-wick OB, first-touch
+; mitigation, tick-volume source, 1% ceiling) are compile-time constants and are
+; intentionally NOT present in any preset.
+
+InpEnableTrading=true
+InpEnableType1=true
+InpEnableType2=true
+InpEnableType3=false
+InpSymbols="XAUUSD,EURUSD"
+InpMaxSymbols=16
+InpRiskPercent=1.0
+InpMaxPortfolioRiskPct=3.0
+InpMaxConcurrentCampaigns=4
+InpDailyLossLimitPct=3.0
+InpMaxSpreadPoints=50
+InpMaxSlippagePoints=30
+InpUseSessions=true
+InpSessionTimeZone=SESSION_TZ_LONDON
+InpLondonStartHour=8
+InpLondonStartMinute=0
+InpLondonEndHour=16
+InpLondonEndMinute=30
+InpNyStartHour=8
+InpNyStartMinute=30
+InpNyEndHour=17
+InpNyEndMinute=0
+InpSessionDstAware=true
+InpBrokerGmtOffsetHours=0
+InpTickVolumeLookback=0
+InpRelativeVolumeThreshold=0.0
+InpVolumeAverageMethod=VOL_AVG_SMA
+InpMinimumVolumeSamples=0
+InpObExpiryBars=200
+InpMinObSizePoints=0.0
+InpFvgMaxAgeBars=200
+InpSetupMaxAgeBars=50
+InpMaxBarsForRetest=10
+InpInducementTolerancePts=2.0
+InpStopLossMethod=SL_OB_EXTREME
+InpStopLossBufferPoints=10.0
+InpSpreadBufferPoints=2.0
+InpTakeProfitMethod=TP_REWARD_RISK
+InpRewardRisk=2.0
+InpPartialClosePercent=0.0
+InpBreakEvenTriggerR=1.0
+InpBreakEvenOffsetPoints=2.0
+InpTrailingTriggerR=0.0
+InpTrailingDistancePoints=0.0
+InpLogLevel=LOG_LEVEL_INFO
+InpEnableFileLogging=true
+InpEnableDashboard=true
+InpEnableChartObjects=true
+InpMagicBase=771000
+InpTimerSeconds=5
