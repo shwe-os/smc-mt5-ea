@@ -51,9 +51,15 @@ find "$MT5_DIR/Tester" -maxdepth 1 -name 'Agent-*' -type d -exec rm -rf {} + 2>/
 
 INI="$MT5_DIR/temp_smc_tester.ini"
 {
+  # NOTE: this is a demo account NUMBER used only to satisfy the tester's
+  # "account must be specified" check. No password is stored here — MT5 uses its
+  # own saved credentials. Override with MT5_TEST_LOGIN (and MT5_TEST_SERVER) or
+  # set MT5_TEST_LOGIN="" to omit the block and let MT5 pick the saved account.
   echo "[Common]"
-  echo "Login=51966903"
-  echo "Server=MetaQuotes-Demo"
+  if [ -n "${MT5_TEST_LOGIN-51966903}" ]; then
+    echo "Login=${MT5_TEST_LOGIN-51966903}"
+    echo "Server=${MT5_TEST_SERVER:-MetaQuotes-Demo}"
+  fi
   echo "NewsEnable=0"
   echo "[Tester]"
   echo "Expert=$EXPERT"
