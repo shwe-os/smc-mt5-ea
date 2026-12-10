@@ -153,6 +153,25 @@ public:
          dropped++;
         }
       if(dropped>0) Compact();
+      //--- PHASE 4 FIX (D11): capacity pressure. The store is a hard-capacity
+      //    array and POIs are never deactivated by the strategies, so it could
+      //    fill with young POIs and then refuse every registration forever.
+      //    Keep 10% headroom by dropping the OLDEST POIs (an active setup is
+      //    always among the newest; if its POI is dropped the strategy now
+      //    expires the setup instead of parking it).
+      if(m_max>0 && m_count>=(m_max*9)/10)
+        {
+         const int target=(m_max*9)/10;
+         while(m_count>target)
+           {
+            int oldest=0;
+            for(int i=1; i<m_count; i++)
+               if(m_pois[i].createdTime<m_pois[oldest].createdTime) oldest=i;
+            for(int j=oldest; j<m_count-1; j++) m_pois[j]=m_pois[j+1];
+            m_count--;
+            dropped++;
+           }
+        }
       return(dropped);
      }
 

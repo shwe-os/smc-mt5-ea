@@ -35,6 +35,11 @@ input string InpRunName        = "A_faithful"; // artefact subfolder under SMC\p
 input string InpFrom           = P2_FROM;
 input string InpTo             = P2_TO;
 input string InpSymbolsCsv     = "XAUUSD,EURUSD";
+input string InpInputDir       = "SMC\\replay";   // CSV folder (allows a frozen OOS data set)
+//--- PHASE 4 research layer (analysis only; no orders)
+input bool   InpLifecycle      = false;   // simulate the theoretical campaign lifecycle
+input int    InpHorizonBars    = 1440;    // theoretical resolution horizon (M1 bars)
+input bool   InpType2Diag      = false;   // write the per-rejection Type 2 evidence table
 
 bool WriteTextBoth(const string filename, const string text)
   {
@@ -80,7 +85,7 @@ int OnInit()
    cfg.from=StringToTime(InpFrom);
    cfg.to  =StringToTime(InpTo);
    cfg.source=REPLAY_SOURCE_CSV_FILE;
-   cfg.inputDir="SMC\\replay";
+   cfg.inputDir=InpInputDir;
    cfg.outputDir="SMC\\phase2\\"+InpRunName;
    cfg.useCommonFolder=true;
    cfg.writeCommonFolder=true;
@@ -116,6 +121,9 @@ int OnInit()
    //--- PHASE 3 (D1): the re-arm rule is now shared with the live runtime
    cfg.rearmAfterTerminalState=InpRearmTerminal;
    cfg.verboseProgress=InpVerboseProgress;
+   cfg.simulateCampaignLifecycle=InpLifecycle;
+   cfg.campaignHorizonBars=InpHorizonBars;
+   cfg.type2Diagnostics=InpType2Diag;
 
    string reportFile="smc_phase2_replay_report_"+InpRunName+".txt";
 
@@ -125,6 +133,9 @@ int OnInit()
    report += "fullCadence="+(cfg.fullCadence?"true":"false")+"\n";
    report += "runName="+InpRunName+"\n";
    report += "rearmAfterTerminalState="+(cfg.rearmAfterTerminalState?"true":"false")+"\n";
+   report += "simulateCampaignLifecycle="+(cfg.simulateCampaignLifecycle?"true":"false")+"\n";
+   report += "campaignHorizonBars="+IntegerToString(cfg.campaignHorizonBars)+"\n";
+   report += "type2Diagnostics="+(cfg.type2Diagnostics?"true":"false")+"\n";
    report += "config="+SMCReplayConfigDescribe(cfg)+"\n";
 
    bool ok=false;

@@ -243,6 +243,11 @@ struct SReplayConfig
    bool                  fullCadence;             // verification mode: evaluate in every state
    bool                  recordEvidence;          // fill the Phase 2 evidence-chain columns
    bool                  verboseProgress;           // log progress every N setup bars (diagnostics)
+   //--- PHASE 4 RESEARCH LAYER (analysis only; never enabled for production runs)
+   bool                  simulateCampaignLifecycle; // close a campaign on its theoretical outcome and
+                                                    // release the symbol so the next campaign can open
+   int                   campaignHorizonBars;       // theoretical resolution horizon in M1 bars
+   bool                  type2Diagnostics;          // write a per-rejection Type 2 evidence table
    bool                  rearmAfterTerminalState; // PHASE 3 (D1): re-arm a strategy machine
                                                   // after REJECTED/EXPIRED when no campaign is active,
                                                   // so a 6-month run can measure repeated setup
@@ -303,6 +308,10 @@ void SMCReplayConfigDefaults(SReplayConfig &cfg)
    cfg.recordEvidence=true;
    cfg.rearmAfterTerminalState=true;   // PHASE 3 D1 fix: production parity
    cfg.verboseProgress=false;
+   //--- PHASE 4 RESEARCH LAYER (off by default: Phase 2/3 evidence untouched)
+   cfg.simulateCampaignLifecycle=false;
+   cfg.campaignHorizonBars=1440;      // 24 h of M1 bars
+   cfg.type2Diagnostics=false;
   }
 
 //+------------------------------------------------------------------+

@@ -191,6 +191,10 @@ def main():
     ap.add_argument("--to", dest="date_to", default="2026.12.10")
     ap.add_argument("--symbols", default="XAUUSD,EURUSD")
     ap.add_argument("--terminal", default=r"C:\Program Files\MetaTrader 5\terminal64.exe")
+    ap.add_argument("--repo-dir", dest="repo_dir", default="SMC/replay",
+                    help="repository CSV folder (use SMC/replay_oos for a frozen holdout)")
+    ap.add_argument("--stage-dir", dest="stage_dir", default="",
+                    help="Common/Files staging subfolder (default SMC/replay)")
     ap.add_argument("--warmup-from", dest="warmup_from", default="2025.06.10",
                     help="start of the warm-up history for M15/H4/D1 (the replay window itself starts at --from)")
     ap.add_argument("--exec-from", dest="exec_from", default="",
@@ -198,8 +202,9 @@ def main():
     args = ap.parse_args()
 
     common = common_files_dir()
-    repo_replay = os.path.join(REPO, "SMC", "replay")
-    stage_replay = os.path.join(common, "SMC", "replay")
+    repo_replay = os.path.join(REPO, *args.repo_dir.replace("\\", "/").split("/"))
+    stage_rel = args.stage_dir if args.stage_dir else "SMC/replay"
+    stage_replay = os.path.join(common, *stage_rel.replace("\\", "/").split("/"))
     phase2_dir = os.path.join(common, "SMC", "phase2")
     ensure_dirs([repo_replay, stage_replay, phase2_dir])
 

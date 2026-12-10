@@ -315,6 +315,23 @@ private:
       ctx.m1Blocks.UpdateOnBar(m1,n1-1);
       PersistMitigations(ctx,GetPointer(ctx.m1Blocks));
 
+      //--- PHASE 4 FIX (A-1): release the post-scale-in scaling block when the
+      //--- campaign's M1 swing/pullback release target is reached. The block is
+      //--- set after a Type 2 scale-in (HandleSignal) but had NO production
+      //--- caller to release it, so one scale-in disabled scaling for the rest of
+      //--- the campaign (Phase 4 audit finding A-1). The release rule itself is
+      //--- unchanged (CCampaignRisk::TryReleaseScaling); only its caller was
+      //--- missing.
+      if(ctx.campaignId!=0 && m_campRisk.IsScalingBlocked(ctx.campaignId))
+        {
+         string relDetail="";
+         if(m_campRisk.TryReleaseScaling(ctx.campaignId,m1[n1-1].close,m1[n1-1].high,
+                                         m1[n1-1].low,relDetail))
+           {
+            ctx.campaignState=CAMP_SCALING_ALLOWED;
+            m_log.Info("runtime",ctx.symbol+" "+relDetail);
+           }
+        }
       //--- PHASE 3 FIX (defect D1): a strategy machine that reached a terminal
       //    REJECTED/EXPIRED state while NO campaign is active must be re-armed,
       //    otherwise one expired setup silences that strategy on this symbol for

@@ -132,6 +132,19 @@ public:
    int                           pureSkips;
    int                           rearms;
 
+   //--- PHASE 4 research layer: theoretical campaign lifecycle (off by default)
+   bool                          campActive;
+   ENUM_ENTRY_TYPE               campType;
+   ENUM_TRADE_SIDE               campSide;
+   double                        campEntry;
+   double                        campStop;
+   double                        campTarget;
+   datetime                      campOpenTime;
+   datetime                      campEntryBarTime;
+   datetime                      campLastCheckedBar;
+   int                           campBarsTracked;
+   int                           campScaleIns;
+
    CReplayProductionSymbol()
      {
       symbol=""; index=-1;
@@ -140,6 +153,9 @@ public:
       lastBarTime=0; duplicateBars=0;
       n15=0; n1=0; n4=0; nDaily=0; lastM15Close=0;
       evaluations=0; approvals=0; pureSkips=0; rearms=0;
+      campActive=false; campType=ENTRY_TYPE_NONE; campSide=SIDE_NONE;
+      campEntry=0; campStop=0; campTarget=0; campOpenTime=0; campEntryBarTime=0;
+      campLastCheckedBar=0; campBarsTracked=0; campScaleIns=0;
       ArrayResize(barWindow,0);
      }
   };
@@ -180,6 +196,11 @@ private:
    int                           m_rejectionCount;
    string                        m_transitions[];
    int                           m_transitionCount;
+   //--- PHASE 4 research artefacts (empty unless the research flags are on)
+   string                        m_campaigns[];
+   int                           m_campaignCount;
+   string                        m_type2Diag[];
+   int                           m_type2DiagCount;
 
    //--- bookkeeping
    int                           m_nextSignalId;
@@ -206,6 +227,15 @@ private:
    //| helpers                                                       |
    //+---------------------------------------------------------------+
    static string CountTxt(const long v) { return IntegerToString(v); }
+
+   static string Clean(const string src)
+     {
+      string t=src;
+      StringReplace(t,"\t"," ");
+      StringReplace(t,"\r"," ");
+      StringReplace(t,"\n"," ");
+      return t;
+     }
 
    static string FnvText(const string s)
      {
@@ -462,6 +492,10 @@ private:
 
       //--- M1 OB mitigation AFTER the strategy evaluations
       ConsumeM1Mitigation(st);
+
+      //--- PHASE 4 research lifecycle: resolve the open campaign on the newest
+      //    closed M1 bar (conservative rules, never the entry bar).
+      UpdateCampaign(st);
      }
 
    void LogReject(CReplayProductionSymbol &st, const SStrategySignal &sig)
@@ -500,6 +534,7 @@ private:
       ArrayResize(m_rejections,m_rejectionCount+1,512);
       m_rejections[m_rejectionCount]=r;
       m_rejectionCount++;
+      DiagnoseType2(st,sig);
      }
 
    void RecordSignal(CReplayProductionSymbol &st, const SStrategySignal &sig)
@@ -619,6 +654,144 @@ private:
    //| CExpertRuntime::HandleSignal that do not need risk/broker      |
    //| state: session -> duplicate -> campaign identity -> approve.    |
    //+---------------------------------------------------------------+
+   //+---------------------------------------------------------------+
+   //| PHASE 4 RESEARCH LAYER - theoretical campaign lifecycle.        |
+   //|                                                                 |
+   //| ANALYSIS ONLY. Nothing here models a broker fill: the entry is   |
+   //| the signal's own theoretical reference and the exit is resolved  |
+   //| from the NEXT M1 bars with conservative rules:                   |
+   //|   * both levels touched inside one bar      -> AMBIGUOUS          |
+   //|   * a gap through the stop                  -> exit at the OPEN   |
+   //|                                                (worse than stop)  |
+   //|   * a gap through the target                -> exit at the TARGET |
+   //|   * neither level inside the horizon        -> EXPIRED at close   |
+   //| On resolution the campaign is walked through the real campaign    |
+   //| state machine (INITIAL_ENTRY -> CLOSING -> CLOSED -> NONE) and    |
+   //| the symbol is released so the next campaign can open. That is     |
+   //| what makes a multi-campaign six-month sample possible; the flag   |
+   //| is OFF by default so the Phase 2/3 evidence stays reproducible.   |
+   //+---------------------------------------------------------------+
+   void ReleaseCampaignBinding(CReplayProductionSymbol &st)
+     {
+      st.ctx.campaignId=0;
+      st.ctx.campaignState=CAMP_NONE;
+      st.ctx.ResetSetup();
+      for(int t=0; t<3; t++)
+        {
+         CStrategyStateMachine *sm=st.ctx.StrategyMachine((ENUM_ENTRY_TYPE)(t+1));
+         if(sm!=NULL) sm.Reset("campaign closed (research lifecycle)");
+        }
+     }
+
+   void RecordCampaignRow(const CReplayProductionSymbol &st, const string outcome,
+                          const double exitPrice, const datetime exitTime, const int barsHeld)
+     {
+      ArrayResize(m_campaigns,m_campaignCount+1,256);
+      m_campaigns[m_campaignCount]=
+         IntegerToString((long)st.ctx.campaignId)+"\t"+st.symbol+"\t"+
+         SMCEntryTypeText(st.campType)+"\t"+SMCSideText(st.campSide)+"\t"+
+         TimeToString(st.campOpenTime,TIME_DATE|TIME_MINUTES|TIME_SECONDS)+"\t"+
+         DoubleToString(st.campEntry,8)+"\t"+DoubleToString(st.campStop,8)+"\t"+
+         DoubleToString(st.campTarget,8)+"\t"+IntegerToString(st.campScaleIns)+"\t"+
+         outcome+"\t"+
+         (exitTime==0 ? string("") : TimeToString(exitTime,TIME_DATE|TIME_MINUTES|TIME_SECONDS))+"\t"+
+         DoubleToString(exitPrice,8)+"\t"+IntegerToString(barsHeld);
+      m_campaignCount++;
+     }
+
+   void ResolveCampaign(CReplayProductionSymbol &st, const string outcome,
+                        const double exitPrice, const datetime exitTime)
+     {
+      RecordCampaignRow(st,outcome,exitPrice,exitTime,st.campBarsTracked);
+      CampaignTransition(st,CAMP_CLOSING,"theoretical "+outcome+" at "+
+                         TimeToString(exitTime,TIME_DATE|TIME_MINUTES));
+      CampaignTransition(st,CAMP_CLOSED,"campaign closed (research lifecycle)");
+      CampaignTransition(st,CAMP_NONE,"release symbol for the next campaign");
+      st.campActive=false;
+      st.campBarsTracked=0;
+      st.campScaleIns=0;
+      ReleaseCampaignBinding(st);
+     }
+
+   void UpdateCampaign(CReplayProductionSymbol &st)
+     {
+      if(!m_cfg.simulateCampaignLifecycle) return;
+      if(!st.campActive) return;
+      int c=m_provider.VisibleCount(st.symbol,m_cfg.execTf);
+      if(c<=0) return;
+      MqlRates bar;
+      if(!m_provider.VisibleBar(st.symbol,m_cfg.execTf,c-1,bar)) return;
+      if(bar.time<=st.campEntryBarTime) return;      // never the entry-reference bar
+      if(bar.time<=st.campLastCheckedBar) return;    // each closed bar exactly once
+      st.campLastCheckedBar=bar.time;
+      st.campBarsTracked++;
+
+      const bool   isBuy=(st.campSide==SIDE_BUY);
+      const double stop=st.campStop;
+      const double target=st.campTarget;
+      const bool   hasTarget=(target>0.0);
+
+      if(isBuy  && bar.open<stop) { ResolveCampaign(st,"STOP_GAP",bar.open,bar.time); return; }
+      if(!isBuy && bar.open>stop) { ResolveCampaign(st,"STOP_GAP",bar.open,bar.time); return; }
+
+      const bool hitStop  =isBuy ? (bar.low<=stop)  : (bar.high>=stop);
+      const bool hitTarget=hasTarget ? (isBuy ? (bar.high>=target) : (bar.low<=target)) : false;
+
+      if(hitStop && hitTarget) { ResolveCampaign(st,"AMBIGUOUS",0.0,bar.time); return; }
+      if(hitStop)              { ResolveCampaign(st,"STOP",stop,bar.time);      return; }
+      if(hitTarget)            { ResolveCampaign(st,"TARGET",target,bar.time);  return; }
+      if(m_cfg.campaignHorizonBars>0 && st.campBarsTracked>=m_cfg.campaignHorizonBars)
+         ResolveCampaign(st,"EXPIRED",bar.close,bar.time);
+     }
+
+   //--- Type 2 evidence row (research flag; written only when enabled).
+   //    Captures the geometric context of a refusal so a reviewer can decide
+   //    whether it is legitimate under the first-touch rule or an ordering
+   //    defect. Nothing here changes a decision.
+   void DiagnoseType2(CReplayProductionSymbol &st, const SStrategySignal &sig)
+     {
+      if(!m_cfg.type2Diagnostics) return;
+      if(sig.type!=ENTRY_TYPE_2) return;
+      MqlRates bar;
+      ZeroMemory(bar);
+      int c=m_provider.VisibleCount(st.symbol,m_cfg.execTf);
+      bool haveBar=(c>0 && m_provider.VisibleBar(st.symbol,m_cfg.execTf,c-1,bar));
+
+      const int SI=1;
+      const ENUM_TRADE_SIDE side=st.ctx.setups[SI].side;
+
+      SLiquidityLevel lv;
+      ZeroMemory(lv);
+      bool haveLv=(st.ctx.setups[SI].liquidityId!=0 &&
+                   st.ctx.liquidity.GetById(st.ctx.setups[SI].liquidityId,lv));
+
+      SOrderBlock ob;
+      ZeroMemory(ob);
+      bool haveOb=(st.ctx.setups[SI].obId!=0 && st.ctx.m1Blocks.GetById(st.ctx.setups[SI].obId,ob));
+
+      ArrayResize(m_type2Diag,m_type2DiagCount+1,2048);
+      m_type2Diag[m_type2DiagCount]=
+         st.symbol+"\t"+TimeToString(m_now,TIME_DATE|TIME_MINUTES|TIME_SECONDS)+"\t"+
+         SMCRejectText(sig.reject)+"\t"+Clean(sig.note)+"\t"+
+         SMCSideText(side)+"\t"+
+         (haveLv ? DoubleToString(lv.price,8) : "")+"\t"+
+         (haveLv ? SMCLiquidityKindText(lv.kind) : "")+"\t"+
+         (haveLv && lv.sweptTime!=0 ? TimeToString(lv.sweptTime,TIME_DATE|TIME_MINUTES) : "")+"\t"+
+         IntegerToString(st.ctx.setups[SI].barsSince)+"\t"+
+         (haveOb ? TimeToString(ob.time,TIME_DATE|TIME_MINUTES) : "")+"\t"+
+         (haveOb ? DoubleToString(ob.high,8) : "")+"\t"+
+         (haveOb ? DoubleToString(ob.low,8) : "")+"\t"+
+         (haveOb ? SMCObStateText(ob.state) : "")+"\t"+
+         (haveOb ? IntegerToString(ob.touchCount) : "")+"\t"+
+         (haveOb && ob.mitigatedTime!=0 ? TimeToString(ob.mitigatedTime,TIME_DATE|TIME_MINUTES) : "")+"\t"+
+         (haveBar ? TimeToString(bar.time,TIME_DATE|TIME_MINUTES) : "")+"\t"+
+         (haveBar ? DoubleToString(bar.open,8) : "")+"\t"+
+         (haveBar ? DoubleToString(bar.high,8) : "")+"\t"+
+         (haveBar ? DoubleToString(bar.low,8) : "")+"\t"+
+         (haveBar ? DoubleToString(bar.close,8) : "");
+      m_type2DiagCount++;
+     }
+
    //--- PHASE 3 (defect D6, replay parity): a signal refused by an execution-side
    //--- gate must not leave its strategy machine parked in RISK_VALIDATION.
    //--- The live runtime does the same through Runtime::GateReject; without this
@@ -684,6 +857,36 @@ private:
          st.campaign.Init(st.ctx.campaignId,m_log);
          CampaignTransition(st,CAMP_INITIAL_ENTRY,
                             "analysis-only approval: replay sent no order");
+         //--- PHASE 4 research lifecycle: start theoretical tracking
+         if(m_cfg.simulateCampaignLifecycle)
+           {
+            MqlRates eb;
+            int ne=m_provider.VisibleCount(st.symbol,m_cfg.execTf);
+            bool haveEntry=(ne>0 && m_provider.VisibleBar(st.symbol,m_cfg.execTf,ne-1,eb));
+            st.campActive=true;
+            st.campType=sig.type;
+            st.campSide=sig.side;
+            st.campEntry=sig.entryPrice;
+            st.campStop=sig.stopPrice;
+            st.campTarget=sig.targetPrice;
+            st.campOpenTime=m_now;
+            st.campEntryBarTime=(haveEntry ? eb.time : m_now);
+            st.campLastCheckedBar=(haveEntry ? eb.time : m_now);
+            st.campBarsTracked=0;
+            st.campScaleIns=0;
+           }
+        }
+      else if(m_cfg.simulateCampaignLifecycle && sig.type==ENTRY_TYPE_2)
+        {
+         //--- a theoretical scale-in inside the open campaign: equal-weight the
+         //--- entry and keep the WIDER structural stop (never a tighter one)
+         st.campScaleIns++;
+         const double n=(double)st.campScaleIns;
+         st.campEntry=(st.campEntry*n+sig.entryPrice)/(n+1.0);
+         if(sig.side==SIDE_BUY && sig.stopPrice>0.0 && sig.stopPrice<st.campStop)
+            st.campStop=sig.stopPrice;
+         if(sig.side==SIDE_SELL && sig.stopPrice>st.campStop)
+            st.campStop=sig.stopPrice;
         }
      }
 
@@ -902,6 +1105,10 @@ public:
       m_signalCount=0;
       m_rejectionCount=0;
       m_transitionCount=0;
+      m_campaignCount=0;
+      m_type2DiagCount=0;
+      ArrayResize(m_campaigns,0);
+      ArrayResize(m_type2Diag,0);
       m_nextSignalId=0;
       m_nextCampaignId=0;
       m_processedCount=0;
@@ -975,6 +1182,21 @@ public:
       line=m_transitions[i];
       return true;
      }
+   int CampaignCount() const { return m_campaignCount; }
+   bool GetCampaignRow(const int i, string &line) const
+     {
+      if(i<0 || i>=m_campaignCount) return false;
+      line=m_campaigns[i];
+      return true;
+     }
+   int Type2DiagCount() const { return m_type2DiagCount; }
+   bool GetType2DiagRow(const int i, string &line) const
+     {
+      if(i<0 || i>=m_type2DiagCount) return false;
+      line=m_type2Diag[i];
+      return true;
+     }
+
    int RejectionCount() const { return m_rejectionCount; }
    bool GetRejection(const int i, SSignalRecord &out) const
      {
@@ -1011,6 +1233,8 @@ public:
       m_signalCount=0;
       m_rejectionCount=0;
       m_transitionCount=0;
+      m_campaignCount=0;
+      m_type2DiagCount=0;
       m_processedCount=0;
       m_duplicateStepRejections=0;
       m_dedupeCount=0;

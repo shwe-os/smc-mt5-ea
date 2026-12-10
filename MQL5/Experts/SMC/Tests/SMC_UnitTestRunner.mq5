@@ -38,6 +38,7 @@
 #include <SMC/Tests/Unit/Test_ReplaySession.mqh>
 #include <SMC/Tests/Unit/Test_ReplayProduction.mqh>
 #include <SMC/Tests/Unit/Test_Phase3Fixes.mqh>
+#include <SMC/Tests/Unit/Test_SymbolResolver.mqh>
 
 #define SMC_REPORT_FILE "smc_unit_test_report.txt"
 
@@ -83,6 +84,7 @@ int OnInit()
    RunReplaySessionTests(t);
    RunReplayProductionTests(t);
    RunPhase3FixTests(t);
+   RunSymbolResolverTests(t);
 
    t.End();
 

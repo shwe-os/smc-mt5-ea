@@ -33,6 +33,13 @@
 #define SMC_RP2_COUNTERS_HEADER \
    "symbol\tmetric\tvalue"
 
+//--- PHASE 4 research artefacts (written only when the research flags are on)
+#define SMC_RP2_CAMPAIGNS_HEADER \
+   "campaignId\tsymbol\tstrategy\tside\topenTime\tentryPrice\tstopPrice\ttargetPrice\tscaleIns\toutcome\texitTime\texitPrice\tbarsHeld"
+#define SMC_RP2_TYPE2DIAG_HEADER \
+   "symbol\ttime\treason\tnote\tside\tliqPrice\tliqKind\tliqSweptTime\tbarsSince\tobTime\tobHigh\tobLow\tobState\tobTouchCount\tobMitigatedTime\tbarTime\tbarOpen\tbarHigh\tbarLow\tbarClose"
+
+
 class CSignalExporterProduction
   {
 private:
@@ -268,6 +275,34 @@ public:
         }
       if(!WriteLines(base+"rejections.tsv",common,rejLines,error)) return false;
 
+      //--- PHASE 4 research artefacts (optional)
+      if(engine.CampaignCount()>0)
+        {
+         string campLines[];
+         ArrayResize(campLines,engine.CampaignCount()+1);
+         campLines[0]=SMC_RP2_CAMPAIGNS_HEADER;
+         for(int i=0; i<engine.CampaignCount(); i++)
+           {
+            string line;
+            if(!engine.GetCampaignRow(i,line)) { campLines[i+1]=""; continue; }
+            campLines[i+1]=line;
+           }
+         if(!WriteLines(base+"campaigns.tsv",common,campLines,error)) return false;
+        }
+      if(engine.Type2DiagCount()>0)
+        {
+         string diagLines[];
+         ArrayResize(diagLines,engine.Type2DiagCount()+1);
+         diagLines[0]=SMC_RP2_TYPE2DIAG_HEADER;
+         for(int i=0; i<engine.Type2DiagCount(); i++)
+           {
+            string line;
+            if(!engine.GetType2DiagRow(i,line)) { diagLines[i+1]=""; continue; }
+            diagLines[i+1]=line;
+           }
+         if(!WriteLines(base+"type2_diagnostics.tsv",common,diagLines,error)) return false;
+        }
+
       //--- counters
       string counters=engine.CountersTsv();
       string cntLines[];
@@ -282,6 +317,10 @@ public:
       summary += "file=state_transitions.tsv data_rows="+IntegerToString(nt)+"\n";
       summary += "file=rejections.tsv data_rows="+IntegerToString(nr)+"\n";
       summary += "file=counters.tsv\n";
+      if(engine.CampaignCount()>0)
+         summary += "file=campaigns.tsv data_rows="+IntegerToString(engine.CampaignCount())+"\n";
+      if(engine.Type2DiagCount()>0)
+         summary += "file=type2_diagnostics.tsv data_rows="+IntegerToString(engine.Type2DiagCount())+"\n";
       summary += "determinism_fingerprint_algorithm=FNV-1a-32 over TSV data lines (header excluded)\n";
       summary += "fingerprint_signals="+SignalFingerprint(engine)+"\n";
       summary += "fingerprint_transitions="+TransitionFingerprint(engine)+"\n";

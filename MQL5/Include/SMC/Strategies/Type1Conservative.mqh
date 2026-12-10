@@ -179,7 +179,18 @@ public:
             // A missing setup is a normal waiting condition, not a hard failure.
             return Wait(ctx,out,reason,note);
            }
-         ctx.setups[SI].poiId=ctx.pois.Register(ob, TF_SETUP, ctx.setups[SI].bias);
+         //--- PHASE 4 FIX (D11): a refused POI registration used to leave the
+         //    machine parked in WAITING_FOR_PRICE with poiId=0, which then failed
+         //    every later evaluation with "POI vanished" (observed: 331,651
+         //    rejections and no campaign for five months). The failure is now
+         //    terminal, so the D1 re-arm rule can restart the scan.
+         SMCId poiId=ctx.pois.Register(ob, TF_SETUP, ctx.setups[SI].bias);
+         if(poiId==SMC_ID_NONE)
+           {
+            sm.Reject(REJ_OB_NOT_VALID,"POI store full");
+            return Fail(ctx,out,REJ_OB_NOT_VALID,"POI store full - no POI registered");
+           }
+         ctx.setups[SI].poiId=poiId;
          ctx.setups[SI].obId=ob.id;
          ctx.setups[SI].structureId=ob.linkedBosId;
          ctx.setups[SI].active=true;
@@ -204,7 +215,14 @@ public:
         {
          SPOI poi;
          if(!ctx.pois.GetById(ctx.setups[SI].poiId,poi))
-            return Fail(ctx,out,REJ_NO_VALID_POI,"POI vanished");
+           {
+            //--- PHASE 4 FIX (D11): a vanished POI is a terminal setup failure
+            //    (the store was pruned or saturated); expire so the re-arm rule
+            //    can start a fresh scan instead of logging the same failure every
+            //    bar forever.
+            sm.Expire("POI vanished");
+            return Fail(ctx,out,REJ_SETUP_EXPIRED,"POI no longer available (store pruned/saturated)");
+           }
 
          MqlRates r15[];
          int n15=ctx.data.ClosedBars(TF_SETUP,r15);

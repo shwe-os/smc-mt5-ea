@@ -31,7 +31,7 @@ input bool     InpEnableTrading          = false;   // Enable live execution (fa
 input group "=== 2. STRATEGY ENABLE (mechanical rules are fixed in code) ==="
 input bool     InpEnableType1            = true;    // Enable Type 1 — Conservative
 input bool     InpEnableType2            = true;    // Enable Type 2 — Scaling only
-input bool     InpEnableType3            = true;    // Enable Type 3 — Liquidity hunt
+input bool     InpEnableType3            = false;    // Enable Type 3 — Liquidity hunt
 
 input group "=== 3. SYMBOLS ==="
 input string   InpSymbols                = "XAUUSD,EURUSD"; // Comma separated symbols
