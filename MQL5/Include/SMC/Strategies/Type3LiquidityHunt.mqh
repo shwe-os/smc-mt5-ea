@@ -326,8 +326,16 @@ public:
          bool closeBeyond=(side==SIDE_BUY) ? (lastClose>hunt.price)
                                            : (lastClose<hunt.price);
          if(!(onConfirmBar && closeBeyond))
+           {
+            //--- PHASE 3 FIX (defect D3): bounded wait (previously unbounded)
+            ctx.setups[SI].barsSince++;
+            if(m_cfg!=NULL && m_cfg.SetupMaxAgeBars>0 &&
+               ctx.setups[SI].barsSince>m_cfg.SetupMaxAgeBars)
+              { sm.Expire("no confirming close"); return Fail(ctx,out,REJ_SETUP_EXPIRED,
+                                                              "no confirming close on the hunt bar in time"); }
             return Wait(ctx,out,REJ_RETEST_NOT_CONFIRMED,
                         "waiting for the confirming close on the hunt bar");
+           }
 
          if(sm.State()==STRAT_LIQUIDITY_CONFIRMED)
            {
@@ -337,13 +345,32 @@ public:
             out.state=sm.State();
            }
 
+         //--- PHASE 3 (defect D2) guards: the hunt target is the opposite swing
+         //    and the stop is the wick extreme; both must sit on the correct side
+         //    of the confirming close, otherwise the setup is refused.
+         double entryRef3=lastClose;
+         double stopRef3=(side==SIDE_BUY) ? zoneLow : zoneHigh;
+         double targetRef3=swing;
+         if(!CStrategyHelpers::StopOnLossSide(side,entryRef3,stopRef3))
+           {
+            sm.Reject(REJ_INVALID_STOP_LOSS,"hunt stop not on the loss side");
+            return Fail(ctx,out,REJ_INVALID_STOP_LOSS,
+                        "hunt stop is not on the loss side of the confirming close");
+           }
+         if(!CStrategyHelpers::TargetOnProfitSide(side,entryRef3,targetRef3))
+           {
+            sm.Reject(REJ_TARGET_REFERENCE_INVALID,"hunt swing target not on the profit side");
+            return Fail(ctx,out,REJ_TARGET_REFERENCE_INVALID,
+                        "hunt swing target is not on the profit side of the confirming close (defect D2 guard)");
+           }
+
          out.ready=true;
          out.type=ENTRY_TYPE_3;
          out.side=side;
          out.htfBias=ctx.analysis.externalBias;
-         out.entryPrice=lastClose;
-         out.stopPrice=(side==SIDE_BUY) ? zoneLow : zoneHigh;
-         out.targetPrice=swing;
+         out.entryPrice=entryRef3;
+         out.stopPrice=stopRef3;
+         out.targetPrice=targetRef3;
          out.poiId=0;
          out.obId=0;
          out.liquidityId=hunt.id;

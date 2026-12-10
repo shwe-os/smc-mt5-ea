@@ -123,6 +123,14 @@ public:
       if(total<left+1)          return 0;          // not even a left side exists
 
       const int period=InferPeriodSeconds(rates,total);
+
+      //--- PHASE 3 PERFORMANCE (output-identical; no rule change):
+      //    grow the result array with a RESERVE so it is reallocated O(log n)
+      //    times instead of once per discovered pivot. The previous code copied
+      //    the whole array on every pivot (O(pivots^2) struct copies), which
+      //    dominated the replay once the D1 fix keeps a strategy scanning every
+      //    M1 bar. Output content and order are unchanged.
+      ArrayResize(out,0,256);
       int n=0;
 
       for(int i=0; i<total && n<maxOut; i++)
@@ -140,7 +148,7 @@ public:
          if(CheckHigh(rates,total,i,left,checkRight))
            {
             if(n>=maxOut) break;
-            ArrayResize(out,n+1);
+            ArrayResize(out,n+1,256);
             out[n].barIndex      = i;
             out[n].time          = rates[i].time;
             out[n].price         = rates[i].high;
@@ -155,7 +163,7 @@ public:
          //--- pivot low -------------------------------------------------
          if(n<maxOut && CheckLow(rates,total,i,left,checkRight))
            {
-            ArrayResize(out,n+1);
+            ArrayResize(out,n+1,256);
             out[n].barIndex      = i;
             out[n].time          = rates[i].time;
             out[n].price         = rates[i].low;
@@ -168,6 +176,7 @@ public:
            }
         }
 
+      ArrayResize(out,n);
       return n;
      }
 

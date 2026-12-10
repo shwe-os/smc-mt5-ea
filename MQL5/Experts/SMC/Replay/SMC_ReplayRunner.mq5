@@ -31,6 +31,7 @@
 #property strict
 
 #include <SMC/Replay/SignalExporter.mqh>
+#include <SMC/Replay/SignalExporterProduction.mqh>
 
 //--- report file (picked up by tools/mql_run_tester.sh from Common/Files)
 #define SMC_REPLAY_REPORT_DEFAULT "smc_replay_report.txt"
@@ -63,6 +64,14 @@ input int                 InpMinSetupBars    = 30;                       // warm
 input int                 InpMinExecBars     = 30;                       // warm-up requirement (exec TF)
 input bool                InpHaltAfterReplay = true;                     // INIT_FAILED after the run (tester)
 input string              InpReportFile      = SMC_REPLAY_REPORT_DEFAULT; // report file name (Common/Files)
+
+//--- PHASE 2 inputs (production-path engine + session gate + real HTF) -----
+input string              InpEngineVersion   = "PRODUCTION";             // PRODUCTION | LEGACY (Phase 1C port)
+input bool                InpUseRealHtf      = true;                     // use real broker H4/D1 CSVs when present
+input bool                InpUseSessions     = false;                    // DST-aware London/NY entry gate
+input int                 InpBrokerGmtOffsetMinutes = 0;                 // broker server clock vs UTC (standard time)
+input string              InpBrokerDstPolicy = "NONE";                   // NONE | US | EU (which DST the SERVER clock follows)
+input bool                InpFullCadence     = false;                    // verification mode: evaluate in every state
 
 //+------------------------------------------------------------------+
 //| Small local helpers                                              |
@@ -237,6 +246,20 @@ void RunnerApplyIni(SReplayConfig &cfg, const string &keys[], const string &vals
      { bool b=false; if(RunnerParseBool(v,b)) cfg.allowExperimentalEqualityLiquidity=b; }
    if(RunnerIniGet(keys,vals,"min_setup_bars",v)) cfg.minSetupBars=(int)StringToInteger(v);
    if(RunnerIniGet(keys,vals,"min_exec_bars",v)) cfg.minExecBars=(int)StringToInteger(v);
+   if(RunnerIniGet(keys,vals,"use_real_htf",v))
+     { bool b=true; if(RunnerParseBool(v,b)) cfg.useRealHtf=b; }
+   if(RunnerIniGet(keys,vals,"use_sessions",v))
+     { bool b=false; if(RunnerParseBool(v,b)) cfg.useSessionGate=b; }
+   if(RunnerIniGet(keys,vals,"broker_gmt_offset_minutes",v)) cfg.brokerGmtOffsetMinutes=(int)StringToInteger(v);
+   if(RunnerIniGet(keys,vals,"broker_dst_policy",v))
+     {
+      string d=v; StringToUpper(d);
+      if(d=="US") cfg.brokerDstPolicy=BROKER_DST_US;
+      else if(d=="EU") cfg.brokerDstPolicy=BROKER_DST_EU;
+      else cfg.brokerDstPolicy=BROKER_DST_NONE;
+     }
+   if(RunnerIniGet(keys,vals,"full_cadence",v))
+     { bool b=false; if(RunnerParseBool(v,b)) cfg.fullCadence=b; }
   }
 
 //+------------------------------------------------------------------+
@@ -284,6 +307,18 @@ bool RunnerBuildConfig(SReplayConfig &cfg, string &error)
    cfg.allowExperimentalEqualityLiquidity=InpAllowExperimentalEqualityLiquidity;
    cfg.minSetupBars=InpMinSetupBars;
    cfg.minExecBars=InpMinExecBars;
+
+   //--- Phase 2
+   cfg.useRealHtf=InpUseRealHtf;
+   cfg.useSessionGate=InpUseSessions;
+   cfg.brokerGmtOffsetMinutes=InpBrokerGmtOffsetMinutes;
+   {
+    string d=InpBrokerDstPolicy; StringToUpper(d);
+    if(d=="US") cfg.brokerDstPolicy=BROKER_DST_US;
+    else if(d=="EU") cfg.brokerDstPolicy=BROKER_DST_EU;
+    else cfg.brokerDstPolicy=BROKER_DST_NONE;
+   }
+   cfg.fullCadence=InpFullCadence;
    return true;
   }
 
@@ -314,48 +349,101 @@ int OnInit()
      {
       CSMCLogger log;
       log.Init("SMC_REPLAY",LOG_LEVEL_ERROR,false);   // no log file: determinism
-      CReplayEngine engine;
-      if(!engine.Init(cfg,&log))
+      string engineVersion=InpEngineVersion;
+      StringToUpper(engineVersion);
+      bool useProduction=(engineVersion!="LEGACY");
+
+      if(useProduction)
         {
-         runError=engine.InitError();
+         CReplayProductionEngine engine;
+         if(!engine.Init(cfg,&log))
+           {
+            runError=engine.InitError();
+           }
+         else
+           {
+            engine.RunToEnd();
+            string err="";
+            bool wroteLocal=CSignalExporterProduction::WriteAll(engine,cfg.outputDir,false,err);
+            string localErr=err;
+            bool wroteCommon=true;
+            string commonErr="";
+            if(cfg.writeCommonFolder)
+               wroteCommon=CSignalExporterProduction::WriteAll(engine,cfg.outputDir,true,commonErr);
+
+            report += engine.Summary();
+            report += "\n# FINGERPRINTS (FNV-1a-32 over emitted data lines)\n";
+            report += "fingerprint_signals="+CSignalExporterProduction::SignalFingerprint(engine)+"\n";
+            report += "fingerprint_transitions="+CSignalExporterProduction::TransitionFingerprint(engine)+"\n";
+            report += "fingerprint_rejections="+CSignalExporterProduction::RejectionFingerprint(engine)+"\n";
+            report += "fingerprint_composite="+CSignalExporterProduction::CompositeFingerprint(engine)+"\n";
+            report += "futureBarReadAttempts="+IntegerToString(engine.FutureAccessAttempts())+"\n";
+            report += "# OUTPUTS\n";
+            report += "signals.tsv rows="+IntegerToString(engine.SignalCount())+"\n";
+            report += "state_transitions.tsv rows="+IntegerToString(engine.TransitionCount())+"\n";
+            report += "rejections.tsv rows="+IntegerToString(engine.RejectionCount())+"\n";
+            report += "sessionRejections="+IntegerToString(engine.SessionRejectionCount())+"\n";
+            report += "evaluations="+IntegerToString(engine.EvalCount())+"\n";
+            report += "write_local="+string(wroteLocal?"OK":"FAILED")+
+                      (wroteLocal ? "" : " ("+localErr+")")+"\n";
+            report += "write_common="+string(!cfg.writeCommonFolder ? "SKIPPED" :
+                                             (wroteCommon?"OK":"FAILED"))+
+                      ((!wroteCommon && commonErr!="") ? " ("+commonErr+")" : "")+"\n";
+            report += "output_dir="+SMCReplayNormalizeDir(cfg.outputDir)+"\n";
+            outSignals=engine.SignalCount();
+            outTransitions=engine.TransitionCount();
+            outRejections=engine.RejectionCount();
+            outFutureReads=engine.FutureAccessAttempts();
+            ok=(wroteLocal && (wroteCommon || !cfg.writeCommonFolder));
+            if(!ok) runError="artefact export failed: "+localErr+" / "+commonErr;
+           }
         }
       else
         {
-         engine.RunToEnd();
-         //--- export local (terminal sandbox) and, when requested, COMMON
-         string err="";
-         bool wroteLocal=CSignalExporter::WriteAll(engine,cfg.outputDir,false,err);
-         string localErr=err;
-         bool wroteCommon=true;
-         string commonErr="";
-         if(cfg.writeCommonFolder)
-            wroteCommon=CSignalExporter::WriteAll(engine,cfg.outputDir,true,commonErr);
+         CReplayEngine engine;
+         if(!engine.Init(cfg,&log))
+           {
+            runError=engine.InitError();
+           }
+         else
+           {
+            engine.RunToEnd();
+            //--- export local (terminal sandbox) and, when requested, COMMON
+            string err="";
+            bool wroteLocal=CSignalExporter::WriteAll(engine,cfg.outputDir,false,err);
+            string localErr=err;
+            bool wroteCommon=true;
+            string commonErr="";
+            if(cfg.writeCommonFolder)
+               wroteCommon=CSignalExporter::WriteAll(engine,cfg.outputDir,true,commonErr);
 
-         report += engine.Summary();
-         report += "\n# FINGERPRINTS (FNV-1a-32 over emitted data lines)\n";
-         report += "fingerprint_signals="+CSignalExporter::SignalFingerprint(engine)+"\n";
-         report += "fingerprint_transitions="+CSignalExporter::TransitionFingerprint(engine)+"\n";
-         report += "fingerprint_rejections="+CSignalExporter::RejectionFingerprint(engine)+"\n";
-         report += "fingerprint_composite="+CSignalExporter::CompositeFingerprint(engine)+"\n";
-         report += "futureBarReadAttempts="+IntegerToString(engine.FutureAccessAttempts())+"\n";
-         report += "# OUTPUTS\n";
-         report += "signals.tsv rows="+IntegerToString(engine.SignalCount())+"\n";
-         report += "state_transitions.tsv rows="+IntegerToString(engine.TransitionCount())+"\n";
-         report += "rejections.tsv rows="+IntegerToString(engine.RejectionCount())+"\n";
-         report += "write_local="+string(wroteLocal?"OK":"FAILED")+
-                   (wroteLocal ? "" : " ("+localErr+")")+"\n";
-         report += "write_common="+string(!cfg.writeCommonFolder ? "SKIPPED" :
-                                          (wroteCommon?"OK":"FAILED"))+
-                   ((!wroteCommon && commonErr!="") ? " ("+commonErr+")" : "")+"\n";
-         report += "output_dir="+SMCReplayNormalizeDir(cfg.outputDir)+"\n";
-         outSignals=engine.SignalCount();
-         outTransitions=engine.TransitionCount();
-         outRejections=engine.RejectionCount();
-         outFutureReads=engine.FutureAccessAttempts();
-         ok=(wroteLocal && (wroteCommon || !cfg.writeCommonFolder));
-         if(!ok) runError="artefact export failed: "+localErr+" / "+commonErr;
+            report += engine.Summary();
+            report += "\n# FINGERPRINTS (FNV-1a-32 over emitted data lines)\n";
+            report += "fingerprint_signals="+CSignalExporter::SignalFingerprint(engine)+"\n";
+            report += "fingerprint_transitions="+CSignalExporter::TransitionFingerprint(engine)+"\n";
+            report += "fingerprint_rejections="+CSignalExporter::RejectionFingerprint(engine)+"\n";
+            report += "fingerprint_composite="+CSignalExporter::CompositeFingerprint(engine)+"\n";
+            report += "futureBarReadAttempts="+IntegerToString(engine.FutureAccessAttempts())+"\n";
+            report += "# OUTPUTS\n";
+            report += "signals.tsv rows="+IntegerToString(engine.SignalCount())+"\n";
+            report += "state_transitions.tsv rows="+IntegerToString(engine.TransitionCount())+"\n";
+            report += "rejections.tsv rows="+IntegerToString(engine.RejectionCount())+"\n";
+            report += "write_local="+string(wroteLocal?"OK":"FAILED")+
+                      (wroteLocal ? "" : " ("+localErr+")")+"\n";
+            report += "write_common="+string(!cfg.writeCommonFolder ? "SKIPPED" :
+                                             (wroteCommon?"OK":"FAILED"))+
+                      ((!wroteCommon && commonErr!="") ? " ("+commonErr+")" : "")+"\n";
+            report += "output_dir="+SMCReplayNormalizeDir(cfg.outputDir)+"\n";
+            outSignals=engine.SignalCount();
+            outTransitions=engine.TransitionCount();
+            outRejections=engine.RejectionCount();
+            outFutureReads=engine.FutureAccessAttempts();
+            ok=(wroteLocal && (wroteCommon || !cfg.writeCommonFolder));
+            if(!ok) runError="artefact export failed: "+localErr+" / "+commonErr;
+
         }
      }
+  }
 
    report += "result="+string(ok?"RUN_OK":"RUN_FAILED")+"\n";
    report += "futureBarLookAheadSafety=the engine asserts 0 future-bar read attempts; see the count above\n";

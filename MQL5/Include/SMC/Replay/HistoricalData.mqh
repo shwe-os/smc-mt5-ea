@@ -215,7 +215,7 @@ private:
    void AppendBar(const datetime t, const double o, const double h, const double l,
                   const double c, const long tickVolume, const long spread)
      {
-      ArrayResize(m_bars,m_count+1);
+      ArrayResize(m_bars,m_count+1,4096);
       m_bars[m_count].time        = t;
       m_bars[m_count].open        = o;
       m_bars[m_count].high        = h;

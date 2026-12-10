@@ -205,6 +205,7 @@ string SMCRejectText(const ENUM_REJECT_REASON v)
       case REJ_NO_ENGINEERED_LIQUIDITY:      return "NO_ENGINEERED_LIQUIDITY";
       case REJ_INDUCEMENT_NOT_FOUND:         return "INDUCEMENT_NOT_FOUND";
       case REJ_EXPERIMENTAL_EVIDENCE_ONLY:   return "EXPERIMENTAL_EVIDENCE_ONLY";
+      case REJ_TARGET_REFERENCE_INVALID:     return "TARGET_REFERENCE_INVALID";
       default:                               return "UNKNOWN_REJECTION";
      }
   }

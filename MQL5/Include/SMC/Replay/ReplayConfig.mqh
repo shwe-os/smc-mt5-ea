@@ -24,6 +24,7 @@
 
 #include <SMC/Core/Types.mqh>
 #include <SMC/Core/Constants.mqh>
+#include <SMC/Replay/ReplaySessionGate.mqh>
 
 //+------------------------------------------------------------------+
 //| Data source                                                      |
@@ -225,6 +226,27 @@ struct SReplayConfig
    //--- warm-up requirements (closed bars needed before the first bar)
    int                   minSetupBars;
    int                   minExecBars;
+
+   //--- PHASE 2 fidelity controls (replay ENGINEERING, never a confirmed rule)
+   bool                  useRealHtf;              // real broker H4/D1 CSVs when present (else DERIVED)
+   bool                  useSessionGate;          // DST-aware London/NY entry gate (Phase 2C)
+   int                   brokerGmtOffsetMinutes;  // server clock vs UTC in STANDARD time
+   ENUM_BROKER_DST_POLICY brokerDstPolicy;        // which DST rule the SERVER clock follows
+   int                   londonStartHour;
+   int                   londonStartMinute;
+   int                   londonEndHour;
+   int                   londonEndMinute;
+   int                   nyStartHour;
+   int                   nyStartMinute;
+   int                   nyEndHour;
+   int                   nyEndMinute;
+   bool                  fullCadence;             // verification mode: evaluate in every state
+   bool                  recordEvidence;          // fill the Phase 2 evidence-chain columns
+   bool                  verboseProgress;           // log progress every N setup bars (diagnostics)
+   bool                  rearmAfterTerminalState; // PHASE 3 (D1): re-arm a strategy machine
+                                                  // after REJECTED/EXPIRED when no campaign is active,
+                                                  // so a 6-month run can measure repeated setup
+                                                  // opportunities. Default false = production behaviour.
   };
 
 //+------------------------------------------------------------------+
@@ -267,6 +289,20 @@ void SMCReplayConfigDefaults(SReplayConfig &cfg)
 
    cfg.minSetupBars=SMC_REPLAY_DEFAULT_MIN_SETUP_BARS;
    cfg.minExecBars=SMC_REPLAY_DEFAULT_MIN_EXEC_BARS;
+
+   //--- Phase 2 defaults: real HTF when present; session gate OFF unless the
+   //    operator supplies the measured broker clock (the gate is only meaningful
+   //    once the server offset/DST policy is known).
+   cfg.useRealHtf=true;
+   cfg.useSessionGate=false;
+   cfg.brokerGmtOffsetMinutes=0;
+   cfg.brokerDstPolicy=BROKER_DST_NONE;
+   cfg.londonStartHour=8;  cfg.londonStartMinute=0;  cfg.londonEndHour=16; cfg.londonEndMinute=30;
+   cfg.nyStartHour=8;      cfg.nyStartMinute=30;     cfg.nyEndHour=17;     cfg.nyEndMinute=0;
+   cfg.fullCadence=false;
+   cfg.recordEvidence=true;
+   cfg.rearmAfterTerminalState=true;   // PHASE 3 D1 fix: production parity
+   cfg.verboseProgress=false;
   }
 
 //+------------------------------------------------------------------+
@@ -324,6 +360,19 @@ bool SMCReplayConfigValidate(const SReplayConfig &cfg, string &reason)
       problems += (problems=="" ? "" : "; ") + "zone/setup engineering parameters must be >= 0";
    if(cfg.tickVolumeLookback<0 || cfg.minimumVolumeSamples<0 || cfg.relativeVolumeThreshold<0.0)
       problems += (problems=="" ? "" : "; ") + "Type 3 volume parameters must be >= 0";
+   //--- Phase 2 session/broker clock ranges
+   if(cfg.londonStartHour<0 || cfg.londonStartHour>23 || cfg.nyStartHour<0 || cfg.nyStartHour>23 ||
+      cfg.londonEndHour<0 || cfg.londonEndHour>23 || cfg.nyEndHour<0 || cfg.nyEndHour>23)
+      problems += (problems=="" ? "" : "; ") + "session start/end hour must be 0..23";
+   if(cfg.londonStartMinute<0 || cfg.londonStartMinute>59 || cfg.nyStartMinute<0 || cfg.nyStartMinute>59 ||
+      cfg.londonEndMinute<0 || cfg.londonEndMinute>59 || cfg.nyEndMinute<0 || cfg.nyEndMinute>59)
+      problems += (problems=="" ? "" : "; ") + "session start/end minute must be 0..59";
+   if(cfg.brokerGmtOffsetMinutes<-720 || cfg.brokerGmtOffsetMinutes>840)
+      problems += (problems=="" ? "" : "; ") + "brokerGmtOffsetMinutes is out of range";
+   if(cfg.brokerDstPolicy!=BROKER_DST_NONE && cfg.brokerDstPolicy!=BROKER_DST_US &&
+      cfg.brokerDstPolicy!=BROKER_DST_EU)
+      problems += (problems=="" ? "" : "; ") + "brokerDstPolicy is not a known policy";
+
    if(cfg.riskPercent<=0.0 || cfg.riskPercent>MAX_CAMPAIGN_RISK_PERCENT)
       problems += (problems=="" ? "" : "; ") + "riskPercent must be >0 and <= "+
                   DoubleToString(MAX_CAMPAIGN_RISK_PERCENT,2);
@@ -361,6 +410,17 @@ string SMCReplayConfigDescribe(const SReplayConfig &cfg)
    s += " outputDir="+SMCReplayNormalizeDir(cfg.outputDir);
    s += " minSetupBars="+IntegerToString(cfg.minSetupBars);
    s += " minExecBars="+IntegerToString(cfg.minExecBars);
+   s += " useRealHtf="+(cfg.useRealHtf?"true":"false");
+   s += " useSessionGate="+(cfg.useSessionGate?"true":"false");
+   s += " brokerGmtOffsetMinutes="+IntegerToString(cfg.brokerGmtOffsetMinutes);
+   s += " brokerDstPolicy="+IntegerToString((int)cfg.brokerDstPolicy);
+   s += " london="+IntegerToString(cfg.londonStartHour)+":"+StringFormat("%02d",cfg.londonStartMinute)+
+        "-"+IntegerToString(cfg.londonEndHour)+":"+StringFormat("%02d",cfg.londonEndMinute);
+   s += " newyork="+IntegerToString(cfg.nyStartHour)+":"+StringFormat("%02d",cfg.nyStartMinute)+
+        "-"+IntegerToString(cfg.nyEndHour)+":"+StringFormat("%02d",cfg.nyEndMinute);
+   s += " fullCadence="+(cfg.fullCadence?"true":"false");
+   s += " rearmAfterTerminalState="+(cfg.rearmAfterTerminalState?"true":"false");
+   s += " verboseProgress="+(cfg.verboseProgress?"true":"false");
    return s;
   }
 

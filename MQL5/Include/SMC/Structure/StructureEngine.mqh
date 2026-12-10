@@ -82,6 +82,7 @@ private:
    SStructureBreak        m_breaks[];
    int                    m_breakCount;
    int                    m_lastProcessedBar;
+   datetime               m_lastProcessedTime;   // PHASE 3 (D8): time-based incremental cursor
    SMCId                  m_nextLevelId;
    SMCId                  m_nextBreakId;
 
@@ -348,17 +349,32 @@ public:
 
    //--- Incremental update from a full chronological closed-bar array.
    //--- Returns the number of NEW structure breaks since the previous call.
+   //---
+   //--- PHASE 3 FIX (defect D8): the previous implementation advanced by ARRAY
+   //--- INDEX, assuming the caller's array only ever grows. The production data
+   //--- cache (and the replay provider) deliver a SLIDING window of fixed length
+   //--- (M15 600 / H4 400 bars), so once the window was full `total-1` never
+   //--- changed again, Update() returned 0 forever and the external/internal
+   //--- structure (and therefore the HTF bias) FROZE at the first snapshot.
+   //--- The engine now advances by the newest bar's TIME, which is correct for
+   //--- both growing and sliding windows: every bar with a strictly newer open
+   //--- time than the last processed bar is evaluated exactly once, and an
+   //--- unchanged newest time remains an idempotent no-op.
    int Update(const MqlRates &rates[], const int total)
      {
       if(!m_initialized) return 0;
       if(total<=0)       return 0;
       if(total>ArraySize(rates)) return 0;      // caller contract violation guard
 
-      //--- a shrunken array means the caller re-sliced history: recompute
-      if(m_lastProcessedBar>=0 && total-1<m_lastProcessedBar)
+      const datetime lastTime=rates[total-1].time;
+
+      //--- a newer-to-older jump means the caller re-sliced history: recompute
+      if(m_lastProcessedTime>0 && lastTime<m_lastProcessedTime)
          Reset();
-      if(m_lastProcessedBar>=0 && total-1<=m_lastProcessedBar)
-         return 0;                              // idempotent: nothing new
+
+      //--- idempotent when the newest closed bar has not changed
+      if(m_lastProcessedTime>0 && lastTime==m_lastProcessedTime)
+         return 0;
 
       //--- 1) refresh structure levels from confirmed strict 2/2 pivots
       SPivot piv[];
@@ -367,12 +383,15 @@ public:
       for(int i=0; i<np; i++)
          EnsureLevel(piv[i]);
 
-      //--- 2) process only the bars not processed before
-      const int start=(m_lastProcessedBar<0 ? 0 : m_lastProcessedBar+1);
+      //--- 2) process every bar strictly newer than the last processed bar
+      int start=0;
+      if(m_lastProcessedTime>0)
+         while(start<total && rates[start].time<=m_lastProcessedTime) start++;
       int newBreaks=0;
       for(int i=start; i<total; i++)
          newBreaks+=EvaluateBar(rates,i);
 
+      m_lastProcessedTime=lastTime;
       m_lastProcessedBar=total-1;
       return newBreaks;
      }

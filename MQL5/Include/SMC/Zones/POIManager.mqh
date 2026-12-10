@@ -132,6 +132,31 @@ public:
      }
 
    //+---------------------------------------------------------------+
+   //| PHASE 3 FIX (defect D7) - capacity hygiene for POIs.            |
+   //|                                                                 |
+   //| POIs are never deactivated by the strategies, so the hard cap   |
+   //| (maxPois) was reached and Register() started returning          |
+   //| SMC_ID_NONE, after which no new setup could be registered.      |
+   //| EXISTING behaviour is reused: entries older than maxAgeSeconds  |
+   //| are deactivated and Compact() drops them. Active setups are     |
+   //| always far younger than the pruning horizon.                    |
+   //+---------------------------------------------------------------+
+   int PruneOld(const datetime now, const int maxAgeSeconds)
+     {
+      if(!m_inited || m_count<=0 || maxAgeSeconds<=0 || now<=0) return(0);
+      int dropped=0;
+      for(int i=0; i<m_count; i++)
+        {
+         if(m_pois[i].createdTime<=0) continue;
+         if((long)(now-m_pois[i].createdTime)<=(long)maxAgeSeconds) continue;
+         m_pois[i].active=false;
+         dropped++;
+        }
+      if(dropped>0) Compact();
+      return(dropped);
+     }
+
+   //+---------------------------------------------------------------+
    //| Register an OB (and optionally its confirming FVG) as a POI.    |
    //|                                                               |
    //| ZONE (ENGINEERING PARAMETER, unresolved by spec): the POI zone  |

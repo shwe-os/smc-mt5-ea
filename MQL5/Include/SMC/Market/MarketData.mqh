@@ -15,6 +15,43 @@
 #include <SMC/Core/Types.mqh>
 #include <SMC/Core/EnumText.mqh>
 
+//+------------------------------------------------------------------+
+//| IMarketDataProvider - closed-bar source seam.                    |
+//|                                                                  |
+//| PHASE 2 (replay fidelity): the historical replay engine must feed |
+//| the PRODUCTION strategy classes (CType1Conservative /             |
+//| CType2Scaling / CType3LiquidityHunt) instead of a duplicated      |
+//| replay-side port. Those classes read bars through                  |
+//| CSymbolMultiTimeframe::ClosedBars(), which was hard-wired to       |
+//| CopyRates() (broker data). This interface is the seam:            |
+//|                                                                  |
+//|   * provider NOT attached (the live runtime, all Phase 1 tests)    |
+//|        -> the class keeps EXACTLY its historical behaviour.        |
+//|   * provider attached (the replay engine only)                    |
+//|        -> ClosedBars()/HistoryReady()/NotReadySlots() are served   |
+//|           from a deterministic CSV-backed closed-bar source whose  |
+//|           "now" is the simulated replay time.                      |
+//|                                                                  |
+//| Contract: VisibleCount() returns the number of CLOSED bars that    |
+//| are visible at the provider's simulated time T (i.e. every bar     |
+//| with bar.time + PeriodSeconds(tf) <= T), or -1 when the provider   |
+//| has no series for that symbol/timeframe. VisibleBar() reads one    |
+//| of those visible bars (0 = oldest visible). The provider must      |
+//| never expose a bar that closes after T - that is the no-look-ahead |
+//| invariant the replay engine tests (RP-003).                        |
+//+------------------------------------------------------------------+
+class IMarketDataProvider
+  {
+public:
+   virtual ~IMarketDataProvider() { }
+   virtual bool     IsReplayProvider() { return false; }
+   virtual datetime ProviderNow() { return 0; }
+   virtual int      VisibleCount(const string symbol, const ENUM_TIMEFRAMES tf) { return -1; }
+   virtual bool     VisibleBar(const string symbol, const ENUM_TIMEFRAMES tf,
+                               const int index, MqlRates &out) { return false; }
+   virtual string   VisibleSource(const string symbol, const ENUM_TIMEFRAMES tf) { return ""; }
+  };
+
 class CSymbolTimeframeData
   {
 private:
@@ -145,12 +182,14 @@ private:
    bool                   m_blacklisted;
    string                 m_blacklistReason;
    int                    m_wantBars[TF_SLOT_COUNT];
+   IMarketDataProvider   *m_provider;          // NULL = live broker path (default)
+   int                    m_minBars[TF_SLOT_COUNT];
 
 public:
    CSymbolMultiTimeframe()
      {
-      m_symbol=""; m_blacklisted=false; m_blacklistReason="";
-      for(int i=0; i<TF_SLOT_COUNT; i++) m_wantBars[i]=200;
+      m_symbol=""; m_blacklisted=false; m_blacklistReason=""; m_provider=NULL;
+      for(int i=0; i<TF_SLOT_COUNT; i++) { m_wantBars[i]=200; m_minBars[i]=30; }
       // Deeper history is needed on the higher timeframes.
       m_wantBars[TF_SLOT_W1]=120;
       m_wantBars[TF_SLOT_D1]=250;
@@ -160,6 +199,11 @@ public:
       m_wantBars[TF_SLOT_M5]=600;
       m_wantBars[TF_SLOT_M1]=900;
      }
+
+   //--- PHASE 2 seam: attach a deterministic closed-bar provider (replay only).
+   void AttachProvider(IMarketDataProvider *provider) { m_provider=provider; }
+   bool UsesProvider() { return (m_provider!=NULL && m_provider.IsReplayProvider()); }
+   IMarketDataProvider* Provider() { return m_provider; }
 
    bool Init(const string symbol)
      {
@@ -195,6 +239,7 @@ public:
    //--- refresh every timeframe; returns true when ALL are ready
    bool UpdateAll()
      {
+      if(UsesProvider()) return HistoryReady();
       bool all=true;
       for(int i=0; i<TF_SLOT_COUNT; i++)
         {
@@ -206,12 +251,14 @@ public:
    bool UpdateSlot(const int slot)
      {
       if(slot<0 || slot>=TF_SLOT_COUNT) return false;
+      if(UsesProvider()) return (m_provider.VisibleCount(m_symbol,SMC_TF_SLOT_PERIOD[slot])>=m_minBars[slot]);
       return m_tf[slot].Update(m_wantBars[slot]);
      }
 
    //--- cheap new-bar check (poll raw bar times) -------------------
    bool IsNewBarOn(const ENUM_TIMEFRAMES tf)
      {
+      if(UsesProvider()) return false;   // the replay engine drives bar delivery explicitly
       int s=SMCPeriodToSlot(tf);
       if(s<0) return false;
       return m_tf[s].IsNewBar();
@@ -221,6 +268,25 @@ public:
    int ClosedBars(const ENUM_TIMEFRAMES tf, MqlRates &out[])
      {
       int s=SMCPeriodToSlot(tf);
+      if(s<0) { ArrayResize(out,0); return 0; }
+
+      //--- PHASE 2: served from the deterministic replay provider when attached.
+      //    The same "last N bars" cap the live cache applies is applied here, so
+      //    the production strategies see the same history depth as live.
+      if(UsesProvider())
+        {
+         int vis=m_provider.VisibleCount(m_symbol,tf);
+         if(vis<0) { ArrayResize(out,0); return 0; }
+         int take=MathMin(vis,m_wantBars[s]);
+         if(take<=0) { ArrayResize(out,0); return 0; }
+         ArrayResize(out,take);
+         int start=vis-take;
+         for(int i=0; i<take; i++)
+            if(!m_provider.VisibleBar(m_symbol,tf,start+i,out[i]))
+              { ArrayResize(out,i); return i; }
+         return take;
+        }
+
       if(s<0) { ArrayResize(out,0); return 0; }
       int closed=m_tf[s].ClosedCount();
       if(closed<=0) { ArrayResize(out,0); return 0; }
@@ -233,6 +299,12 @@ public:
 
    bool HistoryReady()
      {
+      if(UsesProvider())
+        {
+         for(int i=0; i<TF_SLOT_COUNT; i++)
+            if(m_provider.VisibleCount(m_symbol,SMC_TF_SLOT_PERIOD[i])<m_minBars[i]) return false;
+         return true;
+        }
       for(int i=0; i<TF_SLOT_COUNT; i++)
          if(!m_tf[i].IsReady()) return false;
       return true;
@@ -241,6 +313,16 @@ public:
    string NotReadySlots()
      {
       string r="";
+      if(UsesProvider())
+        {
+         for(int i=0; i<TF_SLOT_COUNT; i++)
+           {
+            int vis=m_provider.VisibleCount(m_symbol,SMC_TF_SLOT_PERIOD[i]);
+            if(vis<m_minBars[i])
+               r += (r=="" ? "" : ",") + SMCSlotName(i)+"("+IntegerToString(vis)+")";
+           }
+         return r;
+        }
       for(int i=0; i<TF_SLOT_COUNT; i++)
          if(!m_tf[i].IsReady())
             r += (r=="" ? "" : ",") + SMCSlotName(i) + "("+IntegerToString(m_tf[i].Count())+")";

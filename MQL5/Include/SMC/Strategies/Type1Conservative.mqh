@@ -239,7 +239,14 @@ public:
             found=CStrategyHelpers::LastSwingHighBefore(m1,n1,n1-1,prevLevel,prevIdx);
 
          if(!found)
+           {
+            ctx.setups[SI].barsSince++;
+            if(m_cfg!=NULL && m_cfg.SetupMaxAgeBars>0 &&
+               ctx.setups[SI].barsSince>m_cfg.SetupMaxAgeBars)
+              { sm.Expire("no previous swing"); return Fail(ctx,out,REJ_SETUP_EXPIRED,
+                                                           "no previous swing to sweep in time"); }
             return Wait(ctx,out,REJ_NO_LIQUIDITY_SWEEP,"no previous swing to sweep");
+           }
 
          //--- PHASE 1 FIX (F2): the sweep bar MUST be able to reference a pivot
          //    that already existed. A pivot at `prevIdx` is only CONFIRMED once
@@ -315,7 +322,17 @@ public:
          int n1=ctx.data.ClosedBars(TF_EXEC,m1);
          SOrderBlock m1ob;
          if(!CStrategyHelpers::FindPrecedingOrderBlock(m1,n1,ctx.setups[SI].breakIdx,ctx.setups[SI].side,6,m1ob))
+           {
+            //--- PHASE 3 FIX (defect D3): this wait had NO counter, so a symbol
+            //    whose breakout has no preceding OB parked the machine here for
+            //    the rest of the session, re-evaluating every bar forever.
+            ctx.setups[SI].barsSince++;
+            if(m_cfg!=NULL && m_cfg.SetupMaxAgeBars>0 &&
+               ctx.setups[SI].barsSince>m_cfg.SetupMaxAgeBars)
+              { sm.Expire("no M1 OB for the breakout"); return Fail(ctx,out,REJ_SETUP_EXPIRED,
+                                                                    "no M1 OB before the breakout in time"); }
             return Wait(ctx,out,REJ_OB_NOT_VALID,"no M1 OB before the breakout");
+           }
 
          m1ob.displacementConfirmed=true;
          m1ob.bosConfirmed=true;
@@ -365,14 +382,37 @@ public:
             return Wait(ctx,out,REJ_RETEST_NOT_CONFIRMED,"waiting for M1 OB retest");
 
          //=== retest confirmed -> risk validation stage ============
+         //--- PHASE 3 FIX (defect D2): the strategy must never emit a target or
+         //    stop that sits on the wrong side of its own entry. Type 1's target
+         //    is the structural POI far edge; when price has already left the POI
+         //    before the M1 retest that edge can be on the LOSS side (observed on
+         //    real data: SELL entry 4121.576 with target 4173.68). The target is
+         //    now resolved to a structural level on the PROFIT side, and the setup
+         //    is REFUSED (not "repaired") when no such level exists.
+         double entryRef=m1[n1-1].close;
+         double stopRef=CStrategyHelpers::StopForSide(ctx.setups[SI].side,ob.low,ob.high);
+         double targetRef=ComputeTarget(ctx,SI,entryRef);
+         if(!CStrategyHelpers::StopOnLossSide(ctx.setups[SI].side,entryRef,stopRef))
+           {
+            sm.Reject(REJ_INVALID_STOP_LOSS,"stop not on the loss side");
+            return Fail(ctx,out,REJ_INVALID_STOP_LOSS,
+                        "M1 OB stop is not on the loss side of the entry");
+           }
+         if(!CStrategyHelpers::TargetOnProfitSide(ctx.setups[SI].side,entryRef,targetRef))
+           {
+            sm.Reject(REJ_TARGET_REFERENCE_INVALID,"no structural target on the profit side");
+            return Fail(ctx,out,REJ_TARGET_REFERENCE_INVALID,
+                        "no structural target on the profit side of the entry (defect D2 guard)");
+           }
+
          out.ready=true;
          out.waiting=false;
          out.type=ENTRY_TYPE_1;
          out.side=ctx.setups[SI].side;
          out.htfBias=ctx.setups[SI].bias;
-         out.entryPrice=m1[n1-1].close;
-         out.stopPrice=CStrategyHelpers::StopForSide(ctx.setups[SI].side,ob.low,ob.high);
-         out.targetPrice=ComputeTarget(ctx,SI);
+         out.entryPrice=entryRef;
+         out.stopPrice=stopRef;
+         out.targetPrice=targetRef;
          out.poiId=ctx.setups[SI].poiId;
          out.obId=ctx.setups[SI].obId;
          out.liquidityId=ctx.setups[SI].liquidityId;
@@ -392,12 +432,41 @@ public:
       return false;
      }
 
-   //--- structural target: the opposite side of the POI / next liquidity
-   double ComputeTarget(CSymbolContext *ctx, const int SI)
+   //--- Structural target for the trade (PHASE 3, defect D2).
+   //    1) the POI far edge, but ONLY when it is on the profit side of the entry;
+   //    2) otherwise the nearest unbroken internal-structure level on the profit
+   //       side (a real, already-detected level - nothing is invented);
+   //    3) otherwise the NEAREST unswept liquidity level on the profit side
+   //       (previous day/session extreme, swing or inducement level);
+   //    4) otherwise 0.0, which the caller turns into
+   //       REJ_TARGET_REFERENCE_INVALID (no defensible structural target exists).
+   double ComputeTarget(CSymbolContext *ctx, const int SI, const double entry)
      {
+      const ENUM_TRADE_SIDE side=ctx.setups[SI].side;
       SPOI poi;
       if(ctx.pois.GetById(ctx.setups[SI].poiId,poi))
-         return (ctx.setups[SI].side==SIDE_BUY) ? poi.upper : poi.lower;
+        {
+         double poiEdge=(side==SIDE_BUY) ? poi.upper : poi.lower;
+         if(CStrategyHelpers::TargetOnProfitSide(side,entry,poiEdge)) return poiEdge;
+        }
+      double level=0.0;
+      SMCId levelId=0;
+      bool found=(side==SIDE_BUY) ? ctx.internal.NearestUnbrokenHigh(level,levelId)
+                                  : ctx.internal.NearestUnbrokenLow(level,levelId);
+      if(found && CStrategyHelpers::TargetOnProfitSide(side,entry,level)) return level;
+
+      //--- 3) nearest unswept liquidity level on the profit side
+      double best=0.0;
+      for(int i=0; i<ctx.liquidity.Count(); i++)
+        {
+         SLiquidityLevel lv;
+         if(!ctx.liquidity.Get(i,lv)) continue;
+         if(lv.state==LIQ_STATE_SWEPT || lv.state==LIQ_STATE_INVALIDATED) continue;
+         if(lv.price<=0.0) continue;
+         if(!CStrategyHelpers::TargetOnProfitSide(side,entry,lv.price)) continue;
+         if(best==0.0 || MathAbs(lv.price-entry)<MathAbs(best-entry)) best=lv.price;
+        }
+      if(best>0.0) return best;
       return 0.0;
      }
   };

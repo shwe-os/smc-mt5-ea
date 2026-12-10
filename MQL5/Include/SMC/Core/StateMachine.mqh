@@ -17,6 +17,24 @@
 #include "Logger.mqh"
 
 //+------------------------------------------------------------------+
+//| PHASE 2 (replay fidelity): optional transition observer.          |
+//|                                                                   |
+//| The historical replay engine evaluates the PRODUCTION strategy     |
+//| classes. To record every transition those classes make (instead of |
+//| re-implementing their sequences), the replay attaches an observer  |
+//| to the per-symbol state machines. The live runtime leaves the      |
+//| observer unset, so its behaviour is unchanged.                     |
+//+------------------------------------------------------------------+
+class IStateTransitionObserver
+  {
+public:
+   virtual ~IStateTransitionObserver() { }
+   virtual void OnStrategyTransition(const string symbol, const ENUM_ENTRY_TYPE type,
+                                     const ENUM_STRATEGY_STATE from, const ENUM_STRATEGY_STATE to,
+                                     const string precondition, const string output) { }
+  };
+
+//+------------------------------------------------------------------+
 //| Strategy state machine                                           |
 //+------------------------------------------------------------------+
 class CStrategyStateMachine
@@ -28,6 +46,7 @@ private:
    CSMCLogger         *m_log;
    int                 m_transitionCount;
    long                m_lastChangeMs;
+   IStateTransitionObserver *m_observer;
 
    //--- single source of truth for legal transitions
    bool IsAllowed(const ENUM_STRATEGY_STATE from, const ENUM_STRATEGY_STATE to) const
@@ -70,12 +89,15 @@ private:
      }
 
 public:
-   CStrategyStateMachine() { m_state=STRAT_IDLE; m_symbol=""; m_type=ENTRY_TYPE_NONE; m_log=NULL; m_transitionCount=0; m_lastChangeMs=0; }
+   CStrategyStateMachine() { m_state=STRAT_IDLE; m_symbol=""; m_type=ENTRY_TYPE_NONE; m_log=NULL; m_transitionCount=0; m_lastChangeMs=0; m_observer=NULL; }
 
    void Init(const string symbol, const ENUM_ENTRY_TYPE type, CSMCLogger *log)
      {
       m_symbol=symbol; m_type=type; m_log=log; m_state=STRAT_IDLE; m_transitionCount=0;
      }
+
+   //--- PHASE 2: attach a transition observer (replay only; NULL in live)
+   void SetObserver(IStateTransitionObserver *observer) { m_observer=observer; }
 
    ENUM_STRATEGY_STATE State() const { return m_state; }
    void               ForceState(const ENUM_STRATEGY_STATE s) { m_state=s; }
@@ -103,6 +125,9 @@ public:
       m_lastChangeMs=(long)GetTickCount64();
       if(m_log!=NULL)
          m_log.StateTransition(m_symbol,m_type,from,to,precondition,output);
+      //--- PHASE 2: notify the replay recorder (NULL in live)
+      if(m_observer!=NULL)
+         m_observer.OnStrategyTransition(m_symbol,m_type,from,to,precondition,output);
       return true;
      }
 

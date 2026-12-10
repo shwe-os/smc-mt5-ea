@@ -206,6 +206,64 @@ public:
      {
       return (side==SIDE_BUY) ? zoneLow : zoneHigh;
      }
+
+   //+---------------------------------------------------------------+
+   //| PHASE 3 (defect D2) - reference-side validation.                |
+   //| A SELL must have its stop ABOVE and its target BELOW the entry;  |
+   //| a BUY the opposite. Equality is not a valid side. These are pure |
+   //| predicates so both live and replay use exactly the same rule.    |
+   //+---------------------------------------------------------------+
+   static bool TargetOnProfitSide(const ENUM_TRADE_SIDE side, const double entry, const double target)
+     {
+      if(entry<=0.0 || target<=0.0) return false;
+      if(side==SIDE_BUY)  return (target>entry);
+      if(side==SIDE_SELL) return (target<entry);
+      return false;
+     }
+
+   static bool StopOnLossSide(const ENUM_TRADE_SIDE side, const double entry, const double stop)
+     {
+      if(entry<=0.0 || stop<=0.0) return false;
+      if(side==SIDE_BUY)  return (stop<entry);
+      if(side==SIDE_SELL) return (stop>entry);
+      return false;
+     }
+
+   //+---------------------------------------------------------------+
+   //| PHASE 3 (defect D1) - re-arm terminal strategy machines.        |
+   //|                                                                 |
+   //| Production only ever reset a strategy machine through            |
+   //| CExpertRuntime::ReleaseCampaignBinding (campaign close), so a    |
+   //| setup that expired/rejected while NO campaign was active left    |
+   //| that strategy permanently in EXPIRED/REJECTED and the symbol was |
+   //| never scanned again (Phase 2 finding D1).                        |
+   //|                                                                 |
+   //| CStrategyStateMachine already permits REJECTED/EXPIRED -> IDLE;  |
+   //| this helper takes that edge and clears the per-strategy setup    |
+   //| state so the next bar starts a clean scan. It does NOT change    |
+   //| any detection rule, threshold or ordering.                       |
+   //|                                                                 |
+   //| Returns the number of machines re-armed.                         |
+   //+---------------------------------------------------------------+
+   static int ReArmTerminalStrategies(CSymbolContext *ctx, const string why)
+     {
+      if(ctx==NULL) return 0;
+      //--- a live campaign does NOT block re-arming: after a gate rejection the
+      //--- machine must return to IDLE so the scanner keeps looking (defect D6).
+      int rearmed=0;
+      for(int i=0; i<3; i++)
+        {
+         ENUM_ENTRY_TYPE type=(ENUM_ENTRY_TYPE)(i+1);
+         CStrategyStateMachine *sm=ctx.StrategyMachine(type);
+         if(sm==NULL) continue;
+         ENUM_STRATEGY_STATE state=sm.State();
+         if(state!=STRAT_EXPIRED && state!=STRAT_REJECTED) continue;
+         sm.Reset(why);
+         ctx.ResetSetupAt(i);
+         rearmed++;
+        }
+      return rearmed;
+     }
   };
 
 #endif // SMC_STRATEGYHELPERS_MQH

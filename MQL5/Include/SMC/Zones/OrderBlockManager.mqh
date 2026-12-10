@@ -306,6 +306,50 @@ public:
       return(newlyMitigated);
      }
 
+   //+---------------------------------------------------------------+
+   //| PHASE 3 FIX (defect D7) - capacity hygiene for order blocks.     |
+   //|                                                                 |
+   //| The store is a hard-capacity array (SMC_MAX_OB_ZONES). Mitigated  |
+   //| blocks are retained forever by RemoveExpired(), so the store      |
+   //| saturated and Register() started returning SMC_ID_NONE, blinding  |
+   //| the strategy to every new order block.                            |
+   //|                                                                 |
+   //| This drops blocks whose candle is older than maxAgeSeconds        |
+   //| (mitigated or not) and, under capacity pressure, the oldest ones  |
+   //| until 10% headroom exists. The setup scan only ever looks at the  |
+   //| last ObExpiryBars setup bars, which is far inside this horizon.   |
+   //+---------------------------------------------------------------+
+   int PruneOld(const datetime now, const int maxAgeSeconds)
+     {
+      if(!m_inited || m_count<=0) return(0);
+      int removed=0;
+      if(maxAgeSeconds>0 && now>0)
+        {
+         for(int i=m_count-1; i>=0; i--)
+           {
+            if(m_obs[i].time<=0) continue;
+            if((long)(now-m_obs[i].time)<=(long)maxAgeSeconds) continue;
+            for(int j=i; j<m_count-1; j++) m_obs[j]=m_obs[j+1];
+            m_count--;
+            removed++;
+           }
+        }
+      const int cap=ArraySize(m_obs);
+      if(cap>0 && m_count>=(cap*9)/10)
+        {
+         const int target=(cap*9)/10;
+         while(m_count>target)
+           {
+            int oldest=0;
+            for(int i=1; i<m_count; i++)
+               if(m_obs[i].time<m_obs[oldest].time) oldest=i;
+            for(int j=oldest; j<m_count-1; j++) m_obs[j]=m_obs[j+1];
+            m_count--;
+            removed++;
+           }
+        }
+      return(removed);
+     }
    //--- Freshness query used by strategies: ONLY OB_FRESH counts.
    bool IsFresh(const SMCId id) const
      {

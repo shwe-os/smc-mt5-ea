@@ -355,7 +355,10 @@ enum ENUM_REJECT_REASON
    REJ_VOLUME_BELOW_THRESHOLD     = 33,
    REJ_NO_ENGINEERED_LIQUIDITY    = 34,
    REJ_INDUCEMENT_NOT_FOUND       = 35,
-   REJ_EXPERIMENTAL_EVIDENCE_ONLY  = 36
+   REJ_EXPERIMENTAL_EVIDENCE_ONLY  = 36,
+   //--- PHASE 3: a structural target/stop reference that is not on the correct
+   //    side of the entry is refused instead of being emitted (defect D2).
+   REJ_TARGET_REFERENCE_INVALID    = 37
   };
 
 //+------------------------------------------------------------------+
@@ -436,6 +439,32 @@ struct SSignalRecord
    ENUM_REJECT_REASON    rejectReason;
    datetime              time;
    string                note;
+
+   //--- PHASE 2 evidence chain (filled by the production-path replay engine;
+   //    left zero by the live runtime and by the Phase 1C legacy engine)
+   double                entryPrice;      // theoretical entry reference (bar close)
+   double                stopPrice;       // strategy structural stop reference
+   double                targetPrice;     // strategy structural target (0 = none)
+   datetime              entryBarTime;    // M1 bar whose CLOSE is the entry reference
+   double                entryBarClose;   // that bar's close (== entryPrice)
+   double                poiUpper;
+   double                poiLower;
+   datetime              poiTime;
+   datetime              obTime;          // entry order block
+   double                obHigh;
+   double                obLow;
+   ENUM_OB_STATE         obState;
+   int                   obTouchCount;
+   datetime              obMitigatedTime;
+   datetime              sweepTime;
+   double                sweepLevel;
+   ENUM_LIQUIDITY_KIND   sweepKind;
+   double                bosLevel;        // breakout level (0 when not captured)
+   datetime              bosTime;
+   datetime              chochTime;
+   datetime              htfBiasTime;     // newest closed bias-TF bar used
+   datetime              serverTime;      // decision instant on the broker clock
+   int                   utcOffsetMinutes; // broker server offset applied to the session label
   };
 
 //+------------------------------------------------------------------+

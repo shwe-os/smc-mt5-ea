@@ -21,3 +21,9 @@ settings.dat
 # Compiled MQL5 artefacts (the repo ships sources only)
 *.ex5
 *.ex4
+
+# Vendored Python dependencies used only for the local MT5 IPC export (installed
+# with pip --target, not source): never commit them.
+tools/phase2/pylibs/
+__pycache__/
+*.pyc

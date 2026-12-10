@@ -318,6 +318,54 @@ public:
       return sweptIdx;
      }
 
+   //+---------------------------------------------------------------+
+   //| PHASE 3 FIX (defect D7) - capacity hygiene.                     |
+   //|                                                                 |
+   //| m_maxLevels is a HARD capacity: AddLevel() returns -1 when full  |
+   //| and nothing ever evicted a level, so the map saturated after the |
+   //| first ~256 levels and the engine stopped seeing ANY new liquidity|
+   //| for the rest of the run (the strategy went blind).               |
+   //|                                                                 |
+   //| Stale (SWEPT/INVALIDATED) levels older than maxAgeSeconds are    |
+   //| dropped; under capacity pressure the OLDEST levels are dropped   |
+   //| until 10% headroom exists. The strategy never reads levels older |
+   //| than its own `since` horizon, so this cannot change a decision   |
+   //| for a level that is still in scope.                             |
+   //+---------------------------------------------------------------+
+   int PruneStale(const datetime now, const int maxAgeSeconds)
+     {
+      if(!m_initialized || m_count<=0) return 0;
+      int removed=0;
+      //--- 1) age-based: only terminal levels may age out
+      if(maxAgeSeconds>0 && now>0)
+        {
+         for(int i=m_count-1; i>=0; i--)
+           {
+            const ENUM_LIQUIDITY_STATE st=m_levels[i].state;
+            if(st!=LIQ_STATE_SWEPT && st!=LIQ_STATE_INVALIDATED) continue;
+            if(m_levels[i].createdTime<=0) continue;
+            if((long)(now-m_levels[i].createdTime)<=(long)maxAgeSeconds) continue;
+            for(int j=i; j<m_count-1; j++) m_levels[j]=m_levels[j+1];
+            m_count--;
+            removed++;
+           }
+        }
+      //--- 2) pressure: keep 10% headroom when the map is at capacity
+      if(m_maxLevels>0 && m_count>=(m_maxLevels*9)/10)
+        {
+         const int target=(m_maxLevels*9)/10;
+         while(m_count>target)
+           {
+            int oldest=0;
+            for(int i=1; i<m_count; i++)
+               if(m_levels[i].createdTime<m_levels[oldest].createdTime) oldest=i;
+            for(int j=oldest; j<m_count-1; j++) m_levels[j]=m_levels[j+1];
+            m_count--;
+            removed++;
+           }
+        }
+      return removed;
+     }
    //--- Most recent level of any kind still SWEPT in `direction`
    //--- (SIDE_BUY = bullish sweep of a low, SIDE_SELL = bearish sweep of a high)
    //--- with sweptTime >= since (since==0 matches every sweep).

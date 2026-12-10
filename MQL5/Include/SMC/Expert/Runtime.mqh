@@ -21,6 +21,7 @@
 #include <SMC/Market/SymbolRegistry.mqh>
 #include <SMC/Market/SessionManager.mqh>
 #include <SMC/Liquidity/DailyLiquidity.mqh>
+#include <SMC/Expert/AnalysisPipeline.mqh>
 #include <SMC/Liquidity/SessionLiquidity.mqh>
 #include <SMC/Structure/InducementDetector.mqh>
 #include <SMC/Strategies/SymbolContext.mqh>
@@ -170,99 +171,22 @@ private:
      }
 
    //--- build/refresh the liquidity map for one symbol ---------------
+   //    PHASE 2: the analysis pipeline lives in ONE place
+   //    (SMC/Expert/AnalysisPipeline.mqh). The historical replay engine calls
+   //    the same helper, so the liquidity inputs the production strategies see
+   //    can never drift between live and replay. The only caller-supplied
+   //    difference is the price `point` (broker symbol here, CSV precision in
+   //    replay).
    void RefreshLiquidity(CSymbolContext *ctx, const int n15, const MqlRates &m15[])
      {
-      if(ctx==NULL || n15<10) return;
-
-      // 1) previous completed day high/low
+      if(ctx==NULL) return;
       MqlRates d1[];
       int nd1=ctx.data.ClosedBars(TF_CONTEXT_D1,d1);
-      double ph=0, pl=0; datetime dt=0;
-      if(nd1>0 && CDailyLiquidity::PreviousDayExtremes(d1,nd1,ph,pl,dt))
-        {
-         AddLiquidityIfNew(ctx,LIQ_DAILY_HIGH,ph,dt,SIDE_SELL);
-         AddLiquidityIfNew(ctx,LIQ_DAILY_LOW, pl,dt,SIDE_BUY);
-        }
-
-      // 2) recent confirmed M15 swing highs/lows (session-independent)
-      SPivot pivots[];
-      int np=CSwingDetector::Detect(m15,n15,pivots,256,false);
-      int added=0;
-      for(int i=np-1; i>=0 && added<8; i--)
-        {
-         if(pivots[i].type==PIVOT_HIGH)
-            AddLiquidityIfNew(ctx,LIQ_SWING_HIGH,pivots[i].price,pivots[i].time,SIDE_SELL);
-         else
-            AddLiquidityIfNew(ctx,LIQ_SWING_LOW, pivots[i].price,pivots[i].time,SIDE_BUY);
-         added++;
-        }
-
-      // 3) EXPERIMENTAL heuristic: equal highs / equal lows within tolerance.
-      //    The detector is only run when the operator has explicitly opted in
-      //    (spec §2.3: keep the experimental detector separately identifiable
-      //    in configuration). Confirmed swing inducement below is unaffected.
-      double tol=0.0;
-      if(m_cfg.AllowExperimentalEqualityLiquidity)
-        {
-         double point=SymbolInfoDouble(ctx.symbol,SYMBOL_POINT);
-         if(point<=0.0) point=SymbolInfoDouble(ctx.symbol,SYMBOL_TRADE_TICK_SIZE);
-         tol=m_cfg.InducementEqualityTolerancePoints*point;
-        }
-      if(tol>0.0)
-        {
-         for(int i=np-1; i>0 && i>=np-12; i--)
-           {
-            if(pivots[i].type!=pivots[i-1].type) continue;
-            if(MathAbs(pivots[i].price-pivots[i-1].price)>tol) continue;
-            double avg=(pivots[i].price+pivots[i-1].price)/2.0;
-            if(pivots[i].type==PIVOT_HIGH)
-               AddLiquidityIfNew(ctx,LIQ_EQUAL_HIGHS,avg,pivots[i].time,SIDE_SELL);
-            else
-               AddLiquidityIfNew(ctx,LIQ_EQUAL_LOWS, avg,pivots[i].time,SIDE_BUY);
-           }
-        }
-
-      // 4) inducement levels from the internal structure
-      SStructureLevel levels[];
-      int lc=0;
-      ArrayResize(levels,ctx.internal.LevelCount());
-      for(int i=0; i<ctx.internal.LevelCount(); i++)
-        {
-         SStructureLevel lv;
-         if(ctx.internal.GetLevel(i,lv)) { levels[lc]=lv; lc++; }
-        }
-      if(lc>0 && np>0)
-        {
-         SStructureLevel ind[];
-         int ni=CInducementDetector::Detect(pivots,np,levels,lc,SCOPE_INTERNAL,ind,32);
-         for(int i=0; i<ni; i++)
-           {
-            if(ind[i].pivotType==PIVOT_HIGH)
-               AddLiquidityIfNew(ctx,LIQ_INDUCEMENT_HIGH,ind[i].price,ind[i].time,SIDE_SELL);
-            else
-               AddLiquidityIfNew(ctx,LIQ_INDUCEMENT_LOW, ind[i].price,ind[i].time,SIDE_BUY);
-           }
-        }
-     }
-
-   void AddLiquidityIfNew(CSymbolContext *ctx, const ENUM_LIQUIDITY_KIND kind,
-                          const double price, const datetime t, const ENUM_TRADE_SIDE side)
-     {
-      if(ctx==NULL || price<=0.0) return;
-      int n=ctx.liquidity.Count();
       double point=SymbolInfoDouble(ctx.symbol,SYMBOL_POINT);
       if(point<=0.0) point=SymbolInfoDouble(ctx.symbol,SYMBOL_TRADE_TICK_SIZE);
       if(point<=0.0) point=0.00001;
-      for(int i=n-1; i>=0; i--)
-        {
-         SLiquidityLevel lv;
-         if(!ctx.liquidity.Get(i,lv)) continue;
-         if(lv.kind!=kind) continue;
-         if(MathAbs(lv.price-price)<point*0.5) return;   // already known
-        }
-      ctx.liquidity.AddLevel(kind,price,t,side);
+      CAnalysisPipeline::RefreshLiquidity(ctx,m_cfg,n15,m15,nd1,d1,point,TimeCurrent());
      }
-
    //--- persist OB mitigations; SaveObMitigationEx is only called when the
    //    zone is not already recorded, so repeated bars cannot duplicate lines.
    void PersistMitigations(CSymbolContext *ctx, COrderBlockManager *mgr)
@@ -390,9 +314,43 @@ private:
       //    and only once per closed bar (UpdateOnBar is idempotent per bar index).
       ctx.m1Blocks.UpdateOnBar(m1,n1-1);
       PersistMitigations(ctx,GetPointer(ctx.m1Blocks));
+
+      //--- PHASE 3 FIX (defect D1): a strategy machine that reached a terminal
+      //    REJECTED/EXPIRED state while NO campaign is active must be re-armed,
+      //    otherwise one expired setup silences that strategy on this symbol for
+      //    the rest of the session (Phase 2 finding D1). The state machine already
+      //    allows REJECTED/EXPIRED -> IDLE; this takes that edge and clears the
+      //    per-strategy setup state. No detection rule is touched.
+      int rearmed=CStrategyHelpers::ReArmTerminalStrategies(ctx,"re-arm after terminal state (no campaign)");
+      if(rearmed>0)
+         m_log.Info("runtime",ctx.symbol+" re-armed "+IntegerToString(rearmed)+
+                    " terminal strategy machine(s)");
      }
 
    //--- the full execution gate -------------------------------------
+   //+---------------------------------------------------------------+
+   //| PHASE 3 FIX (defect D6).                                      |
+   //|                                                               |
+   //| A signal that passes every analysis gate and is then refused   |
+   //| by an EXECUTION-side gate (session, duplicate, campaign, risk, |
+   //| broker validation, execute failure) used to leave its strategy  |
+   //| machine parked in RISK_VALIDATION. No strategy branch handles   |
+   //| that state, so the symbol silently stopped scanning forever.    |
+   //|                                                               |
+   //| This helper logs the rejection exactly as before AND moves the  |
+   //| machine to its terminal REJECTED state, which the D1 re-arm     |
+   //| rule then resets so the strategy can look for the next setup.   |
+   //| No detection rule, threshold or ordering changes.               |
+   //+---------------------------------------------------------------+
+   void GateReject(CSymbolContext *ctx, SStrategySignal &sig)
+     {
+      LogReject(ctx,sig);
+      if(ctx==NULL) return;
+      CStrategyStateMachine *sm=ctx.StrategyMachine(sig.type);
+      if(sm==NULL) return;
+      if(sm.State()!=STRAT_RISK_VALIDATION) return;
+      sm.Reject(sig.reject,sig.note);
+     }
    void HandleSignal(CSymbolContext *ctx, SStrategySignal &sig)
      {
       if(ctx==NULL) return;
@@ -404,7 +362,7 @@ private:
         {
          sig.reject=REJ_OUTSIDE_SESSION;
          sig.note=m_sessions.Describe(TimeGMT());
-         LogReject(ctx,sig);
+         GateReject(ctx,sig);
          return;
         }
 
@@ -415,7 +373,7 @@ private:
         {
          sig.reject=REJ_DUPLICATE_SIGNAL;
          sig.note="signal key already processed";
-         LogReject(ctx,sig);
+         GateReject(ctx,sig);
          return;
         }
 
@@ -426,7 +384,7 @@ private:
          // Type 1 opens campaigns; if one is already live on this symbol, skip.
          sig.reject=REJ_DUPLICATE_SIGNAL;
          sig.note="campaign already active on symbol";
-         LogReject(ctx,sig);
+         GateReject(ctx,sig);
          return;
         }
 
@@ -439,14 +397,14 @@ private:
            {
             sig.reject=REJ_INVALID_CONFIGURATION;
             sig.note="campaign "+IntegerToString((long)ctx.campaignId)+" not found in risk engine";
-            LogReject(ctx,sig);
+            GateReject(ctx,sig);
             return;
            }
          if(camp.state==CAMP_RECOVERY_REQUIRED)
            {
             sig.reject=REJ_RECOVERY_REQUIRED;
             sig.note="campaign is in RECOVERY_REQUIRED; scaling refused";
-            LogReject(ctx,sig);
+            GateReject(ctx,sig);
             return;
            }
          if(camp.side!=sig.side)
@@ -454,14 +412,14 @@ private:
             sig.reject=REJ_SCALING_BLOCKED;
             sig.note="scale-in direction "+SMCSideText(sig.side)+
                      " does not match campaign direction "+SMCSideText(camp.side);
-            LogReject(ctx,sig);
+            GateReject(ctx,sig);
             return;
            }
          if(m_campRisk.IsScalingBlocked(ctx.campaignId))
            {
             sig.reject=REJ_SCALING_BLOCKED;
             sig.note="campaign scaling blocked until the release target is reached";
-            LogReject(ctx,sig);
+            GateReject(ctx,sig);
             return;
            }
         }
@@ -472,7 +430,7 @@ private:
         {
          sig.reject=REJ_RECOVERY_REQUIRED;
          sig.note="symbol is in RECOVERY_REQUIRED: "+m_recovery.RecoveryDetail();
-         LogReject(ctx,sig);
+         GateReject(ctx,sig);
          return;
         }
 
@@ -489,7 +447,7 @@ private:
            {
             sig.reject=preason;
             sig.note="pre-flight campaign gate: "+pdetail;
-            LogReject(ctx,sig);
+            GateReject(ctx,sig);
             return;
            }
         }
@@ -504,7 +462,7 @@ private:
            {
             sig.reject=dreason;
             sig.note="daily loss limit: "+ddetail;
-            LogReject(ctx,sig);
+            GateReject(ctx,sig);
             return;
            }
       }
@@ -519,7 +477,7 @@ private:
         {
          sig.reject=reason;
          sig.note=detail;
-         LogReject(ctx,sig);
+         GateReject(ctx,sig);
          return;
         }
 
@@ -529,7 +487,7 @@ private:
         {
          sig.reject=REJ_INVALID_CONFIGURATION;
          sig.note="symbol specs unavailable";
-         LogReject(ctx,sig);
+         GateReject(ctx,sig);
          return;
         }
       string checks="";
@@ -538,7 +496,7 @@ private:
         {
          sig.reject=reason;
          sig.note=detail;
-         LogReject(ctx,sig);
+         GateReject(ctx,sig);
          return;
         }
 
@@ -553,7 +511,7 @@ private:
             sig.reject=REJ_INVALID_CONFIGURATION;
             sig.note="signal produced outside RISK_VALIDATION (state="+
                      SMCStrategyStateText(sm.State())+")";
-            LogReject(ctx,sig);
+            GateReject(ctx,sig);
             return;
            }
          sm.Transition(STRAT_READY_TO_EXECUTE,"risk plan valid",
@@ -568,7 +526,7 @@ private:
            {
             sig.reject=REJ_DUPLICATE_SIGNAL;
             sig.note="scale-in marker already claimed for this campaign/signal";
-            LogReject(ctx,sig);
+            GateReject(ctx,sig);
             return;
            }
         }
@@ -585,7 +543,7 @@ private:
          sig.reject=(reason!=REJ_NONE ? reason : REJ_INVALID_CONFIGURATION);
          sig.note="execute failed: "+detail;
          if(sm!=NULL) sm.Transition(STRAT_IDLE,"execution failed","no position created");
-         LogReject(ctx,sig);
+         GateReject(ctx,sig);
          m_lastError="execute failed "+ctx.symbol+": "+detail;
          m_log.Error("runtime",ctx.symbol+" order failed: "+detail);
          return;

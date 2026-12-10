@@ -225,7 +225,15 @@ public:
          //=== 4. identify the M1 OB ================================
          SOrderBlock ob;
          if(!CStrategyHelpers::FindPrecedingOrderBlock(m1,n1,n1-1,ctx.setups[SI].side,8,ob))
+           {
+            //--- PHASE 3 FIX (defect D3): bounded wait (previously unbounded)
+            ctx.setups[SI].barsSince++;
+            if(m_cfg!=NULL && m_cfg.SetupMaxAgeBars>0 &&
+               ctx.setups[SI].barsSince>m_cfg.SetupMaxAgeBars)
+              { sm.Expire("no M1 OB for scaling"); return Fail(ctx,out,REJ_SETUP_EXPIRED,
+                                                              "no M1 OB for scaling in time"); }
             return Wait(ctx,out,REJ_OB_NOT_VALID,"no M1 OB for scaling");
+           }
 
          //--- PHASE 1 FIX (F5): an order block must be a real, non-degenerate zone
          //    before it can gate a scale-in. Reject a zero/inverted range outright
@@ -244,8 +252,20 @@ public:
          if(obId==SMC_ID_NONE) return Fail(ctx,out,REJ_OB_NOT_VALID,"M1 OB registration failed");
          ctx.setups[SI].obId=obId;
          ctx.setups[SI].active=true;
-         if(!sm.Transition(STRAT_WAITING_FOR_RETEST,"M1 OB identified","ob="+IntegerToString((long)obId)))
-            return Fail(ctx,out,REJ_INVALID_CONFIGURATION,"illegal transition");
+         //--- PHASE 3 FIX (defect D9): LIQUIDITY_CONFIRMED -> WAITING_FOR_RETEST is
+         //    NOT a legal transition in CStrategyStateMachine (the permitted path is
+         //    LIQUIDITY_CONFIRMED -> ENTRY_CONFIRMATION -> WAITING_FOR_RETEST), so
+         //    Type 2 could never reach its retest stage. Worse, the failed transition
+         //    left the machine in LIQUIDITY_CONFIRMED, so every later evaluation
+         //    registered ANOTHER order block and failed again (observed on real data:
+         //    313,650 "illegal transition" rejections in one six-month run).
+         //    The legal two-step path is walked explicitly, exactly like Type 3.
+         if(!sm.Transition(STRAT_ENTRY_CONFIRMATION,"M1 OB identified",
+                           "ob="+IntegerToString((long)obId)))
+            return Fail(ctx,out,REJ_INVALID_CONFIGURATION,"illegal transition to ENTRY_CONFIRMATION");
+         if(!sm.Transition(STRAT_WAITING_FOR_RETEST,"awaiting M1 OB retest",
+                           "ob="+IntegerToString((long)obId)))
+            return Fail(ctx,out,REJ_INVALID_CONFIGURATION,"illegal transition to WAITING_FOR_RETEST");
          out.state=sm.State();
         }
 
@@ -277,12 +297,24 @@ public:
             return Wait(ctx,out,REJ_RETEST_NOT_CONFIRMED,"waiting for M1 OB retest");
            }
 
+         //--- PHASE 3 (defect D2) guard: a scale-in must not carry a stop on the
+         //    profit side of its own entry. Type 2 defines no independent target
+         //    (the campaign target owns the exit), so only the stop is checked.
+         double entryRef2=m1[n1-1].close;
+         double stopRef2=CStrategyHelpers::StopForSide(out.side,ob.low,ob.high);
+         if(!CStrategyHelpers::StopOnLossSide(out.side,entryRef2,stopRef2))
+           {
+            sm.Reject(REJ_INVALID_STOP_LOSS,"scale-in stop not on the loss side");
+            return Fail(ctx,out,REJ_INVALID_STOP_LOSS,
+                        "scale-in stop is not on the loss side of the entry");
+           }
+
          out.ready=true;
          out.type=ENTRY_TYPE_2;
          out.side=ctx.setups[SI].side;
          out.htfBias=ctx.analysis.externalBias;
-         out.entryPrice=m1[n1-1].close;
-         out.stopPrice=CStrategyHelpers::StopForSide(out.side,ob.low,ob.high);
+         out.entryPrice=entryRef2;
+         out.stopPrice=stopRef2;
          out.targetPrice=0.0;   // scaling targets follow the campaign, not a new structure target
          out.obId=ctx.setups[SI].obId;
          out.liquidityId=ctx.setups[SI].liquidityId;

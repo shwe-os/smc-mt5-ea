@@ -35,6 +35,9 @@
 #include <SMC/Tests/Unit/Test_Runtime.mqh>
 #include <SMC/Tests/Unit/Test_Visual.mqh>
 #include <SMC/Tests/Unit/Test_Replay.mqh>
+#include <SMC/Tests/Unit/Test_ReplaySession.mqh>
+#include <SMC/Tests/Unit/Test_ReplayProduction.mqh>
+#include <SMC/Tests/Unit/Test_Phase3Fixes.mqh>
 
 #define SMC_REPORT_FILE "smc_unit_test_report.txt"
 
@@ -77,6 +80,9 @@ int OnInit()
    RunRuntimeTests(t);
    RunVisualTests(t);
    RunReplayTests(t);
+   RunReplaySessionTests(t);
+   RunReplayProductionTests(t);
+   RunPhase3FixTests(t);
 
    t.End();
 
